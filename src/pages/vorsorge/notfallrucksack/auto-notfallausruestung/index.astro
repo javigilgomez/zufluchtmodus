@@ -1,0 +1,167 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import Icon from '../../../../components/Icon.astro';
+import Callout from '../../../../components/Callout.astro';
+import Faq from '../../../../components/Faq.astro';
+import Sources from '../../../../components/Sources.astro';
+import AffiliateNote from '../../../../components/AffiliateNote.astro';
+import { SITE, amazonAsinUrl } from '../../../../data/site';
+
+const URL_ = `${SITE.url}/vorsorge/notfallrucksack/auto-notfallausruestung/`;
+const crumbs = [
+  { name: 'Vorsorge', href: '/vorsorge/' },
+  { name: 'Notfallrucksack', href: '/vorsorge/notfallrucksack/' },
+  { name: 'Auto-Notfallausrüstung', href: '/vorsorge/notfallrucksack/auto-notfallausruestung/' },
+];
+const title = 'Auto-Notfallausrüstung: Notfallkit fürs Auto in 3 Stufen (72 Stunden, Fortgeschritten, Prepper)';
+const desc = 'Auto-Notfallausrüstung und Notfallkit fürs Auto in drei Stufen: das Pflichtzubehör (Warndreieck, Warnweste, Verbandkasten), was bei stundenlangem Liegenbleiben hilft und das Prepper-Level für Evakuierung und mehrere Tage.';
+
+type Row = [string, string, [string, string][]];
+const stufe1: Row[] = [
+  ['Warndreieck, Warnweste, Verbandkasten', 'Pflicht in Deutschland; Warnweste griffbereit im Innenraum', [['3in1-Set mit Warndreieck und Warnweste', 'B0CDCKV89L'], ['Verbandtasche PETEX DIN 13164', 'B004605SE8']]],
+  ['Wasser: etwa 1,5–2 Liter pro Person', 'Durst, Hitze, langes Warten', [['Datrex Notfall-Trinkwasser', 'B00ANY4EXM']]],
+  ['Hitzebeständige Verpflegung', 'Riegel, Nüsse oder Notrationen', [['NRG-5 Notnahrung', 'B00ABXE8NQ']]],
+  ['Rettungsdecke (im Winter zusätzlich eine Woll- oder Fleecedecke)', 'Wärmeverlust vermeiden', [['Rettungsdecken PURAHELP', 'B0D81DLGXY'], ['Fleecedecke BEDSURE', 'B077D1V7SJ']]],
+  ['Stirnlampe und Ersatzbatterien', 'Hände frei bei Dunkelheit', [['Black Diamond Spot 400', 'B09NQL4S1L']]],
+  ['Kfz-USB-Ladegerät und Powerbank', 'Handy bleibt erreichbar', [['Anker Kfz-Ladegerät USB-C', 'B0D9NPDLG3'], ['Anker Zolo Powerbank 20.000 mAh', 'B0DSZKKJTK']]],
+  ['Notfallhammer mit Gurtschneider', 'Rauskommen, wenn Türen klemmen oder das Auto im Wasser ist', [['Amazon Basics, 2er-Pack', 'B073JCMTW2']]],
+  ['Bargeld und Papierkopie von Telefonnummern und Versicherungsdaten', 'Falls Kartenzahlung oder Handy ausfallen', []],
+];
+const stufe2: Row[] = [
+  ['Tragbare Starthilfe (Powerbank mit Starthilfefunktion)', 'Starten ohne zweites Auto', [['NOCO Boost GB40', 'B015TKUPIC']]],
+  ['12-V-Kompressor und Reifenreparaturset', 'Ein schleichender Platten muss Sie nicht liegen lassen', [['MICHELIN Kompressor 12 V', 'B00KMZZJWC']]],
+  ['Schneeketten und Eiskratzer', 'Wenn das Schild Schneeketten vorschreibt', [['Goodyear Schneeketten', 'B0766KNGQN'], ['NIGRIN Eiskratzer', 'B0CQ2J1FDV']]],
+  ['Warme Kleidung, Handschuhe, festes Schuhwerk, kompakter Schlafsack', 'Eine kalte Nacht im Auto überstehen', [['Gipfelsport Schlafsack', 'B07K5DTGLP']]],
+  ['Straßenatlas aus Papier', 'Wenn kein Netz da ist oder das Navi ausfällt', [['Straßenatlas Deutschland/Europa', '3625143364']]],
+  ['Kurbel- oder Batterieradio', 'Verkehrs- und Behördeninfos ohne mobiles Internet', [['ROCAM Kurbelradio', 'B0F9NFPCF7']]],
+  ['Grundwerkzeug, Gewebeband, Kabelbinder', 'Provisorische Reparaturen', [['Victorinox Huntsman', 'B000IAZDEU']]],
+  ['Kleiner Feuerlöscher', 'Ein Entstehungsbrand im Motorraum oder Innenraum', [['Smartwares Pulverfeuerlöscher 2 kg', 'B0DVCDN343']]],
+];
+
+const faq = [
+  { q: 'Was muss in Deutschland im Auto mitgeführt werden?', a: 'Vorgeschrieben sind Warndreieck, Warnweste und Verbandkasten nach DIN 13164. Die Warnweste gehört griffbereit in den Innenraum, nicht unter das Gepäck im Kofferraum. Für den Verbandkasten gilt ein Haltbarkeitsdatum: Prüfen Sie es regelmäßig.' },
+  { q: 'Was gehört in ein Notfallkit fürs Auto?', a: 'Zusätzlich zur Pflichtausstattung: Wasser (etwa 1,5 bis 2 Liter pro Person), hitzebeständige Verpflegung, Rettungsdecke und im Winter eine warme Decke, Stirnlampe mit Ersatzbatterien, Kfz-Ladegerät und Powerbank, ein Notfallhammer mit Gurtschneider in Griffweite, Bargeld und eine Papierkopie wichtiger Telefonnummern und Versicherungsdaten. Wer mit längerem Liegenbleiben rechnet, ergänzt Starthilfe, Kompressor, warme Kleidung, Straßenatlas, Radio und Feuerlöscher.' },
+  { q: 'Gibt es in Deutschland eine Winterreifenpflicht?', a: 'Ja, aber situativ: Bei Glatteis, Schneeglätte, Schneematsch, Eis- oder Reifglätte dürfen Sie nur mit Winterreifen fahren (M+S-Reifen, die vor 2018 hergestellt wurden, nur noch bis 30. September 2024; seitdem zählt das Alpine-Symbol mit Schneeflocke). Schneeketten sind nur dort Pflicht, wo das Verkehrszeichen es anordnet.' },
+  { q: 'Was tun, wenn das Auto im Schnee stecken bleibt?', a: 'Bleiben Sie im Auto, schalten Sie die Warnblinkanlage ein und rufen Sie 112, wenn Sie Hilfe brauchen. Halten Sie den Auspuff frei von Schnee, bevor Sie den Motor laufen lassen, denn Abgase mit Kohlenmonoxid können in den Innenraum gelangen. Lassen Sie den Motor nur zeitweise laufen und lüften Sie regelmäßig.' },
+  { q: 'Was tun, wenn bei Hochwasser Wasser um das Auto steigt?', a: 'Fahren Sie nicht durch überflutete Straßen oder Unterführungen. Steigt das Wasser um Ihr Auto, verlassen Sie es, bevor es die Türen erreicht: Gurt lösen, Fenster öffnen (deshalb gehört der Notfallhammer in Griffweite) und höher gelegenes Gelände aufsuchen. Holen Sie das Auto nie aus einer Tiefgarage, wenn das Wasser schon steigt.' },
+  { q: 'Wie oft sollte ich die Auto-Notfallausrüstung prüfen?', a: 'Alle 6 Monate, zum Beispiel bei der Zeitumstellung im Frühjahr und im Herbst. Prüfen Sie Haltbarkeitsdaten von Wasser, Verpflegung und Verbandkasten, laden Sie Powerbank und Starthilfe auf und kontrollieren Sie die Batterien. Tauschen Sie Wasser aus, das den Sommer über im heißen Auto lag.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, datePublished: '2026-12-13', dateModified: '2026-12-17', inLanguage: 'de-DE', author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }, mainEntityOfPage: URL_ },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+const link = (a: string) => amazonAsinUrl(a);
+---
+<Base type="article" title={title} description={desc} crumbs={crumbs} schema={schema}>
+  <section class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="package" size={16} /> Vorsorge · Notfallrucksack · Ratgeber</p>
+    <h1>Auto-Notfallausrüstung: Das Notfallkit fürs Auto in drei Stufen</h1>
+    <p class="lead">Das Auto ist Ihr zweiter Schutzraum: Eine Panne, ein Schneesturm, ein Stromausfall oder eine Evakuierung können Sie stundenlang auf der Straße festhalten. Stellen Sie die Auto-Notfallausrüstung in denselben drei Stufen zusammen wie den Rest der Vorsorge: das Nötigste immer im Kofferraum, das Fortgeschrittenen-Level für Stunden oder eine Nacht und das Prepper-Level für Evakuierung und mehrere Tage.</p>
+
+    <div class="prose">
+      <h2>Das Wichtigste in Kürze</h2>
+      <ul>
+        <li><strong>Pflicht:</strong> Warndreieck, Warnweste und Verbandkasten (DIN 13164). Die Warnweste gehört griffbereit in den Innenraum.</li>
+        <li><strong>Winter, situativ:</strong> Winterreifenpflicht bei Glätte; Schneeketten nur, wo das Schild es anordnet.</li>
+        <li><strong>72-Stunden-Stufe:</strong> Wasser, hitzebeständige Verpflegung, Decken, Stirnlampe, Powerbank und Ladegerät, Notfallhammer mit Gurtschneider, Bargeld und Papiere.</li>
+        <li><strong>Fortgeschritten:</strong> Starthilfe, Kompressor, Schneeketten, warme Kleidung, Straßenatlas, Kurbelradio, Werkzeug, Feuerlöscher.</li>
+        <li><strong>Prepper:</strong> Rucksack pro Person, Filter und Verpflegung für 3 Tage, Gaskocher, Kraftstoff, Bergeausrüstung, Powerstation und PMR446-Funkgeräte, mit geplanten Routen und Treffpunkten.</li>
+        <li><strong>Kontrolle:</strong> alle 6 Monate. Sommerhitze schadet Wasser, Batterien und Akkus.</li>
+      </ul>
+
+      <h2>Warum ein Notfallkit im Auto</h2>
+      <p>Ein Stau nach starkem Schneefall, eine Panne auf einer Landstraße, ein Stromausfall, bei dem Tankstellen nicht mehr zapfen, oder eine Evakuierung: In solchen Stunden ist kein Geschäft in der Nähe, und manchmal gibt es auch kein Netz. Das Notfallkit im Auto ist nicht der <a href="/vorsorge/notfallrucksack/">Notfallrucksack</a> für zu Hause. Es bleibt dauerhaft im Kofferraum und ist dafür gedacht, <strong>im stehenden Auto durchzuhalten</strong>, bis Hilfe kommt oder die Straße wieder frei ist.</p>
+
+      <h2 id="pflicht">Pflichtausstattung in Deutschland</h2>
+      <ul>
+        <li><strong>Warndreieck</strong>, um eine Unfall- oder Pannenstelle abzusichern.</li>
+        <li><strong>Warnweste</strong>, griffbereit im Innenraum. Ziehen Sie sie an, bevor Sie auf der Fahrbahn aussteigen.</li>
+        <li><strong>Verbandkasten</strong> nach DIN 13164. Der Inhalt hat ein Haltbarkeitsdatum.</li>
+      </ul>
+      <p>Im Winter gilt die <strong>situative Winterreifenpflicht</strong>: Bei Glatteis, Schneeglätte, Schneematsch, Eis- oder Reifglätte dürfen Sie nur mit Winterreifen fahren. <strong>Schneeketten</strong> sind Pflicht, wenn das Verkehrszeichen „Schneeketten vorgeschrieben“ steht. Nehmen Sie bei Winterfahrten außerdem Eiskratzer, Handfeger und eine kleine Schaufel mit.</p>
+
+      <h2 id="stufe-1">Stufe 72 Stunden: die Grundbox im Kofferraum</h2>
+      <p>Das Minimum für alle, die Auto fahren, das ganze Jahr. Alles passt in eine Kiste oder Tasche im Kofferraum, außer dem, was in Griffweite gehören muss.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Was</th><th>Wofür</th><th>Ansehen</th></tr></thead>
+        <tbody>{stufe1.map(([a, b, ls]) => <tr><td>{a}</td><td>{b}</td><td>{ls.map(([t, asin], i) => <>{i > 0 && ' · '}<a href={link(asin)} rel="sponsored nofollow noopener" target="_blank">{t}</a></>)}{ls.length === 0 && '–'}</td></tr>)}</tbody>
+      </table></div>
+      <p>Der <strong>Notfallhammer mit Gurtschneider</strong> gehört in Griffweite der Fahrerin oder des Fahrers (Handschuhfach oder Türablage), nicht in den Kofferraum: Wenn Sie ihn brauchen, kommen Sie nicht mehr dorthin.</p>
+
+      <h2 id="stufe-2">Stufe Fortgeschritten: Stunden oder eine Nacht liegen bleiben</h2>
+      <p>Für lange Fahrten, Mittelgebirge und Alpenrand, den Winter oder wer oft allein unterwegs ist. Ergänzen Sie alles aus Stufe 1 um:</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Was</th><th>Wofür</th><th>Ansehen</th></tr></thead>
+        <tbody>{stufe2.map(([a, b, ls]) => <tr><td>{a}</td><td>{b}</td><td>{ls.map(([t, asin], i) => <>{i > 0 && ' · '}<a href={link(asin)} rel="sponsored nofollow noopener" target="_blank">{t}</a></>)}</td></tr>)}</tbody>
+      </table></div>
+      <p>Probieren Sie Schneeketten <strong>zu Hause</strong> bei Licht aus, nicht erst nachts im Schneesturm am Straßenrand.</p>
+
+      <h2 id="stufe-3">Stufe Prepper: evakuieren und mehrere Tage durchhalten</h2>
+      <p>Für alle, die das Auto als Evakuierungsmittel und Schutzraum für mehrere Tage nutzen wollen, etwa bei Hochwasser, Waldbrand oder einem langen Stromausfall. Ergänzen Sie die beiden ersten Stufen um:</p>
+      <ul>
+        <li><strong>Einen Rucksack pro Person</strong>, zu Hause gepackt und in Minuten im Kofferraum. <a href={link('B08H7VNC8S')} rel="sponsored nofollow noopener" target="_blank">Mountaintop Rucksack 40 l</a>. Siehe <a href="/vorsorge/notfallrucksack/">Notfallrucksack</a>.</li>
+        <li><strong>Tragbarer Wasserfilter</strong> und <strong>Verpflegung für 3 Tage</strong> pro Person. <a href={link('B071Y4F3JD')} rel="sponsored nofollow noopener" target="_blank">Sawyer Mini Wasserfilter</a> · <a href="/ausruestung/notnahrung/">Notnahrung</a>.</li>
+        <li><strong>Gaskocher und Kartuschen</strong>, um außerhalb des Autos zu kochen oder Wasser zu erwärmen, niemals im Fahrzeug. <a href={link('B09KNQL782')} rel="sponsored nofollow noopener" target="_blank">Campingaz Camp Bistro 3</a> · <a href={link('B0743DBWBW')} rel="sponsored nofollow noopener" target="_blank">Gaskartuschen</a>.</li>
+        <li><strong>Zugelassener Kraftstoffkanister</strong>, unter Beachtung der gesetzlichen Transportgrenzen, gut gesichert und belüftet. <a href={link('B000VD1TOC')} rel="sponsored nofollow noopener" target="_blank">hünersdorff Kanister 10 l</a>.</li>
+        <li><strong>Abschleppseil, Klappspaten und Sandbleche</strong>, um aus Schlamm, Sand oder Schnee freizukommen. <a href={link('B0DGQPPWRX')} rel="sponsored nofollow noopener" target="_blank">Abschleppseil</a> · <a href={link('B09WHFTYH2')} rel="sponsored nofollow noopener" target="_blank">Klappspaten</a> · <a href={link('B0DLN1Y3L7')} rel="sponsored nofollow noopener" target="_blank">Sandbleche</a>.</li>
+        <li><strong>Powerstation und faltbares Solarpanel</strong>, um Handys, Radio und Licht tagelang zu laden. <a href={link('B0BFQC1CNQ')} rel="sponsored nofollow noopener" target="_blank">EcoFlow RIVER 2</a> · <a href={link('B0GMVJ641B')} rel="sponsored nofollow noopener" target="_blank">Dyness Solarpanel 100 W</a>.</li>
+        <li><strong>PMR446-Funkgeräte</strong>, um im Konvoi mit einem zweiten Auto ohne Netz Verbindung zu halten. <a href={link('B07DYFZQTS')} rel="sponsored nofollow noopener" target="_blank">Motorola Talkabout T42, 2er-Set</a>.</li>
+        <li><strong>Plan:</strong> zwei Evakuierungsrouten im Straßenatlas markiert, mit der Familie vereinbarte Treffpunkte und die Regel, <strong>den Tank nie unter halb voll fallen zu lassen</strong> (oder den Akku nicht unter 50 %, wenn Sie elektrisch fahren).</li>
+      </ul>
+
+      <h2 id="kontrolle">Kontrolle alle 6 Monate: die Sommerhitze</h2>
+      <p>In einem in der Sonne geparkten Auto kann es im Innenraum über 60 °C heiß werden. Diese Hitze:</p>
+      <ul>
+        <li><strong>verdirbt Wasser in Flaschen</strong>, das monatelang im Auto liegt, und lässt Verpflegung schneller schlecht werden;</li>
+        <li><strong>verkürzt die Lebensdauer von Batterien und Akkus</strong> in Powerbank, Starthilfe und Taschenlampen.</li>
+      </ul>
+      <p><strong>Prüfen Sie das Kit deshalb alle 6 Monate:</strong> Tauschen Sie abgelaufenes Wasser und Verpflegung aus, ebenso Wasser, das den Sommer im Auto verbracht hat, laden Sie Powerbank und Starthilfe auf und kontrollieren Sie Batterien und Verbandkasten.</p>
+
+      <h2 id="schnee">Wenn Sie im Schnee festsitzen</h2>
+      <ol>
+        <li><strong>Bleiben Sie im Auto.</strong> Draußen ist es kälter, und man verliert schnell die Orientierung.</li>
+        <li><strong>Warnblinkanlage einschalten</strong> und <strong>112</strong> rufen, wenn Sie Hilfe brauchen.</li>
+        <li><strong>Auspuff freihalten.</strong> Ist er von Schnee bedeckt, können Abgase mit Kohlenmonoxid in den Innenraum gelangen. Kohlenmonoxid ist geruchlos. Mehr dazu beim <a href="/ausruestung/co-melder/">CO-Melder</a>.</li>
+        <li><strong>Motor nur zeitweise laufen lassen</strong> und regelmäßig lüften.</li>
+        <li><strong>Warm einpacken</strong> und bewegen. Nicht bei laufendem Motor einschlafen.</li>
+      </ol>
+      <p>Vor einer Fahrt bei Schneewarnung: Wenn möglich, nicht fahren; Wetterwarnungen prüfen und mit vollem Tank starten. Mehr im <a href="/notfall/kaelte/">Playbook Kälte und Schnee</a>.</p>
+
+      <h2 id="hochwasser">Die Lehre aus dem Ahrtal 2021</h2>
+      <p>Am 14. Juli 2021 traf die Flut im Ahrtal und in weiteren Teilen von Rheinland-Pfalz und Nordrhein-Westfalen viele Orte binnen weniger Stunden. Mehr als 180 Menschen starben. Bei Hochwasser wird das Auto zur Falle:</p>
+      <ul>
+        <li><strong>Fahren Sie nicht in überflutete Gebiete</strong>, Unterführungen oder Straßen mit Wasser, auch wenn es wenig aussieht. Schon wenige Dutzend Zentimeter fließendes Wasser können ein Auto mitreißen.</li>
+        <li><strong>Steigt das Wasser um das Auto, verlassen Sie es</strong>, bevor es die Türen erreicht, und suchen Sie höher gelegenes Gelände. Hier zählt, dass der Notfallhammer in Griffweite liegt.</li>
+        <li><strong>Holen Sie das Auto nie aus einer Tiefgarage</strong>, wenn das Wasser schon steigt.</li>
+      </ul>
+      <Callout tone="warning" title="Erst die Menschen, dann das Auto">
+        <p>Schritt für Schritt erklärt im <a href="/notfall/hochwasser/">Playbook Hochwasser</a>.</p>
+      </Callout>
+
+      <h2>Mit Kindern, älteren Menschen oder Haustieren</h2>
+      <p>Ergänzen Sie deren Bedarf: Windeln, Milch, Medikamente, Futter und Wasser für das Tier. Im Sommer <strong>niemals Kinder, ältere Menschen oder Tiere im geparkten Auto lassen</strong>.</p>
+
+      <h2>Weiterlesen</h2>
+      <ul>
+        <li><a href="/vorsorge/notfallrucksack/">Notfallrucksack: Grundausstattung</a>, <a href="/vorsorge/notfallrucksack/fortgeschritten/">Fortgeschritten</a> und <a href="/vorsorge/notfallrucksack/prepper/">Prepper-Level</a></li>
+        <li><a href="/notfall/evakuierung/">Playbook Evakuierung</a></li>
+        <li><a href="/notfall/hochwasser/">Playbook Hochwasser</a></li>
+        <li><a href="/notfall/kaelte/">Playbook Kälte und Schnee</a></li>
+        <li><a href="/ausruestung/powerbank/">Powerbank</a> und <a href="/ausruestung/kurbelradio/">Kurbelradio</a></li>
+      </ul>
+    </div>
+    <AffiliateNote />
+    <div id="faq"><Faq items={faq} /></div>
+    <Sources items={[
+      { nombre: 'BBK: Ratgeber Vorsorgen für Krisen und Katastrophen', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Ratgeber-Checkliste/ratgeber-checkliste_node.html' },
+      { nombre: 'ADAC: Winterreifenpflicht in Deutschland', url: 'https://www.adac.de/verkehr/recht/verkehrsvorschriften-deutschland/winterreifenpflicht/' },
+    ]} updated={new Date('2026-12-17')} />
+  </section>
+</Base>
+<style>
+  .table-scroll{overflow-x:auto}
+  .prose :global(table){width:100%;border-collapse:collapse;font-size:var(--size-sm)}
+  .prose :global(th),.prose :global(td){border-bottom:1px solid var(--color-border);padding:.5em .6em;text-align:left;vertical-align:top}
+</style>

@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import CategoryCard from '../../components/CategoryCard.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { CATEGORIAS } from '../../data/categorias';
+const pbs = (await getCollection('playbooks')).sort((a, b) => a.data.orden - b.data.orden);
+const crumbs = [{ name: 'Vorsorge', href: '/vorsorge/' }];
+---
+<Base title="Notfallvorsorge: Checklisten für Basis, Fortgeschrittene und Prepper" description="Schritt für Schritt vorsorgen in 12 Kategorien (Trinkwasser, Notvorrat, Strom, Erste Hilfe, Notfallrucksack …): Basis-Stufe für alle, Fortgeschrittenen-Stufe für mehr Autonomie und Prepper-Stufe für alle, die es genau nehmen." crumbs={crumbs}>
+  <section class="phero">
+    <div class="phero__img"><Photo k="mochila" eager sizes="100vw" /></div>
+    <div class="container phero__inner">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow"><Icon name="shield-check" size={16} /> Vorsorge</p>
+      <h1>Vorsorge ist für das Davor</h1>
+      <p class="lead">Zwölf Bereiche, drei Stufen. Beginnen Sie mit der <strong>Basis</strong>: Sie entspricht dem, was das BBK jedem Haushalt empfiehlt, nämlich sich möglichst zehn Tage selbst versorgen zu können (mindestens drei Tage). Danach folgt <strong>Fortgeschritten</strong>. Und wer die Herausforderung mag, findet eine dritte Stufe: <a href="/vorsorge/prepper/"><strong>Prepper</strong></a>.</p>
+    </div>
+  </section>
+  <section class="container section--tight">
+    <div class="legend">
+      <div class="legend__b"><span class="badge badge--basic"><Icon name="circle-dot" size={12} /> Basis</span><p>Für alle. Günstig, schnell erledigt und ausreichend für einen mehrtägigen Stromausfall oder Hochwasser. Ohne Übertreibung.</p></div>
+      <div class="legend__a"><span class="badge badge--advanced"><Icon name="layers" size={12} /> Fortgeschritten</span><p>Für 1–2 Wochen Autonomie und mehr: Solarstrom, Wasseraufbereitung, Radio, Redundanz.</p></div>
+      <div class="legend__p"><span class="badge badge--prepper"><Icon name="flame" size={12} /> Prepper</span><p>Für alle, die es ernst meinen: Jahresvorrat, Inselstrom, Kurzwellenfunk, Bug-out. <a href="/vorsorge/prepper/">Zur Prepper-Stufe</a>.</p></div>
+    </div>
+    <h2 class="t">Nach Kategorie</h2>
+    <div class="grid grid--4">{CATEGORIAS.map((c) => <CategoryCard c={c} />)}</div>
+  </section>
+  <section class="section section--subtle" id="nach-risiko">
+    <div class="container">
+      <p class="eyebrow"><Icon name="target" size={16} /> Nach Risiko</p>
+      <h2>Gezielt auf ein Szenario vorbereiten</h2>
+      <p class="muted">Was Sie vor jeder Art von Notlage haben sollten, in der Basis- und Fortgeschrittenen-Version. Jede Seite verweist auf das passende Krisen-Playbook.</p>
+      <div class="risks">
+        {pbs.map((p) => (
+          <a class="risk" href={`/vorsorge/nach-risiko/${p.id}/`}>
+            <span class="risk__i"><Icon name={p.data.icon} size={22} /></span>
+            <span><strong>{p.data.nombre}</strong><small>{p.data.prepara.basico.length} Basis · {p.data.prepara.avanzado.length} Fortgeschritten</small></span>
+            <Icon name="arrow-right" size={18} class="risk__go" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container start">
+      <div>
+        <h2>Sie wissen nicht, wo Sie anfangen sollen?</h2>
+        <p class="muted">In einem Nachmittag geschafft: eine kurze Einkaufsliste, ein Familienplan und ein Rucksack. Wir haben alles vorbereitet.</p>
+        <div class="row"><a class="btn btn--primary btn--lg" href="/start/">Hier starten</a><a class="btn btn--ghost btn--lg" href="/start/dein-level/">Test: Welche Stufe passt zu Ihnen?</a></div>
+      </div>
+      <Photo k="familia" widths={[500, 900]} sizes="(min-width:900px) 45vw, 100vw" ratio="4/3" class="rounded" />
+    </div>
+  </section>
+  <Newsletter />
+</Base>
+<style>
+  .legend{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin:var(--space-2) 0 var(--space-10)}
+  .legend > div{background:var(--color-surface);border-radius:var(--radius-md);padding:var(--space-5);border:1px solid var(--color-border)}
+  .legend__b{border-left:5px solid var(--color-basic)!important}
+  .legend__a{border-left:5px solid var(--color-advanced)!important}
+  .legend__p{border-left:5px solid var(--color-prepper)!important}
+  .legend p{margin:.6em 0 0;color:var(--color-text-muted);font-size:var(--size-sm)}
+  .t{margin-bottom:var(--space-6)}
+  .risks{display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:var(--space-6)}
+  .risk{display:flex;gap:var(--space-3);align-items:center;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4);text-decoration:none;color:var(--color-text);transition:border-color var(--motion-fast),transform var(--motion-fast)}
+  .risk:hover{border-color:var(--color-primary);transform:translateY(-2px)}
+  .risk__i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--color-secondary-soft);color:var(--color-primary);flex:none}
+  .risk small{display:block;color:var(--color-text-muted);font-size:var(--size-xs)}
+  .risk :global(.risk__go){margin-left:auto;color:var(--color-text-muted)}
+  .start{display:grid;gap:var(--space-10);grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:center}
+  .row{display:flex;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-6)}
+  .start :global(.rounded){border-radius:var(--radius-lg)}
+</style>

@@ -1,0 +1,66 @@
+---
+import Print from '../../../../layouts/Print.astro';
+import PrintHeader from '../../../../components/PrintHeader.astro';
+import { SITE } from '../../../../data/site';
+const kit = [
+  ['Eine LED-Lampe pro Person (am besten Stirnlampe)', 'und Ersatzbatterien'],
+  ['Batterie- oder Kurbelradio', 'für amtliche Durchsagen'],
+  ['Geladene Powerbank', 'und Kabel für alle Handys'],
+  ['Getränke: 2 Liter pro Person und Tag', 'für 10 Tage = 20 Liter (mindestens 3 Tage)'],
+  ['Essen ohne Kühlung und ohne langes Kochen', 'für 10 Tage + Dosenöffner'],
+  ['Bargeld in kleinen Scheinen', 'ohne Netz funktionieren Kartenterminals nicht'],
+  ['Medikamente für 1 Woche', '+ Verbandkasten'],
+  ['Decken und warme Kleidung', 'im Sommer: leichte Kleidung, Sonnenschutz'],
+  ['Wichtige Nummern auf Papier', 'und dieses Blatt am Kühlschrank'],
+  ['Autotank über der Hälfte', 'falls Sie den Ort wechseln müssen'],
+];
+const pasos = [
+  'Prüfen Sie, ob nur Ihre Wohnung betroffen ist (Sicherungskasten) oder die ganze Straße.',
+  'Ziehen Sie empfindliche Geräte ab. Lassen Sie eine Lampe eingeschaltet, um zu merken, wann der Strom zurückkehrt.',
+  'Radio einschalten. Das Handy nur sparsam nutzen (Energiesparmodus, Kurznachrichten).',
+  'Kühl- und Gefrierschrank geschlossen lassen: Der Kühlschrank hält etwa 4 Stunden, ein voller Gefrierschrank bis etwa 48 Stunden.',
+  'Keine Kerzen unbeaufsichtigt, keine Grills, Gaskocher oder Stromerzeuger in Räumen (Brand- und Kohlenmonoxidgefahr).',
+  'Kümmern Sie sich um Angewiesene: ältere Nachbarn, Menschen mit Medizingeräten.',
+  'Ist jemand in Gefahr: 112.',
+];
+---
+<Print title="Basis-Set für den Stromausfall">
+  <PrintHeader kicker="Kostenlose Checkliste" title="Basis-Set für den Stromausfall" subtitle="Am Kühlschrank aufhängen. Abhaken, was Sie schon haben, und alle 6 Monate prüfen." url={`${SITE.url}/notfall/stromausfall/`} color="#E3A008" />
+  <div class="cols">
+    <section class="kit">
+      <h2>Das gehört ins Haus</h2>
+      <ul>{kit.map(([a, b]) => <li><span class="box" /><span><strong>{a}</strong><br /><small>{b}</small></span></li>)}</ul>
+    </section>
+    <section class="now">
+      <h2>Wenn der Strom ausfällt</h2>
+      <ol>{pasos.map((p) => <li>{p}</li>)}</ol>
+      <div class="tel">
+        <strong>112</strong><span>Notruf · Deutschland und EU · Polizei: 110</span>
+      </div>
+      <div class="mine">
+        <h3>Meine Nummern</h3>
+        <p>Familie: __________________________</p>
+        <p>Kontakt außerhalb der Stadt: _______</p>
+        <p>Hausarzt: _________________________</p>
+        <p>Treffpunkt: _______________________</p>
+      </div>
+    </section>
+  </div>
+  <footer class="pf"><span>Ratgeber: zufluchtmodus.de/notfall/stromausfall/</span><span>Allgemeine Informationen. Folgen Sie immer den amtlichen Anweisungen.</span></footer>
+</Print>
+<style>
+  .cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:6mm;min-width:0}
+  @media screen and (max-width:700px){.cols{grid-template-columns:1fr}}
+  h2{font-size:14pt;margin-bottom:3mm}
+  .kit li{display:flex;gap:3mm;padding:2mm 0;border-bottom:.3mm solid #E5DDCB;font-size:10.5pt;min-width:0}
+  .kit small{color:#5C5A50;font-size:8.5pt}
+  .box{flex:none;width:4.5mm;height:4.5mm;border:.5mm solid #14352F;border-radius:1mm;margin-top:.5mm}
+  .now{background:#FDEEE3;border-radius:3mm;padding:4mm 5mm}
+  .now ol{margin:0;padding-left:5mm;font-size:10pt;display:grid;gap:1.6mm}
+  .tel{display:flex;gap:3mm;align-items:center;flex-wrap:wrap;background:#C2410C;color:#fff;border-radius:2.5mm;padding:2.5mm 4mm;margin:4mm 0;min-width:0;max-width:100%}
+  .tel strong{font:800 22pt/1 var(--font-heading)}
+  .mine h3{font-size:11pt;margin-bottom:2mm}
+  .mine p{margin:0 0 2.6mm;font-size:9.5pt;color:#43443C}
+  .pf{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2mm;margin-top:6mm;padding-top:2mm;border-top:.3mm solid #E5DDCB;font-size:7.5pt;color:#7D7767;min-width:0}
+  .rec{font-style:normal;font-weight:700;font-size:8.5pt;letter-spacing:.04em;text-transform:uppercase}
+</style>

@@ -1,0 +1,138 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import Icon from '../../../../components/Icon.astro';
+import Callout from '../../../../components/Callout.astro';
+import Faq from '../../../../components/Faq.astro';
+import Sources from '../../../../components/Sources.astro';
+import ProductBox from '../../../../components/ProductBox.astro';
+import AffiliateNote from '../../../../components/AffiliateNote.astro';
+import { SITE } from '../../../../data/site';
+import KitFotos from '../../../../components/KitFotos.astro';
+const URL_ = `${SITE.url}/notfall/stromausfall/gaskocher-notfall-kaufberatung/`;
+const crumbs = [{ name: 'Notfall', href: '/notfall/' }, { name: 'Stromausfall', href: '/notfall/stromausfall/' }, { name: 'Gaskocher für den Notfall', href: '/notfall/stromausfall/gaskocher-notfall-kaufberatung/' }];
+const title = 'Gaskocher für den Notfall: Kaufberatung, Gasvorrat und sichere Nutzung bei Stromausfall';
+const desc = 'Welcher Gaskocher eignet sich für den Notfall? Kartuschentypen im Vergleich (Stech-, Ventil-, Bajonettkartusche), Gasbedarf pro Person, sichere Nutzung auf dem Balkon und Lagerung. Mit geprüften Produkten.';
+const kartuschen = [
+  ['Stechkartusche (z. B. CP 250)', 'Wird beim Aufsetzen angestochen und lässt sich danach nicht mehr abnehmen', 'Günstig, einfache Kocher', 'Nur ein Gerät pro Kartusche, Restgas bleibt im Kocher'],
+  ['Ventilkartusche, Schraub- oder Easy-Clic-Ventil (z. B. Campingaz CV 300 Plus)', 'Selbstdichtendes Ventil, jederzeit abnehmbar', 'Campingaz-Geräte, Kocher mit CV-Anschluss', 'Anschluss muss zum Gerät passen'],
+  ['Ventilkartusche mit Bajonett (MSF-1A, 227 g Butan)', 'Selbstdichtendes Ventil, einrasten und drehen', 'Viele Koffer-Kocher, Baumärkte, große Auswahl', 'Reines Butan, bei Kälte schwächer'],
+  ['Gasflasche (Propan, 5 oder 11 kg)', 'Große Menge, Druckminderer und Schlauch nötig', 'Terrasse, Garten, Grill', 'Schwer, Pfandflasche, Schlauchprüfung nötig'],
+];
+const bedarf = [
+  ['1 Person', 'ca. 40 g', 'ca. 280 g', 'ca. 400 g', '2 Kartuschen à 227 g'],
+  ['2 Personen', 'ca. 80 g', 'ca. 560 g', 'ca. 800 g', '4 Kartuschen à 227 g'],
+  ['4 Personen', 'ca. 160 g', 'ca. 1.120 g', 'ca. 1.600 g', '8 Kartuschen à 227 g'],
+];
+const faq = [
+  { q: 'Welcher Gaskocher ist der beste für den Notfall?', a: 'Den einen besten gibt es nicht, aber es gibt klare Kriterien: Er sollte mit einem leicht erhältlichen Kartuschentyp laufen, eine Piezozündung und stufenlose Regelung haben, stabil stehen und einen Sicherheitsmechanismus für die Kartusche besitzen. Für den Haushalt sind einflammige Koffer-Kocher mit 227-g-Bajonettkartusche (MSF-1A) eine verbreitete, günstige Wahl, wenn Sie die Kartuschen ohnehin überall nachkaufen können.' },
+  { q: 'Wie viel Gas brauche ich für den Stromausfall?', a: 'Als Faustwert gelten rund 40 g Gas je Person und Tag für warme Mahlzeiten und Getränke. Für zwei Personen und 10 Tage sind das etwa 800 g, also vier Kartuschen à 227 g. Rechnen Sie bei Kälte, Wind und Wasserkochen für Wärmflaschen mit einem Puffer von 30 bis 50 Prozent.' },
+  { q: 'Darf ich einen Gaskocher in der Wohnung benutzen?', a: 'Nein, nicht ohne Weiteres. Das BBK warnt davor, bei Stromausfall mit Gas, Grill oder Kohle in geschlossenen Räumen zu kochen oder zu heizen (Vergiftungs- und Erstickungsgefahr durch Kohlenmonoxid). Viele Hersteller schreiben „nur im Freien“ in die Anleitung. Nutzen Sie den Kocher auf Balkon, Terrasse oder im Garten und halten Sie sich an die Anleitung und die Hausordnung. Wer ihn dennoch kurz in einem gut belüfteten Raum nutzt, braucht einen <a href="/ausruestung/co-melder/">CO-Melder</a> und offene Fenster.' },
+  { q: 'Wie lange halten Gaskartuschen?', a: 'Gas selbst verdirbt nicht. Auf vielen Kartuschen steht dennoch ein Datum oder eine Chargenangabe, und Dichtungen können altern. Lagern Sie Kartuschen aufrecht, kühl, trocken und nie über 50 °C, zum Beispiel nicht im Auto oder in der Sonne. Prüfen Sie sie einmal im Jahr auf Rost und Beulen und verbrauchen Sie die ältesten zuerst.' },
+  { q: 'Kann ich Gaskartuschen zu Hause lagern?', a: 'Kleine Mengen privat sind üblich. Lagern Sie sie nicht im Keller neben Heizöl, nicht in Fluren und Treppenhäusern (Fluchtwege) und nicht in der Nähe von Zündquellen. Fragen Sie im Mehrfamilienhaus nach der Hausordnung und informieren Sie sich, was Ihre Hausratversicherung zur Lagerung sagt. Das ist keine Rechtsberatung.' },
+  { q: 'Was ist besser: Gaskocher, Spirituskocher oder Brennpaste?', a: 'Gaskocher sind schnell, regelbar und weit verbreitet. Spirituskocher sind sehr robust und funktionieren bei Kälte zuverlässig, brauchen aber mehr Zeit und Brennstoff. Hartbrennstoff-Kocher sind klein und günstig, aber nur für kleine Mengen geeignet. Für einen Haushalt ist ein Gaskocher als Hauptlösung und eine zweite Variante als Reserve sinnvoll. Mehr dazu im Überblick <a href="/ausruestung/campingkocher/">Campingkocher für den Stromausfall</a>.' },
+  { q: 'Warum funktioniert mein Kocher bei Frost schlechter?', a: 'Butan verdampft erst ab etwa 0 °C zuverlässig. Bei Kälte sinkt der Druck, die Flamme wird klein. Ein Butan-Propan-Gemisch wie bei der Campingaz CV 300 Plus verdampft bei tieferen Temperaturen noch besser. Helfen Sie nach, indem Sie die Kartusche vor dem Kochen in der Jacke vorwärmen. Erhitzen Sie sie niemals mit offener Flamme oder in heißem Wasser über Körpertemperatur.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, datePublished: '2026-12-11', dateModified: '2026-12-17', inLanguage: 'de-DE', author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }, mainEntityOfPage: URL_ },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) },
+];
+---
+<Base type="article" title="Gaskocher für den Notfall: Kaufberatung und Gasvorrat" description={desc} crumbs={crumbs} schema={schema} image="/og/notfall-stromausfall.png">
+  <section class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="flame" size={16} /> Kochen ohne Strom</p>
+    <h1>Gaskocher für den Notfall: Kaufberatung, Gasvorrat und sichere Nutzung</h1>
+    <p class="lead">Fällt der Strom aus, bleibt der Elektroherd kalt. Ein Gaskocher mit ausreichend Kartuschen sorgt dann für warmes Essen und heißes Wasser. Wichtig sind der passende Kartuschentyp, ein realistischer Gasvorrat und vor allem die sichere Nutzung im Freien.</p>
+    <Callout tone="danger" title="Lebensgefahr: nicht in geschlossenen Räumen kochen">
+      <ul>
+        <li>Gaskocher, Grill und Kohle gehören <strong>nicht</strong> in Wohnräume, Keller, Garagen, Zelte oder Fahrzeuge. Beim Verbrennen entsteht Kohlenmonoxid (CO), das farb- und geruchlos ist.</li>
+        <li>Nutzen Sie den Kocher auf dem Balkon, der Terrasse oder im Garten, mit Abstand zu Wänden, Markisen, Vorhängen und Holz.</li>
+        <li>Lesen Sie die Anleitung. Viele Hersteller erlauben die Nutzung nur im Freien.</li>
+        <li>Bei Kopfschmerz, Schwindel oder Übelkeit: ins Freie, Notruf 112.</li>
+      </ul>
+    </Callout>
+    <div class="prose">
+      <h2 id="worauf">Worauf es beim Kauf ankommt</h2>
+      <p>Für den Notfall zählt nicht die höchste Wattzahl, sondern dass der Kocher sicher steht, zuverlässig zündet und Sie Nachschub bekommen. Diese Punkte sollten Sie vergleichen:</p>
+      <ul>
+        <li><strong>Kartuschentyp:</strong> Das ist die wichtigste Entscheidung, siehe Tabelle unten. Der Kocher und die Kartusche müssen zusammenpassen.</li>
+        <li><strong>Zündung:</strong> Eine Piezozündung spart Streichhölzer, fällt aber irgendwann aus. Legen Sie immer ein Stabfeuerzeug oder Streichhölzer dazu.</li>
+        <li><strong>Standfestigkeit:</strong> Breite Auflage, rutschfeste Füße, ein Topfträger für Ihre Töpfe. Schwere Töpfe und Kocher mit kleiner Auflage kippen leichter.</li>
+        <li><strong>Sicherheitsmechanismen:</strong> Kartuschensicherung („Lock“), Überdruckschutz oder Abschaltung bei Überhitzung der Kartusche. Prüfen Sie die Herstellerangaben.</li>
+        <li><strong>Leistung und Regelung:</strong> 1.500 bis 2.500 Watt reichen für Haushaltsmengen. Entscheidend ist eine feine, stufenlose Regelung für Nudeln, Reis und Suppe.</li>
+        <li><strong>Transportkoffer:</strong> Er schützt bei der Lagerung vor Staub und Stößen.</li>
+        <li><strong>Prüfzeichen:</strong> Achten Sie auf CE-Kennzeichnung und die Angaben zu den europäischen Normen für Gasgeräte. Testergebnisse geben wir nicht wieder, wenn wir sie nicht selbst geprüft haben. Aktuelle Tests finden Sie etwa bei der Stiftung Warentest.</li>
+      </ul>
+
+      <h2 id="kartuschen">Kartuschentypen im Vergleich</h2>
+      <table>
+        <thead><tr><th>Typ</th><th>Eigenschaft</th><th>Geeignet für</th><th>Nachteil</th></tr></thead>
+        <tbody>{kartuschen.map(([a, b, c, d]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>)}</tbody>
+      </table>
+      <p>Wichtig ist die Verfügbarkeit im Krisenfall: Wenn Sie einen Standardtyp wählen, den es in Baumärkten, Discountern und im Onlinehandel gibt, kommen Sie leichter an Nachschub. Kaufen Sie Kartuschen immer passend zum Kocher und vermischen Sie keine Anschlüsse mit Adaptern, die nicht vom Hersteller freigegeben sind.</p>
+
+      <h2 id="gasbedarf">Wie viel Gas brauche ich? Die Rechnung</h2>
+      <p>Für warme Mahlzeiten und heißes Wasser genügen im Schnitt etwa 40 g Gas je Person und Tag. Das deckt ein warmes Essen und ein paar Heißgetränke. Die folgende Tabelle zeigt, was das für einen Zeitraum von 7 und 10 Tagen bedeutet. Rechnen Sie bei Kälte und Wind einen Puffer ein.</p>
+      <table>
+        <thead><tr><th>Haushalt</th><th>Pro Tag</th><th>7 Tage</th><th>10 Tage</th><th>Kartuschen 227 g (10 Tage)</th></tr></thead>
+        <tbody>{bedarf.map(([a, b, c, d, e]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>)}</tbody>
+      </table>
+      <p>Zum Vergleich: Ein Kocher mit rund 160 g Gasverbrauch pro Stunde bei voller Leistung verbraucht in 15 Minuten etwa 40 g. Wer kurz kocht und das Wasser gleich weiter nutzt (Thermoskanne, Wärmflasche), kommt weiter. Einen Überblick über den gesamten Vorrat finden Sie in der <a href="/notvorrat/">Notvorrat-Liste</a>.</p>
+
+      <h2 id="empfehlung">Empfehlung: einfacher Koffer-Kocher plus Kartuschen</h2>
+      <p>Für Mietwohnung mit Balkon oder Haus mit Terrasse ist ein einflammiger Koffer-Kocher mit Standardkartusche ein pragmatischer Einstieg. Wir haben auf Amazon.de geprüft, dass die folgenden Artikel aktuell als eigene Produkteinträge vorhanden sind. Lesen Sie vor dem Kauf die aktuellen Bewertungen und Hinweise und prüfen Sie, welcher Kartuschentyp zu Ihrem Gerät passt.</p>
+      <AffiliateNote />
+      <ProductBox id="campingaz-camp-bistro-3-de" />
+      <ProductBox id="campingaz-cp250-10er-de" />
+      <h3>Wenn Sie schon Campingaz-Geräte haben</h3>
+      <p>Besitzen Sie einen Campingaz-Kocher, einen Grill oder eine Gaslampe mit CV-Ventil, bleiben Sie bei dem passenden Kartuschentyp. Ein Butan-Propan-Gemisch wie die CV 300 Plus verdampft laut Hersteller auch bei kühleren Temperaturen noch zuverlässig.</p>
+      <ProductBox id="campingaz-cv300-plus-4er" />
+
+      <h2 id="nutzung">So nutzen Sie den Gaskocher sicher</h2>
+      <ol>
+        <li><strong>Standort wählen:</strong> Draußen, windgeschützt, auf ebenem, nicht brennbarem Untergrund. Abstand zu Wänden, Markisen und Möbeln. Kein Kochen unter Dachvorsprüngen mit Brandgefahr.</li>
+        <li><strong>Kartusche prüfen:</strong> Dichtung und Ventil sichtbar intakt, keine Beulen, kein Gasgeruch.</li>
+        <li><strong>Kartusche anschließen:</strong> Kocher aus, Regler zu, Kartusche nach Anleitung einsetzen und einrasten lassen.</li>
+        <li><strong>Zünden:</strong> Piezo drücken oder Stabfeuerzeug nutzen. Nicht über den Brenner beugen.</li>
+        <li><strong>Passenden Topf verwenden:</strong> Nicht größer als vom Hersteller angegeben. Zu große Töpfe stauen Hitze und können die Kartusche überhitzen.</li>
+        <li><strong>Nie unbeaufsichtigt lassen.</strong> Kinder und Haustiere fernhalten.</li>
+        <li><strong>Ausschalten:</strong> Regler zu, Flamme erlischt, Kartusche bei Ventiltypen abnehmen. Erst abkühlen lassen.</li>
+        <li><strong>Gasgeruch:</strong> Flamme aus, Zündquellen vermeiden, Kartusche im Freien prüfen. Bei einem Leck im Haus: Fenster auf, ins Freie, kein Lichtschalter, Notruf 112.</li>
+      </ol>
+      <p>Der <a href="/ausruestung/co-melder/">CO-Melder</a> ersetzt keine Vorsicht, ist aber eine günstige Absicherung für Wohnungen mit Gasthermen, Kaminöfen oder Notheizungen. Im Winter lesen Sie bei Stromausfall auch den Ratgeber <a href="/notfall/stromausfall/heizen-ohne-strom-winter/">Heizen ohne Strom im Winter</a>.</p>
+      <ProductBox id="ei208d-co-melder" />
+
+      <h2 id="lagerung">Gasvorrat richtig lagern</h2>
+      <ul>
+        <li><strong>Aufrecht, kühl und trocken:</strong> Nie im Auto, nie in der Sonne, nie über 50 °C.</li>
+        <li><strong>Außerhalb von Fluchtwegen:</strong> Nicht im Treppenhaus, Flur oder Keller-Gang.</li>
+        <li><strong>Getrennt von Zündquellen:</strong> Nicht neben Heizung, Ofen oder Elektrogeräten.</li>
+        <li><strong>Kontrolle:</strong> Einmal im Jahr auf Rost, Beulen und Undichtigkeit prüfen. Beschädigte Kartuschen im Freien entleeren und nach örtlichen Regeln entsorgen.</li>
+        <li><strong>Kein Umfüllen:</strong> Kartuschen niemals selbst nachfüllen oder aufstechen.</li>
+      </ul>
+
+      <h2 id="mietwohnung">Mietwohnung ohne Balkon: Alternativen</h2>
+      <p>Wer keinen Außenplatz hat, sollte zuerst auf Lebensmittel setzen, die ohne Kochen auskommen: Brot, Konserven, Müsli, Nüsse, Haferflocken, Trockenfrüchte. Wie lange Vorräte halten, zeigt der Artikel <a href="/notvorrat/haltbarkeit/">Notvorrat-Haltbarkeit</a>. Ergänzen Sie dazu eine Thermoskanne, mit der sich heißes Wasser aus Gemeinschaftsflächen, Hof oder Garten mitnehmen lässt. Bei längerem Ausfall informieren Sie sich bei der Gemeinde über Notfall-Anlaufstellen.</p>
+
+      <h2 id="checkliste">Checkliste Kochen ohne Strom</h2>
+      <ul>
+        <li>Gaskocher mit Koffer und passenden Kartuschen (Basis: 40 g pro Person und Tag)</li>
+        <li>Stabfeuerzeug und Streichhölzer als Reserve zur Piezozündung</li>
+        <li>Topf mit Deckel in passender Größe, Wasserkocher-Ersatz (Wasserkessel)</li>
+        <li>Thermoskanne, Wärmflasche</li>
+        <li>CO-Melder mit frischer Batterie</li>
+        <li>Feuerfeste Unterlage, Topflappen, Feuerlöschdecke in Reichweite</li>
+        <li>Lebensmittel, die mit wenig Wasser und kurzer Kochzeit auskommen (Nudeln, Reis, Linsen, Instant-Suppen)</li>
+      </ul>
+      <p>Den Gesamtüberblick zum Thema finden Sie im <a href="/notfall/stromausfall/">Stromausfall-Ratgeber</a>.</p>
+    </div>
+    <KitFotos />
+    <Faq items={faq} />
+    <Sources items={[
+      { nombre: 'BBK: Vorsorge und Handeln bei Stromausfall', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Stromausfall/stromausfall_node.html' },
+      { nombre: 'BBK: Ratgeber für Notfallvorsorge und richtiges Handeln in Notsituationen', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Ratgeber/ratgeber_node.html' },
+      { nombre: 'Verbraucherzentrale: Was tun bei Stromausfall?', url: 'https://www.verbraucherzentrale.de/energie/strom-sparen/was-tun-bei-stromausfall-gut-vorbereitet-und-richtig-handeln-116320' },
+    ]} updated={new Date('2026-12-17')} />
+  </section>
+</Base>

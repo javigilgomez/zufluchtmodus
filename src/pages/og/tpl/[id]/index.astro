@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { photo } from '../../../../data/photos';
+import { CATEGORIAS } from '../../../../data/categorias';
+import '../../../../styles/tokens.css';
+export async function getStaticPaths() {
+  const pbs = await getCollection('playbooks');
+  return [
+    { params: { id: 'default' }, props: { kicker: 'Notfallvorsorge für Deutschland', title: 'Vorsorge ohne Panik. Mit Plan.', ph: 'hero', pb: false } },
+    { params: { id: 'notvorrat' }, props: { kicker: 'Notvorrat · BBK-Empfehlung', title: 'Notvorrat-Liste für 10 Tage', sub: '20 Liter Getränke und rund 14 kg Lebensmittel pro Person. Mit Checkliste zum Ausdrucken.', ph: 'alimentos', pb: false } },
+    { params: { id: 'notvorrat-checkliste' }, props: { kicker: 'Kostenloses PDF · BBK-basiert', title: 'Notvorrat-Checkliste zum Ausdrucken', sub: 'Über 100 Posten für 10 Tage, mit Mengen pro Person. Zum Abhaken, für Kühlschrank und Vorratsregal.', ph: 'alimentos', pb: false } },
+    { params: { id: 'notvorrat-rechner' }, props: { kicker: 'Kostenloses Werkzeug · BBK & BLE', title: 'Notvorrat-Rechner', sub: 'Ihre persönliche Einkaufsliste für 3, 10 oder 14 Tage: für Ihren Haushalt mit Kindern, Babys und Haustieren.', ph: 'alimentos', pb: false } },
+    { params: { id: 'warn-apps' }, props: { kicker: 'Warnung & Alarm', title: 'NINA, KATWARN & Warntag', sub: 'Cell Broadcast, Warn-Apps und Sirenen: So werden Sie im Ernstfall gewarnt.', ph: 'internet', pb: true } },
+    { params: { id: 'notfall' }, props: { kicker: 'Krisen-Playbook', title: 'Was tun, wenn es passiert', ph: 'incendio', pb: true } },
+    ...pbs.map((p) => ({ params: { id: `notfall-${p.id}` }, props: { kicker: 'Krisen-Playbook', title: p.data.nombre, sub: p.data.subtitle ?? p.data.resumen, ph: p.data.photo, pb: true } })),
+    { params: { id: 'vorsorge-prepper' }, props: { kicker: 'Vorsorge · Prepper-Stufe', title: 'Prepper-Stufe', sub: 'Jahresvorrat, Inselstrom, Funk und mehr. Im Rahmen des deutschen Rechts.', ph: 'mochila', pb: false } },
+    ...CATEGORIAS.map((c) => ({ params: { id: `vorsorge-${c.id}` }, props: { kicker: 'Vorsorge · Basis, Fortgeschritten, Prepper', title: c.nombre, sub: c.claim, ph: c.photo, pb: false } })),
+  ];
+}
+const { kicker, title, sub, ph, pb } = Astro.props as { kicker: string; title: string; sub?: string; ph: string; pb: boolean };
+const img = await getImage({ src: photo(ph).src, width: 1200, format: 'jpeg', quality: 80 });
+---
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>OG {title}</title>
+<style is:global>
+  @font-face{font-family:'Bricolage Grotesque';font-weight:200 800;src:url('/fonts/BricolageGrotesque-Variable.woff2') format('woff2')}
+  @font-face{font-family:'Inter';font-weight:100 900;src:url('/fonts/Inter-Variable.woff2') format('woff2')}
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+  .og{position:relative;width:1200px;height:630px;color:#fff;font-family:var(--font-body);display:flex;flex-direction:column;justify-content:space-between;padding:56px 64px;box-sizing:border-box;background:#0F2A25 center/cover no-repeat}
+  .og::before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(9,28,24,.96) 0%,rgba(9,28,24,.82) 50%,rgba(9,28,24,.35) 100%)}
+  .og.pb::before{background:linear-gradient(100deg,rgba(40,14,4,.96) 0%,rgba(60,20,6,.8) 50%,rgba(60,20,6,.3) 100%)}
+  .og > *{position:relative}
+  .k{display:inline-block;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:22px;padding:10px 16px;border-radius:8px;background:#E3A008;color:#14352F;align-self:flex-start}
+  .pb .k{background:#C2410C;color:#fff}
+  h1{font-family:var(--font-heading);font-size:var(--fs,92px);line-height:1;margin:24px 0 16px;max-width:900px;letter-spacing:-.02em}
+  p{font-size:28px;line-height:1.35;max-width:820px;margin:0;opacity:.9}
+  .logo{height:56px}
+</style></head>
+<body><div class:list={['og', { pb }]} style={`background-image:url(${img.src})`}>
+  <img class="logo" src="/brand/logo-horizontal-simple-dark.svg" alt="" />
+  <div><span class="k">{kicker}</span><h1 style={`--fs:${title.length > 30 ? 60 : title.length > 20 ? 76 : 92}px`}>{title}</h1>{sub && <p>{sub}</p>}</div>
+</div></body></html>

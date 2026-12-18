@@ -1,0 +1,152 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import Icon from '../../../../components/Icon.astro';
+import Callout from '../../../../components/Callout.astro';
+import Faq from '../../../../components/Faq.astro';
+import Sources from '../../../../components/Sources.astro';
+import ProductBox from '../../../../components/ProductBox.astro';
+import AffiliateNote from '../../../../components/AffiliateNote.astro';
+import { SITE } from '../../../../data/site';
+const URL_ = `${SITE.url}/notfall/stromausfall/notstromaggregat-zuhause/`;
+const crumbs = [{ name: 'Notfall', href: '/notfall/' }, { name: 'Stromausfall', href: '/notfall/stromausfall/' }, { name: 'Notstromaggregat für Zuhause', href: '/notfall/stromausfall/notstromaggregat-zuhause/' }];
+const title = 'Notstromaggregat für Zuhause: Größe, Einspeisung, Benzin lagern und sicherer Betrieb';
+const desc = 'Notstromaggregat fürs Haus: Welche Leistung Kühlschrank, Heizungspumpe und Router brauchen, warum Inverter, wie die Einspeisung ins Hausnetz legal klappt, Benzin lagern, CO-Gefahr und Aggregat oder Powerstation im Vergleich.';
+const verbraucher = [
+  ['Router, Modem, Laptop', '20 bis 80 W', 'kaum', 'Inverter nötig (empfindliche Elektronik)'],
+  ['LED-Beleuchtung (mehrere Lampen)', '20 bis 60 W', 'nein', 'Unkritisch'],
+  ['Kühlschrank', '80 bis 150 W', 'ja, kurz das 3- bis 5-Fache', 'Läuft im Takt, nicht dauernd'],
+  ['Gefriertruhe', '80 bis 200 W', 'ja, kurz das 3- bis 5-Fache', 'Alle paar Stunden 1 bis 2 h reichen oft'],
+  ['Heizungsumwälzpumpe + Steuerung (Gas/Öl)', '50 bis 200 W', 'gering', 'Nur über fachgerechten Anschluss, siehe unten'],
+  ['Tauch- oder Hebeanlage im Keller', '250 bis 1.000 W', 'ja, deutlich', 'Typenschild prüfen'],
+  ['Wasserkocher, Heizlüfter, Herdplatte', '1.500 bis 2.500 W', 'nein', 'Für kleine Aggregate ungeeignet'],
+];
+const vergleich = [
+  ['Leistung', 'hoch, 1 bis 3 kW und mehr', 'meist 300 bis 2.000 W'],
+  ['Laufzeit', 'so lange Treibstoff da ist', 'begrenzt durch Akku (Wh), Nachladen per Solar'],
+  ['Betrieb', 'nur im Freien, Abgase, Lärm', 'auch in der Wohnung, leise, keine Abgase'],
+  ['Lagerung', 'Benzin altert, Brandlast, Regeln für Garage', 'Akku alle paar Monate nachladen'],
+  ['Wartung', 'Öl, Zündkerze, Probelauf', 'kaum'],
+  ['Geeignet für', 'Haus mit Garten, Pumpen, Gefriertruhen, längere Ausfälle', 'Wohnung, Router, Licht, Medizingeräte, kurze bis mittlere Ausfälle'],
+];
+const faq = [
+  { q: 'Darf ich ein Notstromaggregat einfach in die Steckdose einspeisen?', a: 'Nein. Ein Stromerzeuger, der über ein Kabel mit zwei Steckern in eine Hausdose eingespeist wird, setzt das Hausnetz und unter Umständen das öffentliche Netz unter Spannung. Das gefährdet Monteure, die die Leitung reparieren, und Sie selbst. Eine Einspeisung ins Hausnetz ist nur über eine fest installierte Netzumschaltung zulässig, die eine eingetragene Elektrofachkraft einbaut. Ohne sie betreiben Sie Geräte direkt über Verlängerungskabel am Aggregat.' },
+  { q: 'Wie viel Watt braucht ein Notstromaggregat fürs Einfamilienhaus?', a: 'Für Kühlschrank, Gefriertruhe, Licht, Router und Laden reichen meist 1.000 bis 2.000 Watt Dauerleistung, wenn Sie die Geräte nacheinander einschalten. Kühlgeräte brauchen beim Anlaufen kurz ein Mehrfaches ihrer Nennleistung. Wer zusätzlich Heizungspumpe, Hebeanlage oder Brunnenpumpe versorgen will, plant Reserve ein. Ein ganzes Haus mit Herd und Heizstab ist mit tragbaren Geräten nicht realistisch.' },
+  { q: 'Inverter oder normales Aggregat?', a: 'Für Haushalte fast immer ein Inverter-Stromerzeuger. Er liefert eine stabile Sinusspannung, die Laptop, Router, Ladegeräte und Heizungssteuerungen vertragen, und passt die Motordrehzahl an die Last an. Das spart Benzin und ist leiser. Einfache Aggregate ohne Inverter eignen sich eher für Baustelle und Werkzeug.' },
+  { q: 'Darf ich ein Notstromaggregat in der Garage oder im Keller betreiben?', a: 'Nein, niemals. Benzinmotoren erzeugen Kohlenmonoxid, ein geruchloses Gas, das in geschlossenen und halb offenen Räumen innerhalb kurzer Zeit tödlich sein kann. Das gilt auch bei offenem Garagentor. Stellen Sie das Aggregat im Freien auf, mit mehreren Metern Abstand zu Fenstern, Türen und Lüftungsöffnungen, und installieren Sie einen CO-Melder im Haus.' },
+  { q: 'Wie viel Benzin darf ich zu Hause lagern?', a: 'Das regeln die Länder, vor allem über die Garagenverordnungen, und für Mieter zusätzlich der Mietvertrag. In vielen Landes-Garagenverordnungen sind in Kleingaragen außerhalb des Fahrzeugs nur kleine Mengen Benzin, häufig bis 20 Liter, in dicht verschlossenen, bruchsicheren Behältern erlaubt. In Wohnung, Keller und Treppenhaus hat Benzin nichts zu suchen. Nutzen Sie zugelassene Kanister und klären Sie Ihre Landesregel.' },
+  { q: 'Wie lange hält Benzin im Kanister?', a: 'Normales Benzin, besonders E10, altert je nach Lagerung nach einigen Monaten: Leichtflüchtige Anteile verdunsten, der Motor springt schlechter an. Kühl, dunkel und randvoll gelagert hält es länger. Kraftstoffstabilisator oder Alkylatbenzin aus dem Fachhandel verlängern die Haltbarkeit deutlich. Am einfachsten ist Rotation: den Kanister regelmäßig ins Auto oder den Rasenmäher tanken und neu füllen.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, datePublished: '2026-12-17', dateModified: '2026-12-17', inLanguage: 'de-DE', author: { '@type': 'Organization', name: SITE.name }, publisher: { '@type': 'Organization', name: SITE.name }, mainEntityOfPage: URL_ },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) },
+];
+---
+<Base type="article" title="Notstromaggregat für Zuhause: Größe, Einspeisung, Sicherheit" description={desc} crumbs={crumbs} schema={schema} image="/og/notfall-stromausfall.png">
+  <section class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="zap" size={16} /> Stromausfall · Notstrom · Kaufberatung</p>
+    <h1>Notstromaggregat für Zuhause: Größe, Einspeisung, Benzin lagern und sicherer Betrieb</h1>
+    <p class="lead">Bei einem Stromausfall von mehreren Tagen tauen Gefriertruhen auf, der Keller läuft ohne Hebeanlage voll, und auch eine Gas- oder Ölheizung bleibt kalt, weil Pumpe und Steuerung Strom brauchen. Ein Notstromaggregat kann genau diese Lücke schließen. Es ist aber auch das gefährlichste Gerät in der Krisenvorsorge, wenn es falsch eingesetzt wird. Dieser Ratgeber erklärt, welche Leistung Sie wirklich brauchen, wie die Einspeisung ins Hausnetz legal funktioniert, wie Sie Benzin lagern und wann eine Powerstation die bessere Wahl ist.</p>
+    <Callout tone="danger" title="Drei Regeln, die Leben retten">
+      <ul>
+        <li><strong>Nur im Freien betreiben.</strong> Nie in Wohnung, Keller, Garage, Gartenhaus oder Carport mit Wänden. Kohlenmonoxid tötet lautlos.</li>
+        <li><strong>Nie über eine Steckdose ins Hausnetz einspeisen.</strong> Nur über eine fest eingebaute Netzumschaltung durch eine Elektrofachkraft.</li>
+        <li><strong>Nie im laufenden oder heißen Zustand nachtanken.</strong> Motor aus, abkühlen lassen, Benzin fern von Funken.</li>
+      </ul>
+    </Callout>
+    <div class="prose">
+      <h2 id="wann">Wann sich ein Notstromaggregat lohnt</h2>
+      <p>Die meisten Stromausfälle in Deutschland dauern nur Minuten bis wenige Stunden. Dafür brauchen Sie kein Aggregat: Taschenlampe, <a href="/ausruestung/powerbank/">Powerbank</a>, <a href="/ausruestung/kurbelradio/">Radio</a> und ein geschlossener Kühlschrank reichen. Ein Aggregat wird interessant, wenn ein Ausfall über einen Tag hinausgeht, etwa nach Sturm, Hochwasser, Eisregen oder einem gezielten Angriff auf das Stromnetz. Das Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (BBK) beschreibt in seinen Szenarien, wie schnell dann Wasserversorgung, Heizung, Mobilfunk und Kühlketten betroffen sind.</p>
+      <p>Sinnvoll ist ein Aggregat vor allem für Einfamilienhäuser mit Garten oder Hof, für Häuser mit Hebeanlage, Brunnen oder Tauchpumpe im Keller, für Haushalte mit großer Gefriertruhe und für Menschen, die auf Strom für Medizingeräte angewiesen sind und keine passende Akkulösung haben. In einer Mietwohnung ohne Garten ist ein benzinbetriebenes Aggregat dagegen fast nie sinnvoll: Sie dürfen es weder auf dem Balkon unter Fenstern der Nachbarn laufen lassen noch Benzin in der Wohnung lagern. Hier ist eine <a href="/ausruestung/powerstation/">Powerstation</a> die richtige Wahl.</p>
+
+      <h2 id="leistung">Welche Leistung brauchen Sie?</h2>
+      <p>Der häufigste Fehler beim Kauf ist, die Leistung zu überschätzen oder den Anlaufstrom zu vergessen. Schreiben Sie auf, was im Notfall wirklich laufen muss, und lesen Sie die Watt-Angaben auf den Typenschildern. Die folgende Tabelle zeigt typische Werte. Ihre Geräte können abweichen.</p>
+      <table>
+        <thead><tr><th>Verbraucher</th><th>Typische Leistung</th><th>Hoher Anlaufstrom?</th><th>Hinweis</th></tr></thead>
+        <tbody>{verbraucher.map(([v, l, a, h]) => (<tr><td>{v}</td><td>{l}</td><td>{a}</td><td>{h}</td></tr>))}</tbody>
+      </table>
+      <p><strong>Rechenbeispiel:</strong> Kühlschrank (120 W), Gefriertruhe (150 W), Router und Laptop (60 W) und Licht (40 W) ergeben zusammen rund 370 Watt. Weil Kühlschrank und Truhe beim Anlaufen kurz ein Mehrfaches ziehen, sollte das Aggregat Spitzen von 1.000 Watt und mehr verkraften. Ein Gerät mit etwa 1.000 Watt reicht also, wenn Sie Kühlgeräte nacheinander einschalten. Mit Heizungspumpe, Hebeanlage oder zweitem Kühlgerät sind 1.700 bis 2.000 Watt Dauerleistung die bessere Wahl. Planen Sie etwa 20 bis 30 Prozent Reserve ein, dann läuft der Motor ruhiger und hält länger.</p>
+      <p>Was ein Aggregat dieser Klasse nicht kann: Elektroheizung, Wärmepumpe, Durchlauferhitzer, Herd und Backofen gleichzeitig versorgen. Wer das ganze Haus inklusive Heizung absichern will, braucht eine fest installierte Lösung, etwa eine Photovoltaikanlage mit Speicher und Ersatzstromfunktion oder ein stationäres Aggregat, geplant von einem Elektrofachbetrieb.</p>
+
+      <h2 id="inverter">Inverter, Benzin, Diesel oder Gas?</h2>
+      <ul>
+        <li><strong>Inverter-Stromerzeuger (Benzin):</strong> erste Wahl für Haushalte. Saubere Sinusspannung für Elektronik, Drehzahl passt sich der Last an, leiser und sparsamer. Typische Leistung 1 bis 3 kW.</li>
+        <li><strong>Konventionelle Benzin-Aggregate:</strong> günstiger und robust, aber lauter, und die Spannung schwankt stärker. Für Werkzeug in Ordnung, für Laptop und Heizungssteuerung riskant.</li>
+        <li><strong>Diesel-Aggregate:</strong> langlebig, Diesel lässt sich besser lagern als Benzin, aber schwer, laut und eher für größere Leistungen.</li>
+        <li><strong>Gas oder Dual-Fuel (Propan/Benzin):</strong> Gas altert nicht und ist in Flaschen lange lagerfähig. Gasflaschen haben aber eigene Lagerregeln, und der Wirkungsgrad ist etwas geringer.</li>
+      </ul>
+
+      <h2 id="einspeisung">Einspeisung ins Hausnetz: so geht es legal</h2>
+      <p>Viele Videos zeigen den „Trick“ mit einem Kabel, das an beiden Enden einen Stecker hat. Das ist lebensgefährlich und verboten. Dabei liegt Spannung an den offenen Steckerstiften an, und wenn die Hauptsicherung nicht getrennt ist, speisen Sie über den Hausanschluss zurück ins öffentliche Netz. Netzmonteure, die die Leitung für spannungsfrei halten, können dabei tödlich verletzt werden. Kommt der Netzstrom zurück, kann außerdem das Aggregat zerstört werden oder ein Brand entstehen.</p>
+      <p>Der richtige Weg ist eine <strong>Netzumschaltung</strong>, auch Netz-Notstrom-Umschalter genannt. Ein eingetragener Elektroinstallateur baut sie in die Hausverteilung ein. Sie trennt das Haus vom öffentlichen Netz, bevor das Aggregat über eine Einspeisesteckdose außen am Haus angeschlossen wird. Oft werden dabei nur ausgewählte Stromkreise versorgt, etwa Kühlgeräte, Heizung und ein paar Steckdosen. Arbeiten an der Hausinstallation dürfen in Deutschland nur Installateure durchführen, die beim Netzbetreiber eingetragen sind. Fragen Sie auch nach dem richtigen Erdungs- und Schutzkonzept für Ihr Aggregat.</p>
+      <p>Ohne Netzumschaltung ist die sichere Alternative einfach: Geräte direkt am Aggregat betreiben, mit für außen geeigneten Verlängerungskabeln (Gummischlauchleitung, ausreichender Querschnitt, vollständig abgerollt). Kühlschrank und Gefriertruhe lassen sich so problemlos versorgen.</p>
+
+      <h2 id="heizung">Heizung mit Notstrom betreiben</h2>
+      <p>Gas- und Ölheizungen brauchen Strom für Steuerung, Zündung, Gebläse und Umwälzpumpe. Ohne Strom bleibt die Wohnung kalt, auch wenn genug Gas oder Öl da ist. Mit 100 bis 200 Watt lässt sich eine solche Heizung oft weiterbetreiben. Die meisten Heizungen sind aber fest angeschlossen und haben keinen Stecker. Lassen Sie deshalb von Ihrem Heizungsbauer oder Elektriker prüfen, ob ein Notstromanschluss möglich ist, etwa über einen Stecker mit Umschaltung oder über die Netzumschaltung des Hauses. Manche Heizungssteuerungen reagieren empfindlich auf unsaubere Spannung, ein Inverter ist hier Pflicht. Wärmepumpen brauchen dagegen meist mehrere Kilowatt und sind mit tragbaren Aggregaten kaum zu versorgen. Was Sie ohne Strom tun können, steht im Ratgeber <a href="/notfall/stromausfall/heizen-ohne-strom-winter/">Heizen ohne Strom</a>.</p>
+
+      <h2 id="sicherheit">Sicherer Betrieb: Aufstellung, Lärm, Wetter</h2>
+      <ul>
+        <li><strong>Aufstellort:</strong> im Freien auf festem, ebenem Untergrund, mehrere Meter von Fenstern, Türen, Lüftungen und Nachbarhäusern entfernt. Abgase nie Richtung Haus.</li>
+        <li><strong>CO-Melder:</strong> im Haus, besonders in Schlafräumen nahe der Seite, auf der das Aggregat steht. Welche Modelle sich eignen, steht in der <a href="/ausruestung/co-melder/">CO-Melder-Kaufberatung</a>.</li>
+        <li><strong>Regen und Schnee:</strong> Ein Aggregat ist kein Outdoor-Gerät im Sinne von wasserdicht. Ein offenes Schutzdach, das Luft frei zirkulieren lässt, schützt Steckdosen vor Nässe. Nie in eine Kiste oder unter eine Plane packen.</li>
+        <li><strong>Lärm:</strong> Für den Alltag gelten in Wohngebieten die Ruhezeiten der Geräte- und Maschinenlärmschutzverordnung. In einer echten Notlage hat die Versorgung Vorrang, aber sprechen Sie mit den Nachbarn und lassen Sie das Gerät nicht unnötig nachts laufen.</li>
+        <li><strong>Diebstahl:</strong> Aggregate sind in Krisen begehrt. Kette oder Schloss und ein nicht einsehbarer Standort helfen.</li>
+        <li><strong>Betriebsweise:</strong> Kühlgeräte brauchen keinen Dauerstrom. Zwei bis drei Laufphasen von je ein bis zwei Stunden am Tag halten Kühlschrank und Gefriertruhe meist kalt und sparen Treibstoff. Mehr zur Kühlkette im Ratgeber <a href="/notfall/stromausfall/kuehlschrank-gefriertruhe/">Kühlschrank und Gefriertruhe bei Stromausfall</a>.</li>
+      </ul>
+
+      <h2 id="benzin">Benzin lagern und rotieren</h2>
+      <p>Wie lange Ihr Aggregat läuft, hängt vom Treibstoff ab. Ein kleines Inverter-Gerät verbraucht bei halber Last grob 0,4 bis 0,8 Liter pro Stunde. Für drei Tage mit je sechs Betriebsstunden kommen Sie mit 10 bis 15 Litern aus. Lagern Sie Benzin nur in zugelassenen Kanistern mit UN-Kennzeichnung, kühl, dunkel, gut belüftet und weit weg von Zündquellen, am besten in einer Garage oder einem separaten Nebengebäude, nie in Wohnung, Keller oder Treppenhaus. Wie viel erlaubt ist, regeln die Garagenverordnungen der Länder und Ihr Mietvertrag.</p>
+      <p>Benzin altert. Nach einigen Monaten springt der Motor schlechter an, und Ablagerungen setzen den Vergaser zu. Rotieren Sie den Vorrat deshalb regelmäßig, indem Sie ihn ins Auto oder den Rasenmäher tanken. Vor längerer Lagerung des Aggregats den Kraftstoffhahn schließen und den Motor laufen lassen, bis der Vergaser leer ist, oder ein Stabilisator-Additiv nach Herstellerangabe verwenden.</p>
+
+      <h2 id="wartung">Wartung: der Probelauf alle drei Monate</h2>
+      <p>Ein Aggregat, das zwei Jahre im Schuppen stand, startet im Ernstfall oft nicht. Planen Sie einen festen Termin, zum Beispiel bei der Zeitumstellung und zur Mitte jeder Jahreszeit:</p>
+      <ul>
+        <li>Ölstand prüfen, Öl nach Herstellerangabe wechseln (oft nach den ersten Betriebsstunden und dann jährlich)</li>
+        <li>Probelauf von 20 bis 30 Minuten unter Last, etwa mit einem Heizlüfter auf niedriger Stufe oder einer Lampe</li>
+        <li>Zündkerze und Luftfilter kontrollieren, Ersatz bereithalten</li>
+        <li>Kanister rotieren, Verlängerungskabel und Steckdosen auf Schäden prüfen</li>
+        <li>Bedienungsanleitung ausgedruckt beim Gerät, damit auch andere im Haushalt es starten können</li>
+      </ul>
+
+      <h2 id="vergleich">Notstromaggregat oder Powerstation?</h2>
+      <table>
+        <thead><tr><th>Kriterium</th><th>Notstromaggregat</th><th>Powerstation</th></tr></thead>
+        <tbody>{vergleich.map(([k, a, p]) => (<tr><td>{k}</td><td>{a}</td><td>{p}</td></tr>))}</tbody>
+      </table>
+      <p>Für viele Haushalte ist die Kombination ideal: eine Powerstation für Router, Licht, Handy und Medizingeräte im Haus, leise und ohne Abgase, und ein kleines Aggregat im Garten, das bei langen Ausfällen Gefriertruhe und Pumpe versorgt und tagsüber die Powerstation nachlädt. Welche Akkugröße Sie brauchen, berechnen Sie mit dem <a href="/rechner/powerstation-rechner/">Powerstation-Rechner</a> oder lesen Sie die <a href="/notfall/stromausfall/powerstation-stromausfall-kaufberatung/">Powerstation-Kaufberatung</a>.</p>
+
+      <h2 id="checkliste">Checkliste Notstrom für das Haus</h2>
+      <ul>
+        <li>Liste der Geräte, die im Notfall laufen müssen, mit Watt-Angabe vom Typenschild</li>
+        <li>Inverter-Aggregat mit 20 bis 30 Prozent Reserve über der berechneten Last</li>
+        <li>Netzumschaltung vom eingetragenen Elektroinstallateur oder Betrieb nur über Verlängerungskabel</li>
+        <li>Notstromanschluss der Heizung vom Fachbetrieb geprüft</li>
+        <li>Zugelassene Kanister, Menge nach Landesrecht, regelmäßige Rotation</li>
+        <li>Außentaugliche Verlängerungskabel und Mehrfachsteckdose mit Spritzwasserschutz</li>
+        <li>CO-Melder im Haus, Feuerlöscher in Reichweite des Aufstellortes</li>
+        <li>Ersatzöl, Zündkerze, Trichter, Taschenlampe beim Gerät</li>
+        <li>Probelauf alle drei Monate im Kalender</li>
+        <li>Plan für Medizingeräte und Kühlpflichtiges mit Ärztin, Arzt oder Pflegedienst abgestimmt</li>
+      </ul>
+      <p>Was Sie in den ersten Minuten und Stunden eines Blackouts tun, beschreibt der Ratgeber <a href="/notfall/stromausfall/">Stromausfall: Was tun?</a>. Die Grundausstattung für Licht und Strom finden Sie unter <a href="/vorsorge/strom-licht/">Strom und Licht</a>.</p>
+
+      <h2 id="ausruestung">Geprüfte Ausrüstung</h2>
+      <p>Diese Geräte haben wir am 17.12.2026 auf amazon.de geprüft (Modell, Angebot, Lieferbarkeit). Technische Angaben stammen von Hersteller oder Produktseite. Preise nennen wir bewusst nicht, weil sie sich täglich ändern.</p>
+    </div>
+    <div class="grid grid--2">
+      <ProductBox id="honda-eu10i" compact />
+      <ProductBox id="guede-isg-2000-2" compact />
+      <ProductBox id="huenersdorff-kraftstoff-profi-5" compact />
+      <ProductBox id="ei208d-co-melder" compact />
+    </div>
+    <AffiliateNote />
+    <Faq items={faq} />
+    <Sources items={[
+      { nombre: 'BBK: Vorsorge und Handeln bei Stromausfall', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Stromausfall/stromausfall_node.html' },
+      { nombre: 'Niederspannungsanschlussverordnung (NAV) § 13: Arbeiten an der Kundenanlage', url: 'https://www.gesetze-im-internet.de/nav/__13.html' },
+      { nombre: 'Geräte- und Maschinenlärmschutzverordnung (32. BImSchV)', url: 'https://www.gesetze-im-internet.de/bimschv_32/' },
+      { nombre: 'Bundesnetzagentur: Versorgungssicherheit Strom', url: 'https://www.bundesnetzagentur.de/DE/Home/home_node.html' },
+    ]} updated={new Date('2026-12-17')} />
+  </section>
+</Base>

@@ -1,0 +1,126 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Icon from '../../../components/Icon.astro';
+import Callout from '../../../components/Callout.astro';
+import Faq from '../../../components/Faq.astro';
+import Sources from '../../../components/Sources.astro';
+import CalcCta from '../../../components/CalcCta.astro';
+import { SITE } from '../../../data/site';
+const URL_ = `${SITE.url}/notvorrat/haltbarkeit/`;
+const crumbs = [{ name: 'Notvorrat', href: '/notvorrat/' }, { name: 'Haltbarkeit', href: '/notvorrat/haltbarkeit/' }];
+const title = 'Notvorrat Haltbarkeit: Wie lange halten Nudeln, Reis, Konserven und Wasser? (Tabelle)';
+const desc = 'Wie lange ist der Notvorrat haltbar? Tabelle für Nudeln, Reis, Haferflocken, Hülsenfrüchte, Konserven, H-Milch und Wasser im Kanister, dazu MHD oder Verbrauchsdatum, richtige Lagerung und wann Sie etwas wegwerfen müssen.';
+const tabelle = [
+  ['Weißer Reis', 'einige Jahre über das MHD hinaus', 'Verbraucherzentrale'],
+  ['Nudeln (trocken, ohne Ei und Vollkorn)', 'einige Jahre über das MHD hinaus', 'Verbraucherzentrale'],
+  ['Vollkorn-, Eier- und Gemüsenudeln', 'rund 1 Jahr, gemäß MHD', 'Verbraucherzentrale'],
+  ['Naturreis', 'rund 1 Jahr, gemäß MHD', 'Verbraucherzentrale'],
+  ['Haferflocken, Grieß, Graupen', 'rund 1 Jahr, gemäß MHD', 'Verbraucherzentrale'],
+  ['Getrocknete Hülsenfrüchte (Linsen, Bohnen, Erbsen)', '1 bis 2 Jahre, gemäß MHD', 'Verbraucherzentrale'],
+  ['Weizenmehl Type 405 und 550', 'mehrere Monate über das MHD hinaus', 'Verbraucherzentrale'],
+  ['Vollkornmehl', '4 bis 6 Monate, gemäß MHD', 'Verbraucherzentrale'],
+  ['Konserven in Dose oder Glas (unbeschädigt)', 'oft Jahre über das MHD hinaus', 'Verbraucherzentrale'],
+  ['Mineralwasser (ungeöffnet)', 'bis zum MHD, danach meist noch trinkbar', 'Herstellerangabe'],
+  ['Leitungswasser, selbst abgefüllt', 'etwa alle 6 Monate austauschen', 'unsere Empfehlung'],
+];
+const faq = [
+  { q: 'Wie lange ist ein Notvorrat haltbar?', a: 'Das hängt vom Lebensmittel ab. Weißer Reis und trockene Nudeln halten laut Verbraucherzentrale einige Jahre über das Mindesthaltbarkeitsdatum hinaus, Haferflocken und Naturreis rund ein Jahr, getrocknete Hülsenfrüchte ein bis zwei Jahre. Unbeschädigte Konserven sind oft Jahre nach dem MHD noch essbar. Wer den Vorrat im Alltag verbraucht und nachkauft, muss sich um Ablaufdaten kaum Gedanken machen.' },
+  { q: 'Darf ich Lebensmittel nach dem Mindesthaltbarkeitsdatum noch essen?', a: 'Ja, wenn Verpackung, Aussehen, Geruch und Geschmack in Ordnung sind. Das MHD garantiert nur, dass ein ungeöffnetes, richtig gelagertes Produkt bis zu diesem Tag seine Eigenschaften behält. Anders beim Verbrauchsdatum („zu verbrauchen bis“): Das steht auf leicht verderblichen Lebensmitteln wie Hackfleisch, und danach sollten Sie sie nicht mehr essen.' },
+  { q: 'Wie lange hält Leitungswasser im Kanister?', a: 'Selbst abgefülltes Leitungswasser in sauberen, lebensmittelechten und dicht verschlossenen Behältern sollten Sie etwa alle sechs Monate austauschen, kühl und dunkel gelagert. Gekauftes Mineralwasser hält bis zum Mindesthaltbarkeitsdatum auf der Flasche. Mehr dazu im Ratgeber Wasser lagern.' },
+  { q: 'Woran erkenne ich, dass eine Konserve verdorben ist?', a: 'Aufgeblähte Dosen (Bombagen), Deckel, die sich eindrücken lassen und zurückspringen, stark verbeulte oder rostige Dosen und Gläser, deren Deckel nicht mehr fest sitzt, gehören ungeöffnet in den Müll. Sie können gefährliche Botulismus-Keime enthalten. Zischt es beim Öffnen auffällig oder riecht der Inhalt ungewöhnlich: nicht probieren, entsorgen.' },
+  { q: 'Wo lagere ich den Notvorrat, damit er lange hält?', a: 'Trocken, dunkel und ohne starke Temperaturschwankungen, für Trockenwaren ideal bei 15 bis 20 Grad. Nicht neben Herd, Spülmaschine, Heizung oder Fenster, nicht neben Waschmittel oder Gewürzen. Trockenwaren in dicht schließenden Dosen oder Schraubgläsern schützen vor Feuchtigkeit und Vorratsschädlingen.' },
+  { q: 'Welche Lebensmittel halten am längsten?', a: 'Salz und Zucker sind praktisch unbegrenzt haltbar, weißer Reis und trockene Nudeln einige Jahre über das MHD hinaus. Konserven halten ebenfalls sehr lange. Spezielle Langzeitnahrung trägt laut Hersteller oft ein MHD von vielen Jahren, kostet aber deutlich mehr als Supermarktware.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, datePublished: '2026-12-09', dateModified: '2026-12-16', inLanguage: 'de-DE', author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }, mainEntityOfPage: URL_ },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base type="article" title="Notvorrat Haltbarkeit: Wie lange halten Nudeln, Reis, Konserven und Wasser?" description={desc} crumbs={crumbs} schema={schema} image="/og/notvorrat.png">
+  <section class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="calendar-clock" size={16} /> Notvorrat</p>
+    <h1>Notvorrat-Haltbarkeit: Wie lange halten Nudeln, Reis, Konserven und Wasser?</h1>
+    <p class="lead">Die meisten Vorratslebensmittel halten deutlich länger, als das Mindesthaltbarkeitsdatum vermuten lässt: Weißer Reis und trockene Nudeln laut <a href="https://www.verbraucherzentrale.de/wissen/lebensmittel/auswaehlen-zubereiten-aufbewahren/nudeln-reis-mehl-haltbarkeit-und-lagerung-von-trockenlebensmitteln-58938">Verbraucherzentrale</a> oft einige Jahre darüber hinaus, Vollkornmehl dagegen nur rund 4 bis 6 Monate. Entscheidend sind kühle, trockene und dunkle Lagerung und der <a href="https://www.verbraucherzentrale.de/wissen/lebensmittel/gesund-ernaehren/mindesthaltbarkeitsdatum-mhd-ist-nicht-gleich-verbrauchsdatum-13452">Unterschied zwischen MHD und Verbrauchsdatum</a>.</p>
+    <nav class="toc" aria-label="Inhalt">
+      <strong>Inhalt</strong>
+      <ol>
+        <li><a href="#tabelle">Haltbarkeit im Überblick (Tabelle)</a></li>
+        <li><a href="#mhd">MHD oder Verbrauchsdatum?</a></li>
+        <li><a href="#trocken">Trockenwaren: Nudeln, Reis, Haferflocken</a></li>
+        <li><a href="#konserven">Konserven und Gläser</a></li>
+        <li><a href="#wasser">Wasser und Getränke</a></li>
+        <li><a href="#lagern">Richtig lagern</a></li>
+        <li><a href="#rotieren">Rotieren statt wegwerfen</a></li>
+        <li><a href="#faq">Häufige Fragen</a></li>
+      </ol>
+    </nav>
+    <div class="prose">
+      <h2 id="tabelle">Haltbarkeit im Überblick</h2>
+      <p>Die Angaben gelten für ungeöffnete Packungen, trocken und bei etwa 15 bis 20 Grad gelagert. Bei Wärme, Feuchtigkeit oder Licht verkürzen sie sich.</p>
+      <table>
+        <thead><tr><th>Lebensmittel</th><th>Haltbarkeit</th><th>Quelle</th></tr></thead>
+        <tbody>{tabelle.map(([a, b, c]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>)}</tbody>
+      </table>
+      <p>Welche Mengen pro Person in den Vorrat gehören, steht in der <a href="/notvorrat/">Notvorrat-Liste nach BBK</a>. Wie ein Vorrat für ein halbes Jahr aussieht, zeigt der Ratgeber <a href="/notvorrat/6-monate-vorrat-konserven/">Vorrat für 6 Monate</a>.</p>
+
+      <h2 id="mhd">Mindesthaltbarkeitsdatum oder Verbrauchsdatum?</h2>
+      <p>Auf Lebensmitteln stehen zwei verschiedene Daten, und für den Notvorrat ist der Unterschied entscheidend:</p>
+      <ul>
+        <li><strong>Mindesthaltbarkeitsdatum („mindestens haltbar bis“):</strong> Der Hersteller garantiert, dass ein ungeöffnetes, richtig gelagertes Produkt bis zu diesem Tag Geschmack, Farbe und Konsistenz behält. Danach ist es nicht automatisch verdorben. Prüfen Sie Verpackung, Aussehen, Geruch und Geschmack.</li>
+        <li><strong>Verbrauchsdatum („zu verbrauchen bis“):</strong> Es steht auf leicht verderblichen Lebensmitteln wie frischem Hackfleisch oder rohem Fisch. Nach diesem Datum sollten Sie das Lebensmittel nicht mehr essen. Im Notvorrat haben solche Produkte ohnehin nichts verloren.</li>
+      </ul>
+      <p>Fast alles, was in einen Notvorrat gehört, trägt ein Mindesthaltbarkeitsdatum. Das macht den Vorrat robust: Ein paar Wochen oder Monate über dem Datum sind bei den meisten Produkten kein Problem.</p>
+
+      <h2 id="trocken">Trockenwaren: Nudeln, Reis, Haferflocken, Hülsenfrüchte</h2>
+      <p>Trockenwaren enthalten wenig Wasser und verderben deshalb kaum. Laut Verbraucherzentrale halten <strong>weißer Reis</strong> und <strong>trockene Nudeln</strong> einige Jahre über das Mindesthaltbarkeitsdatum hinaus. Ausnahmen sind Vollkorn-, Eier- und Gemüsenudeln, die rund ein Jahr halten.</p>
+      <p>Kürzer haltbar sind Produkte mit mehr Fett: <strong>Haferflocken</strong>, Naturreis und Vollkornmehl können ranzig werden. Rechnen Sie bei ihnen mit rund einem Jahr und verbrauchen Sie sie im Alltag mit. <strong>Getrocknete Linsen, Bohnen und Erbsen</strong> halten ein bis zwei Jahre, werden mit dem Alter aber härter und brauchen dann länger zum Kochen, also auch mehr Wasser und Brennstoff.</p>
+      <p><strong>Wann wegwerfen?</strong> Bei Gespinsten, kleinen Käfern, Verklumpungen oder wenn es bitter, muffig oder ranzig riecht. Vorratsschädlinge wie Mehlmotten breiten sich aus, entsorgen Sie dann auch angebrochene Packungen in der Nähe und reinigen Sie den Schrank.</p>
+
+      <h2 id="konserven">Konserven und Gläser</h2>
+      <p>Konserven sind das Rückgrat eines Notvorrats: bereits gegart, ohne Kühlung haltbar und auch kalt essbar. Unbeschädigte, ungeöffnete Dosen sind laut Verbraucherzentrale oft noch Jahre nach dem Mindesthaltbarkeitsdatum essbar. Mit der Zeit können sich Geschmack und Konsistenz verändern, besonders bei säurehaltigem Inhalt wie Tomaten oder Obst.</p>
+      <Callout tone="warning" title="Diese Konserven gehören in den Müll">
+        <p>Aufgeblähte Dosen (Bombagen), Deckel, die beim Drücken nachgeben und zurückspringen, stark verbeulte oder rostige Dosen, besonders an der Naht, und Gläser, deren Deckel nicht mehr fest sitzt. Öffnen und probieren Sie sie nicht: Sie können Botulismus-Keime enthalten.</p>
+      </Callout>
+      <p>H-Milch, Milchpulver und Hartkäse am Stück halten ebenfalls lange, aber nicht so lange wie Konserven. Rotieren Sie sie regelmäßig mit dem Alltag. Welche Lebensmittel ganz ohne Kühlschrank auskommen und was nach dem Öffnen gilt, zeigt die Liste <a href="/notvorrat/haltbare-lebensmittel-ohne-kuehlung/">Haltbare Lebensmittel ohne Kühlung</a>.</p>
+
+      <h2 id="wasser">Wasser und Getränke</h2>
+      <p>Das BBK empfiehlt 2 Liter Getränke pro Person und Tag, also 20 Liter für zehn Tage. Wie lange Wasser hält, hängt von der Art ab:</p>
+      <ul>
+        <li><strong>Mineralwasser in ungeöffneten Flaschen</strong> hält bis zum Mindesthaltbarkeitsdatum und ist danach meist noch trinkbar. Lagern Sie es dunkel und nicht neben stark riechenden Stoffen, denn Kunststoff kann Gerüche aufnehmen.</li>
+        <li><strong>Selbst abgefülltes Leitungswasser</strong> in sauberen, lebensmittelechten Kanistern sollten Sie etwa alle sechs Monate austauschen. Füllen Sie randvoll, verschließen Sie dicht und lagern Sie kühl und dunkel.</li>
+        <li><strong>Notfall-Trinkwasser</strong> in Beuteln oder Dosen hat laut Hersteller oft ein Mindesthaltbarkeitsdatum von mehreren Jahren, ist aber teuer pro Liter.</li>
+      </ul>
+      <p>Behälter, Mengen und Platzbedarf vergleicht der Ratgeber <a href="/ausruestung/wasser-lagern/">Wasser lagern: Kanister und Haltbarkeit</a>. Was Sie tun, wenn das Leitungswasser ausfällt oder abgekocht werden muss, steht im Ratgeber <a href="/notfall/trinkwasserausfall/">Trinkwasser im Notfall</a>.</p>
+
+      <h2 id="lagern">Richtig lagern: so hält der Vorrat am längsten</h2>
+      <ul>
+        <li><strong>Trocken:</strong> keine Kochdämpfe, keine feuchten Keller ohne Lüftung.</li>
+        <li><strong>Dunkel:</strong> Licht lässt Fette schneller ranzig werden und Vitamine zerfallen.</li>
+        <li><strong>Gleichmäßig temperiert:</strong> für Trockenwaren ideal 15 bis 20 Grad, ohne starke Schwankungen. Nicht neben Herd, Spülmaschine, Heizung oder Fenster.</li>
+        <li><strong>Dicht verschlossen:</strong> angebrochene Packungen in Schraubgläser oder Vorratsdosen umfüllen, das schützt vor Feuchtigkeit und Schädlingen.</li>
+        <li><strong>Getrennt von Gerüchen:</strong> nicht neben Waschmittel, Putzmitteln oder Gewürzen.</li>
+      </ul>
+      <p>In einer Mietwohnung ohne Keller verteilen Sie den Vorrat: ein Regal im Abstellraum, Kisten unter dem Bett, die oberen Fächer im Kleiderschrank.</p>
+
+      <h2 id="rotieren">Rotieren statt wegwerfen</h2>
+      <p>Der einfachste Weg, nie etwas Abgelaufenes wegzuwerfen, ist ein <strong>lebender Vorrat</strong>: Sie kaufen, was Sie ohnehin essen, und verbrauchen das Älteste zuerst. Neue Ware kommt nach hinten, ältere nach vorn („first in, first out“). Schreiben Sie das früheste Mindesthaltbarkeitsdatum mit einem Stift außen auf jede Kiste, dann sehen Sie auf einen Blick, was als Nächstes dran ist.</p>
+      <p>Zweimal im Jahr lohnt eine kurze Inventur, zum Beispiel bei der Zeitumstellung. Dann tauschen Sie auch das selbst abgefüllte Wasser und prüfen Batterien und Medikamente. Die druckbare <a href="/downloads/notvorrat-checkliste/">Notvorrat-Checkliste</a> hat dafür eine Spalte.</p>
+    </div>
+    <CalcCta text="Wie viel von allem brauchen Sie? Der Notvorrat-Rechner erstellt eine Einkaufsliste in ganzen Packungen für Ihren Haushalt." />
+    <div id="faq"><Faq items={faq} /></div>
+    <Sources items={[
+      { nombre: 'Verbraucherzentrale: Nudeln, Reis, Mehl – Haltbarkeit und Lagerung von Trockenlebensmitteln', url: 'https://www.verbraucherzentrale.de/wissen/lebensmittel/auswaehlen-zubereiten-aufbewahren/nudeln-reis-mehl-haltbarkeit-und-lagerung-von-trockenlebensmitteln-58938' },
+      { nombre: 'Verbraucherzentrale: Konserven – Haltbarkeit und Lagerung', url: 'https://www.verbraucherzentrale.de/wissen/lebensmittel/auswaehlen-zubereiten-aufbewahren/konserven-alles-zu-haltbarkeit-und-lagerung-58933' },
+      { nombre: 'Verbraucherzentrale: Mindesthaltbarkeitsdatum ist nicht gleich Verbrauchsdatum', url: 'https://www.verbraucherzentrale.de/wissen/lebensmittel/gesund-ernaehren/mindesthaltbarkeitsdatum-mhd-ist-nicht-gleich-verbrauchsdatum-13452' },
+      { nombre: 'LAVES Niedersachsen: Finger weg von aufgetriebenen Konserven', url: 'https://www.laves.niedersachsen.de/startseite/lebensmittel/lebensmittelhygiene/finger-weg-von-aufgetriebenen-konserven-und-aufgegangenen-weckglasern-es-konnte-clostridium-botulinum-dahinter-stecken-164410.html' },
+      { nombre: 'BLE: Vorratstabelle (Ernährungsvorsorge)', url: 'https://www.ernaehrungsvorsorge.de/private-vorsorge/notvorrat/vorratstabelle/' },
+    ]} updated={new Date('2026-12-16')} />
+  </section>
+</Base>
+<style>
+  .toc{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4) var(--space-5);margin:var(--space-6) 0}
+  .toc ol{margin:.5em 0 0;padding-left:1.25em;columns:2 260px;font-size:var(--size-sm)}
+  .toc li{margin:.15em 0}
+</style>

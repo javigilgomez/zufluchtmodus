@@ -1,0 +1,333 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Icon from '../../../components/Icon.astro';
+import Callout from '../../../components/Callout.astro';
+import Faq from '../../../components/Faq.astro';
+import Sources from '../../../components/Sources.astro';
+import CalcCta from '../../../components/CalcCta.astro';
+import ProductBox from '../../../components/ProductBox.astro';
+import AffiliateNote from '../../../components/AffiliateNote.astro';
+import { SITE } from '../../../data/site';
+const URL_ = `${SITE.url}/notvorrat/6-monate-vorrat-konserven/`;
+const crumbs = [{ name: 'Notvorrat', href: '/notvorrat/' }, { name: '6-Monats-Vorrat', href: '/notvorrat/6-monate-vorrat-konserven/' }];
+const title = 'Vorrat für 6 Monate: Konserven, Kalorien und Vitamine (Prepper-Liste)';
+const desc = 'Prepper-Level: So legen Sie einen Lebensmittelvorrat für 6 Monate an. Kalorien pro Person und Familie, Nährstoffverteilung, Konserven-Tabellen, Vitamin C, D und B12, echte Haltbarkeit, Einkaufsliste mit Kosten, Wochenplan und 10-Wochen-Kaufplan.';
+
+const kalorien = [
+  ['1 Erwachsener', '2.000–2.500 kcal', 'ca. 405.000 kcal', 'ca. 445.000 kcal'],
+  ['2 Erwachsene', '4.000–5.000 kcal', 'ca. 810.000 kcal', 'ca. 890.000 kcal'],
+  ['Familie (4 Personen, Teenager wie Erwachsene)', '8.000–10.000 kcal', 'ca. 1,6 Mio. kcal', 'ca. 1,8 Mio. kcal'],
+  ['Familie (2 Erwachsene, 2 Kinder 4–10 Jahre)', 'ca. 7.000 kcal', 'ca. 1,26 Mio. kcal', 'ca. 1,4 Mio. kcal'],
+];
+const makros = [
+  ['Kohlenhydrate', 'ca. 50–55 %', 'ca. 290 g', 'Reis, Nudeln, Haferflocken, Kartoffelflocken, Hülsenfrüchte, Obstkonserven'],
+  ['Fett', 'ca. 30 %', 'ca. 75 g', 'Rapsöl, Olivenöl, Erdnussbutter, Nüsse, Fisch in Öl, Vollmilchpulver'],
+  ['Eiweiß', 'ca. 15 %', 'ca. 85 g', 'Thunfisch, Makrele, Hering, Fleischkonserven, Linsen, Kichererbsen, Bohnen, Milchpulver'],
+];
+const tabEiweiss = [
+  ['Thunfisch im eigenen Saft', 'ca. 25 g Eiweiß', 'B12, Selen, Eiweiß fast ohne Fett', '3–4 Jahre'],
+  ['Makrele / Hering in Öl oder Tomatensoße', 'ca. 18–20 g Eiweiß, 15–20 g Fett', 'Omega-3, Vitamin D, B12', '3–4 Jahre'],
+  ['Sardinen in Öl (mit Gräten)', 'ca. 24 g Eiweiß', 'Kalzium aus den Gräten, Omega-3, Vitamin D', '3–5 Jahre'],
+  ['Rindfleisch / Hähnchen im eigenen Saft (Glas oder Dose)', 'ca. 20–25 g Eiweiß', 'Eisen (Häm-Eisen), Zink, B12', '2–4 Jahre'],
+  ['Linsen, Kichererbsen, weiße und rote Bohnen (Dose)', 'ca. 7–9 g Eiweiß, 5–7 g Ballaststoffe', 'Eisen, Folat, Magnesium, Ballaststoffe', '3–4 Jahre'],
+  ['Getrocknete Linsen und Kichererbsen', 'ca. 20–24 g Eiweiß (trocken)', 'wie oben, aber 3-mal so ergiebig pro kg', '1–2 Jahre (werden härter)'],
+  ['Vollmilchpulver', 'ca. 25 g Eiweiß', 'Kalzium, B2, B12', 'ca. 1 Jahr'],
+];
+const tabEnergie = [
+  ['Weißer Reis', 'ca. 350 kcal', 'Günstigster Kalorienträger, sehr lange haltbar', 'mehrere Jahre'],
+  ['Nudeln (Hartweizen, ohne Ei)', 'ca. 355 kcal', 'Schnell gar, braucht wenig Energie', 'mehrere Jahre'],
+  ['Haferflocken', 'ca. 370 kcal', 'Ballaststoffe, Eisen, Magnesium, B1', 'ca. 1 Jahr (Fett, rotieren)'],
+  ['Kartoffelpüree-Flocken', 'ca. 350 kcal', 'Nur heißes Wasser nötig, kalorienstark', '1–2 Jahre'],
+  ['Rapsöl', 'ca. 820 kcal (pro 100 ml)', 'Omega-3 (ALA), Vitamin E, die meisten Kalorien pro Euro', '12–18 Monate, dunkel'],
+  ['Olivenöl', 'ca. 820 kcal (pro 100 ml)', 'Hält länger als Rapsöl, gut kalt', '18–24 Monate'],
+  ['Erdnussbutter', 'ca. 600 kcal', 'Fett und Eiweiß ohne Kochen', '1–2 Jahre'],
+  ['Nüsse (Walnüsse, Mandeln)', 'ca. 600–650 kcal', 'Omega-3 (Walnuss), Magnesium, Vitamin E', '6–12 Monate'],
+  ['Zucker, Honig', 'ca. 300–400 kcal', 'Praktisch unbegrenzt haltbar', 'unbegrenzt'],
+];
+const tabVitamine = [
+  ['Tomaten (gehackt, passiert, Mark)', 'Vitamin C (Rest), Lycopin, Kalium', '12–18 Monate (säurehaltig)'],
+  ['Sauerkraut (Dose/Glas)', 'Vitamin C (ca. 10–15 mg/100 g), Ballaststoffe', '1–2 Jahre'],
+  ['Rote Bete, Rotkohl (Glas)', 'Folat, Kalium, Ballaststoffe', '1–2 Jahre'],
+  ['Erbsen und Möhren, Mais, grüne Bohnen', 'Vitamin A (Möhre), Ballaststoffe, etwas Eiweiß', '2–3 Jahre'],
+  ['Spinat (Dose)', 'Folat, Vitamin K, Eisen (schlecht verwertbar)', '2–3 Jahre'],
+  ['Obstkonserven im eigenen Saft, Apfelmus', 'Etwas Vitamin C, Kalorien, Abwechslung', '12–24 Monate (säurehaltig)'],
+  ['Orangen- oder Multivitaminsaft (Tetrapak)', 'Vitamin C (oft zugesetzt)', 'bis MHD, ca. 12 Monate'],
+  ['Trockenobst (Aprikosen, Rosinen)', 'Eisen, Kalium, Ballaststoffe', '12 Monate'],
+];
+const luecken = [
+  ['Vitamin C', '95–110 mg', 'Skorbut: Zahnfleischbluten, Müdigkeit, schlechte Wundheilung, nach 1–3 Monaten mit sehr wenig Vitamin C', 'Sauerkraut, Tomaten, Säfte, Keimlinge, Multivitamin'],
+  ['Vitamin D', '20 µg (ohne Sonne)', 'Schwache Knochen und Muskeln, im Winter in Deutschland ohnehin häufig zu niedrig', 'Hering, Makrele, Sardinen, Sonne, Vitamin-D-Präparat'],
+  ['Vitamin B12', '4 µg', 'Blutarmut, Nervenschäden (entwickelt sich langsam)', 'Fisch-, Fleischkonserven, Milchpulver; bei veganem Vorrat Präparat Pflicht'],
+  ['Eisen', '11–16 mg', 'Müdigkeit, Blutarmut, besonders bei Frauen und Jugendlichen', 'Fleisch, Hülsenfrüchte, Haferflocken, plus Vitamin C zur selben Mahlzeit'],
+  ['Kalzium', '1.000 mg', 'Langfristig Knochenschwund', 'Milchpulver, Sardinen mit Gräten, Hartkäse, kalziumreiches Mineralwasser'],
+  ['Ballaststoffe', 'mind. 30 g', 'Verstopfung, Blutzuckerspitzen', 'Hülsenfrüchte, Haferflocken, Vollkorn, Sauerkraut, Trockenobst'],
+  ['Omega-3', '1–2 Portionen fetter Fisch pro Woche', 'Fehlt in reinen Getreide-Vorräten', 'Makrele, Hering, Sardinen, Rapsöl, Walnüsse'],
+];
+const liste = [
+  ['Reis (weiß)', '25 kg', '100 kg', '35–45 €'],
+  ['Nudeln (Hartweizen)', '20 kg', '80 kg', '22–30 €'],
+  ['Haferflocken', '12 kg', '48 kg', '11–15 €'],
+  ['Mehl Type 405/550 (+ Trockenhefe)', '5 kg', '20 kg', '4–6 €'],
+  ['Kartoffelpüree-Flocken', '3 kg', '12 kg', '12–18 €'],
+  ['Getrocknete Linsen, Kichererbsen, Bohnen', '6 kg', '24 kg', '15–22 €'],
+  ['Raps- und Olivenöl', '8 Liter', '32 Liter', '20–45 €'],
+  ['Erdnussbutter', '4 kg', '16 kg', '22–32 €'],
+  ['Zucker und Honig', '4 kg', '16 kg', '8–16 €'],
+  ['Vollmilchpulver', '4 kg', '16 kg', '45–55 €'],
+  ['Nüsse', '3 kg', '12 kg', '30–40 €'],
+  ['Trockenobst', '2 kg', '8 kg', '14–20 €'],
+  ['Fischkonserven (Thunfisch, Makrele, Hering, Sardinen)', '60 Dosen', '240 Dosen', '80–120 €'],
+  ['Fleischkonserven (Rind, Hähnchen, Gulasch, Eintopf)', '25 Dosen/Gläser', '100 Dosen/Gläser', '60–90 €'],
+  ['Hülsenfrüchte in Dosen', '50 Dosen', '200 Dosen', '35–50 €'],
+  ['Tomaten (gehackt, passiert)', '30 Dosen/Packungen', '120', '18–25 €'],
+  ['Gemüsekonserven (Sauerkraut, Erbsen/Möhren, Mais, Rote Bete, Spinat)', '50 Dosen/Gläser', '200', '40–60 €'],
+  ['Obstkonserven und Apfelmus', '30 Dosen/Gläser', '120', '30–45 €'],
+  ['Salz, Gewürze, Brühe, Essig', '1 Grundausstattung', '1–2', '15–25 €'],
+  ['Multivitamin + Vitamin D', '180 + 180 Tabletten', 'je Person', '15–25 €'],
+];
+const woche = [
+  ['Montag', 'Haferbrei mit Milchpulver, Rosinen, Walnüssen', 'Linseneintopf (getrocknete Linsen, Möhren aus der Dose, Brühe)', 'Reis mit Thunfisch, Erbsen und Tomatensoße'],
+  ['Dienstag', 'Pfannkuchen aus Mehl und Milchpulver, Apfelmus', 'Nudeln mit Tomaten-Kichererbsen-Soße', 'Kartoffelpüree mit Rindfleisch aus dem Glas und Rotkohl'],
+  ['Mittwoch', 'Haferbrei mit Erdnussbutter und Obstkonserve', 'Chili sin carne: Bohnen, Mais, Tomaten, Reis', 'Brot (selbst gebacken) mit Makrele, Sauerkraut-Salat'],
+  ['Donnerstag', 'Fladenbrot mit Honig, Saft', 'Reispfanne mit Hähnchen aus der Dose und Erbsen-Möhren', 'Nudeln mit Sardinen, Olivenöl und Knoblauchpulver'],
+  ['Freitag', 'Haferbrei mit Milchpulver und Aprikosen', 'Hering in Tomatensoße mit Kartoffelpüree', 'Linsen-Dal mit Reis und Spinat'],
+  ['Samstag', 'Pfannkuchen mit Erdnussbutter', 'Gulasch aus der Dose mit Nudeln und Rote Bete', 'Kichererbsen-Tomaten-Suppe, Fladenbrot'],
+  ['Sonntag', 'Milchreis mit Pfirsichen aus der Dose', 'Eintopf aus weißen Bohnen, Fleischkonserve und Sauerkraut', 'Thunfisch-Nudelsalat mit Mais und Öl'],
+];
+const kaufplan = [
+  ['Woche 1', 'Werkzeug und Ordnung', 'Zwei Dosenöffner, Regal oder Dosen-Organizer, Eimer/Boxen mit Deckel, Stift für MHD-Beschriftung. Bestand aufnehmen.'],
+  ['Woche 2', 'Kalorienbasis I', 'Reis, Nudeln, Haferflocken: je ein Drittel der Zielmenge.'],
+  ['Woche 3', 'Fette', 'Rapsöl, Olivenöl, Erdnussbutter, Zucker, Honig, Salz.'],
+  ['Woche 4', 'Eiweiß I', 'Fischkonserven (die Hälfte), Hülsenfrüchte in Dosen (die Hälfte).'],
+  ['Woche 5', 'Vitamine I', 'Tomaten, Sauerkraut, Gemüsekonserven, Säfte; Multivitamin und Vitamin D.'],
+  ['Woche 6', 'Kalorienbasis II', 'Zweites Drittel Reis, Nudeln, Haferflocken; Kartoffelflocken, Mehl, Hefe.'],
+  ['Woche 7', 'Eiweiß II', 'Fleischkonserven, restliche Fischkonserven, getrocknete Linsen und Kichererbsen.'],
+  ['Woche 8', 'Milch und Snacks', 'Milchpulver, Nüsse, Trockenobst, Obstkonserven, Apfelmus.'],
+  ['Woche 9', 'Kalorienbasis III', 'Letztes Drittel der Trockenwaren; Gewürze, Brühe, Essig, Kaffee/Tee.'],
+  ['Woche 10', 'Kontrolle', 'Inventur gegen die Liste, Lücken schließen, Kochprobe: eine Woche nur aus dem Vorrat essen.'],
+];
+const faq = [
+  { q: 'Wie viele Kalorien brauche ich für einen Vorrat von 6 Monaten?', a: 'Rechnen Sie mit 2.000 bis 2.500 kcal pro Erwachsenem und Tag, im Mittel 2.250 kcal. Für 180 Tage sind das rund 405.000 kcal pro Person und etwa 1,6 Millionen kcal für eine Familie mit vier (fast) Erwachsenen. Planen Sie 10 Prozent Reserve für Verluste, Gäste und Kälte ein.' },
+  { q: 'Was kostet ein Lebensmittelvorrat für 6 Monate?', a: 'Als Schätzung mit Discounter-Preisen von Ende 2026 rund 550 bis 800 Euro pro Erwachsenem für die Lebensmittel, für vier Personen etwa 2.200 bis 3.200 Euro. Dazu kommen 50 bis 150 Euro für Dosenöffner, Regale und Eimer. Verteilt auf zehn Wochen fällt das im Haushaltsbudget deutlich weniger auf.' },
+  { q: 'Warum stehen Reis und Nudeln auf einer Konserven-Liste?', a: 'Weil Gemüse- und Obstkonserven pro Dose nur 100 bis 300 kcal liefern. Um allein mit Dosen auf 2.250 kcal am Tag zu kommen, müssten Sie täglich acht bis zehn Dosen öffnen, das ist teuer und braucht enorm viel Platz. Trockenwaren und Öl liefern die günstigen Kalorien, Konserven liefern Eiweiß, Vitamine und Abwechslung.' },
+  { q: 'Wie lange halten Konserven wirklich?', a: 'Das Mindesthaltbarkeitsdatum ist ein Qualitätsversprechen, kein Verfallsdatum. Laut Verbraucherzentrale sind unbeschädigte Konserven oft noch Jahre danach essbar. Säurearme Konserven wie Fisch, Fleisch, Hülsenfrüchte und Gemüse halten ihre Qualität meist zwei bis fünf Jahre, säurehaltige wie Tomaten und Obst eher 12 bis 18 Monate. Danach verlieren sie Vitamine und Konsistenz.' },
+  { q: 'Wie verhindere ich Skorbut bei einem Konservenvorrat?', a: 'Skorbut entsteht, wenn über ein bis drei Monate fast kein Vitamin C aufgenommen wird. Die DGE empfiehlt 95 bis 110 mg pro Tag. Gute Quellen im Vorrat sind Sauerkraut, Tomatenkonserven, Säfte mit Vitamin C, selbst gezogene Keimlinge aus Linsen oder Mungbohnen und als Sicherheitsnetz ein Multivitaminpräparat. Vitamin C zerfällt durch Hitze, Licht und Zeit, rotieren Sie Säfte und Tabletten.' },
+  { q: 'Ist eine verbeulte Konservendose noch essbar?', a: 'Eine kleine Delle in einer sonst intakten Dose ist meist kein Problem. Aufgeblähte Dosen (Bombagen), Dosen mit tiefen Dellen an der Naht oder am Falz, starkem Rost, Undichtigkeit oder Deckeln, die beim Drücken zurückspringen, gehören ungeöffnet in den Müll. Sie können Clostridium botulinum enthalten, dessen Gift man weder sieht noch riecht.' },
+  { q: 'Wie viel Wasser brauche ich für 6 Monate?', a: 'Das BBK rechnet mit 2 Litern Getränken pro Person und Tag, dazu kommen etwa 1 Liter zum Kochen von Reis, Nudeln und Hülsenfrüchten. Für sechs Monate wären das über 500 Liter pro Person, das kann kaum ein Haushalt lagern. Realistisch: ein Wasservorrat für zwei Wochen, ein guter Wasserfilter und ein Plan, woher Sie im Notfall Wasser bekommen.' },
+  { q: 'Wie viel Platz braucht ein Vorrat für 6 Monate?', a: 'Pro Erwachsenem kommen etwa 150 bis 170 kg Lebensmittel zusammen, für vier Personen über 600 kg. Planen Sie stabile Schwerlastregale an einer Innenwand und stapelbare Eimer, keinen Küchenschrank. Verteilen Sie das Gewicht und meiden Sie feuchte Keller ohne Lüftung und warme Dachböden.' },
+  { q: 'Was ist mit Kindern, Schwangeren und chronisch Kranken?', a: 'Kinder brauchen weniger Kalorien, aber genauso viel Aufmerksamkeit bei Eisen, Kalzium und Vitamin D. Schwangerschaft, Stillzeit und Erkrankungen wie Diabetes, Bluthochdruck, Zöliakie oder Nierenerkrankungen verändern den Bedarf. Besprechen Sie den Vorrat und mögliche Nahrungsergänzungsmittel mit Ihrer Ärztin, Ihrem Arzt oder einer Ernährungsfachkraft.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, datePublished: '2026-12-11', dateModified: '2026-12-11', inLanguage: 'de-DE', author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }, mainEntityOfPage: URL_ },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base type="article" title={title} description={desc} crumbs={crumbs} schema={schema} image="/og/notvorrat.png">
+  <section class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="package" size={16} /> Notvorrat · <span class="badge badge--prepper plevel">Prepper-Level</span></p>
+    <h1>Vorrat für 6 Monate: Die Konserven-Speisekammer eines Preppers</h1>
+    <p class="lead">Sechs Monate Essen sind nicht einfach „viele Dosen“. Es sind rund 405.000 Kalorien pro Person, eine günstige Basis aus Reis, Nudeln, Haferflocken und Öl und Konserven, die Eiweiß, Vitamine und Abwechslung liefern. Hier finden Sie die Rechnung, die Nährstofflücken, die Sie schließen müssen, eine Einkaufsliste für eine Person und für vier, einen Wochenplan und einen Plan, wie Sie alles in zehn Wochen kaufen und rotieren.</p>
+    <Callout tone="warning" icon="shield" title="Prepper-Level: weit mehr als die 10-Tage-Empfehlung">
+      <p>Das BBK empfiehlt jedem Haushalt einen Vorrat für <strong>10 Tage</strong>. Dieser Ratgeber geht bewusst darüber hinaus: Er beschreibt einen Vorrat für <strong>6 Monate</strong>, mit Kalorien- und Vitaminrechnung. Wenn Sie noch keinen Grundvorrat haben, beginnen Sie mit der <a href="/notvorrat/">Notvorrat-Liste nach BBK</a> und dem <a href="/start/72-stunden-kit/">72-Stunden-Kit</a>.</p>
+    </Callout>
+    <nav class="toc" aria-label="Inhalt">
+      <strong>Inhalt</strong>
+      <ol>
+        <li><a href="#kalorien">Wie viele Kalorien in 6 Monaten?</a></li>
+        <li><a href="#makros">Eiweiß, Fett, Kohlenhydrate</a></li>
+        <li><a href="#lebensmittel">Die Lebensmittel: Tabellen</a></li>
+        <li><a href="#luecken">Nährstofflücken: C, D, B12, Eisen</a></li>
+        <li><a href="#haltbarkeit">MHD und echte Haltbarkeit</a></li>
+        <li><a href="#sicherheit">Beschädigte Dosen und Botulismus</a></li>
+        <li><a href="#lagerung">Lagerung und Rotation</a></li>
+        <li><a href="#wasser">Wasser, Salz, Energie zum Kochen</a></li>
+        <li><a href="#liste">Einkaufsliste mit Kosten</a></li>
+        <li><a href="#woche">Wochenplan</a></li>
+        <li><a href="#kaufplan">10-Wochen-Kaufplan</a></li>
+        <li><a href="#ausruestung">Ausrüstung</a></li>
+        <li><a href="#faq">Häufige Fragen</a></li>
+      </ol>
+    </nav>
+    <div class="prose">
+      <h2>Das Wichtigste in Kürze</h2>
+      <ul>
+        <li><strong>Kalorien:</strong> 2.000–2.500 kcal pro Erwachsenem und Tag. Sechs Monate sind rund <strong>405.000 kcal</strong> pro Person und <strong>1,6 Millionen kcal</strong> für vier Personen.</li>
+        <li><strong>Basis:</strong> etwa 50–55 % Kohlenhydrate, 30 % Fett, 15 % Eiweiß. Trockenwaren und Öl liefern die Energie, Konserven das Eiweiß und die Vitamine.</li>
+        <li><strong>Die Lücke eines Konservenvorrats:</strong> Vitamin C (Skorbut nach ein bis drei Monaten fast ohne Vitamin C) und Vitamin D. Schließen Sie sie mit Sauerkraut, Tomaten, Säften, Keimlingen und Präparaten.</li>
+        <li><strong>Konserven halten länger als das Datum:</strong> intakte Dosen sind oft Jahre nach dem MHD essbar, säurehaltige kürzer als säurearme.</li>
+        <li><strong>Menge:</strong> rund 245 Dosen und Gläser plus etwa 85 kg Trockenwaren und 8 Liter Öl pro Erwachsenem, geschätzt 550–800 €, in zehn Wochen gekauft.</li>
+      </ul>
+
+      <h2 id="kalorien">Wie viele Kalorien braucht ein Vorrat für 6 Monate?</h2>
+      <p>Das BBK legt seiner Vorratsempfehlung rund 2.200 kcal pro Person und Tag zugrunde. Der tatsächliche Bedarf hängt von Geschlecht, Größe, Alter und Bewegung ab: Eine kleine, wenig aktive Frau kommt mit rund 1.800–2.000 kcal aus, ein großer Mann, der in einer Krise Holz hackt, Wasser schleppt oder in einer ungeheizten Wohnung friert, braucht 2.800 kcal und mehr. Für die Planung rechnen wir mit <strong>2.250 kcal</strong> als Mittelwert.</p>
+      <table>
+        <thead><tr><th>Haushalt</th><th>pro Tag</th><th>6 Monate (180 Tage)</th><th>mit 10 % Reserve</th></tr></thead>
+        <tbody>{kalorien.map(([a, b, c, d]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>)}</tbody>
+      </table>
+      <p>Die Reserve deckt Verluste (eine Packung mit Motten, eine aufgeblähte Dose), Gäste, Kälte und die Tatsache, dass niemand ein halbes Jahr lang exakt nach Plan isst. Für Ihren Haushalt mit Kindern und Haustieren rechnet der <a href="/rechner/notvorrat-rechner/?l=3">Notvorrat-Rechner im Prepper-Level</a> die Grundmengen aus.</p>
+
+      <h2 id="makros">Eiweiß, Fett und Kohlenhydrate richtig verteilen</h2>
+      <p>Die Deutsche Gesellschaft für Ernährung (DGE) empfiehlt Erwachsenen rund 0,8 g Eiweiß pro Kilogramm Körpergewicht und Tag, mindestens 30 g Ballaststoffe und einen Fettanteil von etwa 30 Prozent der Energie. Für einen Vorrat, der monatelang die einzige Nahrung ist, planen wir etwas mehr Eiweiß ein, weil Krankheit, Stress und körperliche Arbeit den Bedarf erhöhen.</p>
+      <table>
+        <thead><tr><th>Nährstoff</th><th>Anteil</th><th>pro Tag bei 2.250 kcal</th><th>liefert im Vorrat</th></tr></thead>
+        <tbody>{makros.map(([a, b, c, d]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>)}</tbody>
+      </table>
+      <p>Das Prinzip ist einfach: <strong>Kalorienträger</strong> (Reis, Nudeln, Haferflocken, Öl, Zucker) sind billig, leicht und lange haltbar. <strong>Nährstoff- und Geschmacksträger</strong> (Fisch, Fleisch, Hülsenfrüchte, Gemüse, Obst) machen daraus Mahlzeiten, die man auch nach drei Monaten noch essen mag. Wer nur Dosen kauft, zahlt zu viel für zu wenig Energie. Wer nur Reis und Nudeln kauft, wird satt und trotzdem krank.</p>
+
+      <h2 id="lebensmittel">Die Lebensmittel: was in den 6-Monats-Vorrat gehört</h2>
+      <p>Alle Produkte gibt es in jedem deutschen Supermarkt oder Discounter. Die Nährwerte sind gerundete Richtwerte nach Bundeslebensmittelschlüssel und Herstellerangaben, die Haltbarkeit gilt für ungeöffnete, kühl, trocken und dunkel gelagerte Ware und ist eine Qualitätsangabe, keine Sicherheitsgrenze.</p>
+      <h3>Eiweiß: Fisch, Fleisch, Hülsenfrüchte, Milch</h3>
+      <table>
+        <thead><tr><th>Lebensmittel</th><th>pro 100 g</th><th>wichtig für</th><th>Qualität hält ca.</th></tr></thead>
+        <tbody>{tabEiweiss.map(([a, b, c, d]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>)}</tbody>
+      </table>
+      <p>Fetter Fisch ist der Star eines Konservenvorrats: Makrele, Hering und Sardinen liefern Eiweiß, Omega-3-Fettsäuren, Vitamin B12 und als eines der wenigen Lebensmittel nennenswert Vitamin D. Sardinen mit Gräten bringen zusätzlich Kalzium. Thunfisch ist mager und vielseitig, sollte wegen möglicher Quecksilberbelastung aber nicht die einzige Fischsorte sein, besonders bei Schwangeren und Kindern.</p>
+      <h3>Energie: Getreide, Öl, Nüsse, Zucker</h3>
+      <table>
+        <thead><tr><th>Lebensmittel</th><th>pro 100 g</th><th>Vorteil</th><th>Qualität hält ca.</th></tr></thead>
+        <tbody>{tabEnergie.map(([a, b, c, d]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>)}</tbody>
+      </table>
+      <p>Öl wird in vielen Vorräten vergessen, dabei ist es der konzentrierteste Kalorienträger: Ein Liter Rapsöl liefert so viel Energie wie gut zwei Kilo Nudeln. Rapsöl hat das bessere Fettsäuremuster (Omega-3), wird aber schneller ranzig. Lagern Sie es dunkel und kühl und kaufen Sie lieber mehrere kleine Flaschen als einen großen Kanister.</p>
+      <h3>Vitamine und Abwechslung: Gemüse, Obst, Säfte</h3>
+      <table>
+        <thead><tr><th>Lebensmittel</th><th>liefert</th><th>Qualität hält ca.</th></tr></thead>
+        <tbody>{tabVitamine.map(([a, b, c]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>)}</tbody>
+      </table>
+      <p>Sauerkraut ist das deutsche Geheimwissen der Vorratshaltung: Seefahrer nahmen es gegen Skorbut mit, und auch aus der Dose liefert es noch etwas Vitamin C und viele Ballaststoffe. Essen Sie es möglichst kalt oder nur kurz erwärmt, denn langes Kochen zerstört das Vitamin.</p>
+
+      <h2 id="luecken">Die Nährstofflücken einer Konserven-Ernährung</h2>
+      <p>Kalorien sind leicht zu lagern, Mikronährstoffe nicht. Hitze beim Konservieren, Licht und Zeit bauen empfindliche Vitamine ab. Nach einigen Wochen fällt das noch nicht auf, nach drei bis sechs Monaten schon. Diese Lücken sollten Sie aktiv schließen (Referenzwerte nach DGE für Erwachsene):</p>
+      <table>
+        <thead><tr><th>Nährstoff</th><th>Referenz pro Tag</th><th>Risiko bei Mangel</th><th>so decken Sie ihn</th></tr></thead>
+        <tbody>{luecken.map(([a, b, c, d]) => <tr><td><strong>{a}</strong></td><td>{b}</td><td>{c}</td><td>{d}</td></tr>)}</tbody>
+      </table>
+      <h3>Vitamin C und Skorbut</h3>
+      <p>Vitamin C ist die kritischste Lücke. Der Körper speichert es kaum, und bei sehr geringer Zufuhr (unter etwa 10 mg pro Tag) können nach ein bis drei Monaten erste Skorbut-Zeichen auftreten: Müdigkeit, Zahnfleischbluten, blaue Flecken, schlecht heilende Wunden. Ihre Werkzeuge im Vorrat:</p>
+      <ul>
+        <li><strong>Sauerkraut und Tomatenkonserven</strong> mehrmals pro Woche.</li>
+        <li><strong>Säfte mit Vitamin C</strong> im Tetrapak, rotiert wie alles andere.</li>
+        <li><strong>Keimlinge:</strong> Linsen, Mungbohnen oder Kichererbsen 12 Stunden einweichen, zwei bis drei Tage feucht keimen lassen und zweimal täglich mit Trinkwasser spülen. Keimlinge bilden Vitamin C. Wegen möglicher Keime sollten Sie sie vor dem Essen kurz blanchieren oder mitkochen.</li>
+        <li><strong>Multivitamin oder Vitamin-C-Tabletten</strong> als Sicherheitsnetz, besonders für Monat drei bis sechs.</li>
+      </ul>
+      <h3>Vitamin D</h3>
+      <p>Von Oktober bis März reicht die Sonne in Deutschland kaum für die körpereigene Bildung. Ohne Sonne empfiehlt die DGE 20 µg pro Tag, die man mit Lebensmitteln allein kaum erreicht. Fetter Fisch aus der Dose hilft, ein Vitamin-D-Präparat ist im Winter-Vorrat aber die verlässlichere Lösung. Hochdosierte Präparate sollten Sie nur nach ärztlicher Rücksprache nehmen.</p>
+      <h3>Vitamin B12, Eisen, Kalzium und Ballaststoffe</h3>
+      <p>Vitamin B12 steckt fast nur in tierischen Lebensmitteln: Fisch- und Fleischkonserven und Milchpulver decken es. Wer vegan bevorratet, braucht zwingend ein B12-Präparat. Eisen aus Hülsenfrüchten und Haferflocken wird besser aufgenommen, wenn zur selben Mahlzeit Vitamin C dabei ist, also Linsen mit Tomaten oder Sauerkraut. Kalzium kommt aus Milchpulver, Sardinen mit Gräten und kalziumreichem Mineralwasser. Ballaststoffe sind bei Hülsenfrüchten, Haferflocken und Trockenobst kein Problem, solange Sie nicht nur weißen Reis und Nudeln essen.</p>
+
+      <h2 id="haltbarkeit">Mindesthaltbarkeitsdatum und echte Haltbarkeit</h2>
+      <p>Das <strong>Mindesthaltbarkeitsdatum</strong> (MHD) garantiert nur, dass ein ungeöffnetes Produkt bis zu diesem Tag Geschmack, Farbe und Konsistenz behält. Es ist kein Verfallsdatum. Laut Verbraucherzentrale sind intakte Konserven oft noch Jahre danach essbar. Was mit der Zeit nachlässt, sind Vitamine, Geschmack und Konsistenz, nicht die Sicherheit.</p>
+      <ul>
+        <li><strong>Säurearme Konserven</strong> (Fisch, Fleisch, Hülsenfrüchte, Gemüse) behalten ihre Qualität meist zwei bis fünf Jahre.</li>
+        <li><strong>Säurehaltige Konserven</strong> (Tomaten, Obst, Sauerkraut, Saft) greifen die Dosenbeschichtung stärker an. Rechnen Sie mit 12 bis 18 Monaten bester Qualität.</li>
+        <li><strong>Fetthaltige Trockenwaren</strong> (Haferflocken, Nüsse, Vollmilchpulver, Vollkorn) werden nach etwa einem Jahr ranzig.</li>
+        <li><strong>Weißer Reis, Hartweizennudeln, Zucker, Salz, Honig</strong> halten bei trockener Lagerung viele Jahre.</li>
+      </ul>
+      <p>Die vollständige Tabelle mit Quellen finden Sie in der Übersicht <a href="/notvorrat/haltbarkeit/">Notvorrat-Haltbarkeit</a>.</p>
+
+      <h2 id="sicherheit">Beschädigte Dosen und Botulismus</h2>
+      <p>Das größte Risiko einer Konserve ist <em>Clostridium botulinum</em>. Das Bakterium vermehrt sich in sauerstofffreien, säurearmen Lebensmitteln, wenn eine Dose undicht ist oder nicht richtig sterilisiert wurde. Sein Gift ist lebensgefährlich, und Sie können es weder sehen, riechen noch schmecken.</p>
+      <Callout tone="danger" title="Diese Dosen und Gläser ungeöffnet wegwerfen">
+        <ul>
+          <li>Aufgeblähte Dosen (Bombagen) oder Deckel, die beim Drücken nachgeben und zurückspringen</li>
+          <li>Tiefe Dellen an der Naht oder am Falz, Undichtigkeit, klebrige Ränder</li>
+          <li>Starker Rost, der sich nicht abwischen lässt</li>
+          <li>Gläser, deren Deckel sich gewölbt hat oder nicht mehr fest sitzt</li>
+          <li>Inhalt, der beim Öffnen zischt, spritzt, schäumt oder ungewöhnlich riecht: nicht probieren</li>
+        </ul>
+      </Callout>
+      <p>Eine kleine Delle auf der Fläche einer sonst intakten Dose ist meist harmlos. Selbst eingekochtes Gemüse und Fleisch ist ein Sonderfall: Ohne Druckkochtopf ist es nicht zuverlässig botulismussicher. Kaufen Sie für den Langzeitvorrat lieber industriell sterilisierte Konserven.</p>
+
+      <h2 id="lagerung">Lagerung und Rotation (first in, first out)</h2>
+      <p>Ein 6-Monats-Vorrat ist kein Schatz, den man versiegelt, sondern ein großer Alltagsvorrat. Er funktioniert nur, wenn Sie das Älteste zuerst essen und sofort nachkaufen.</p>
+      <ul>
+        <li><strong>Ort:</strong> kühl (ideal 10–20 °C), trocken und dunkel. Keine Heizungsnähe, kein feuchter Keller ohne Lüftung, kein Dachboden.</li>
+        <li><strong>Regale statt Schränke:</strong> Schwerlastregale an einer Innenwand, schwere Dosen unten. Für 150 kg pro Person brauchen Sie mehr Platz, als man denkt.</li>
+        <li><strong>Dicht verschließen:</strong> Reis, Nudeln, Haferflocken und Mehl in lebensmittelechte Eimer mit Deckel oder Schraubgläser umfüllen. Das schützt vor Feuchtigkeit, Mäusen und Mehlmotten.</li>
+        <li><strong>Beschriften:</strong> Das früheste MHD groß mit Filzstift auf jede Kiste und Dose schreiben.</li>
+        <li><strong>Rotieren:</strong> Neue Ware hinten oder oben einlegen, alte vorn. Ein Dosen-Organizer mit Gefälle erledigt das von selbst.</li>
+        <li><strong>Inventur:</strong> zweimal im Jahr, zum Beispiel bei der Zeitumstellung, mit der druckbaren <a href="/downloads/notvorrat-checkliste/">Notvorrat-Checkliste</a>.</li>
+      </ul>
+
+      <h2 id="wasser">Wasser, Salz, Zucker und Energie zum Kochen</h2>
+      <p>Ein Vorrat aus Reis, Nudeln und Hülsenfrüchten braucht Wasser und Energie. Das BBK rechnet mit <strong>2 Litern Getränken</strong> pro Person und Tag, für Kochen und Spülen kommt mindestens ein weiterer Liter hinzu. Für sechs Monate wären das über 500 Liter pro Person, das ist unrealistisch. Planen Sie stattdessen:</p>
+      <ul>
+        <li>einen <strong>Wasservorrat für zwei Wochen</strong> (siehe <a href="/ausruestung/wasser-lagern/">Wasser lagern</a>),</li>
+        <li>einen <strong>Wasserfilter</strong> und einen Plan, wo Sie im Notfall Wasser holen (siehe <a href="/notfall/trinkwasserausfall/">Trinkwasser im Notfall</a>),</li>
+        <li>für den Notfall-Speiseplan mehr <strong>Fertigkonserven</strong>, die ohne Kochen essbar sind: mindestens ein Drittel des Vorrats.</li>
+      </ul>
+      <p><strong>Energie sparen:</strong> Nudeln und Reis nach dem Aufkochen mit Deckel quellen lassen, Linsen statt Bohnen (kürzere Kochzeit), Haferflocken über Nacht einweichen. Hülsenfrüchte aus der Dose sind bereits gegart. Wie Sie ohne Strom sicher kochen, steht im Ratgeber <a href="/notfall/stromausfall/">Stromausfall</a>.</p>
+      <p><strong>Salz und Zucker:</strong> Rechnen Sie mit rund 2 kg Salz pro Person für sechs Monate (Kochen, Brot, ggf. Einlegen) und 2–4 kg Zucker oder Honig. Beides ist praktisch unbegrenzt haltbar. Brühe, Gewürze, Essig, Senf und Knoblauchpulver kosten wenig und entscheiden darüber, ob Sie Ihren Vorrat in Monat vier noch essen wollen.</p>
+
+      <h2 id="liste">Einkaufsliste für 6 Monate: 1 Erwachsener und 4 Personen</h2>
+      <p>Die Mengen ergeben zusammen rund 460.000 kcal pro Person, also den Bedarf von sechs Monaten plus Reserve. Für vier Personen multiplizieren Sie mit vier (bei kleinen Kindern etwas weniger). Die Kosten sind <strong>Schätzungen</strong> mit Discounter- und Eigenmarkenpreisen von Ende 2026 für eine Person und schwanken je nach Marke, Angebot und Region.</p>
+      <table>
+        <thead><tr><th>Produkt</th><th>1 Erwachsener</th><th>4 Personen</th><th>Kosten (1 Person, geschätzt)</th></tr></thead>
+        <tbody>{liste.map(([a, b, c, d]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>)}</tbody>
+        <tfoot><tr><th>Summe</th><th>ca. 245 Dosen/Gläser, 85 kg trocken, 8 l Öl</th><th>ca. 980 Dosen/Gläser, 340 kg, 32 l</th><th>ca. 550–800 €</th></tr></tfoot>
+      </table>
+      <p>Für vier Personen landen Sie damit bei etwa <strong>2.200 bis 3.200 Euro</strong>, dazu 50–150 Euro für Regale, Eimer und Werkzeug. Wer gezielt Angebote nutzt und Großpackungen kauft, liegt eher am unteren Ende.</p>
+      <Callout tone="info" title="Nur kaufen, was Sie auch essen">
+        <p>Der beste Vorrat besteht aus Lebensmitteln, die Ihr Haushalt ohnehin mag. Ersetzen Sie Positionen, die niemand isst, durch gleichwertige: Hirse oder Couscous statt Reis, Bohnen statt Kichererbsen, Hähnchen statt Rind. Testen Sie neue Produkte erst in kleinen Mengen.</p>
+      </Callout>
+
+      <h2 id="woche">Beispiel-Wochenplan aus dem Vorrat</h2>
+      <p>So sieht eine Woche nur aus dem 6-Monats-Vorrat aus: jeden Tag Eiweiß, zweimal pro Woche fetter Fisch, täglich eine Vitamin-C-Quelle und genug Ballaststoffe. Zwischendurch: Nüsse, Trockenobst, Erdnussbutter, Saft und das Multivitamin zum Frühstück.</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Tag</th><th>Frühstück</th><th>Mittag</th><th>Abend</th></tr></thead>
+        <tbody>{woche.map(([a, b, c, d]) => <tr><td><strong>{a}</strong></td><td>{b}</td><td>{c}</td><td>{d}</td></tr>)}</tbody>
+      </table>
+      </div>
+      <p>Brot backen Sie aus Mehl, Trockenhefe, Salz und Wasser in der Pfanne als Fladenbrot, falls der Backofen ausfällt.</p>
+
+      <h2 id="kaufplan">10-Wochen-Kaufplan: so bauen Sie den Vorrat auf</h2>
+      <p>Niemand muss 160 kg Lebensmittel an einem Samstag kaufen. Hamsterkäufe sind teuer und helfen in einer laufenden Krise niemandem. Verteilen Sie den Aufbau auf zehn Wochen und kaufen Sie bevorzugt im Angebot:</p>
+      <table>
+        <thead><tr><th>Woche</th><th>Schwerpunkt</th><th>Was Sie kaufen und tun</th></tr></thead>
+        <tbody>{kaufplan.map(([a, b, c]) => <tr><td><strong>{a}</strong></td><td>{b}</td><td>{c}</td></tr>)}</tbody>
+      </table>
+      <p>Nach Woche 10 haben Sie einen Vorrat, der rund ein halbes Jahr reicht, und ein System, ihn mit kleinen Wocheneinkäufen frisch zu halten.</p>
+
+      <h2 id="ausruestung">Ausrüstung für den Langzeitvorrat</h2>
+      <p>Die Lebensmittel kaufen Sie am günstigsten im Supermarkt. Online lohnt sich vor allem das Zubehör, das im Supermarkt fehlt. Diese Produkte haben wir am 11.12.2026 auf Amazon.de geprüft (verfügbar):</p>
+    </div>
+    <AffiliateNote />
+    <ProductBox id="wmf-dosenoeffner" />
+    <ProductBox id="storicans-dosenregal" />
+    <ProductBox id="nutravita-multivitamin-365" />
+    <ProductBox id="natural-elements-vitamin-d3" />
+    <ProductBox id="saporepuro-vollmilchpulver-1kg" />
+    <div class="prose">
+      <p class="muted small">Nahrungsergänzungsmittel ersetzen keine ausgewogene Ernährung. Bei Vorerkrankungen, in Schwangerschaft und Stillzeit und für Kinder klären Sie Präparate und Dosierung bitte ärztlich ab.</p>
+      <h2>Weiterlesen</h2>
+      <ul>
+        <li><a href="/notvorrat/">Notvorrat-Liste nach BBK (10 Tage)</a>: der Grundvorrat, auf dem dieser Ratgeber aufbaut</li>
+        <li><a href="/notvorrat/haltbarkeit/">Notvorrat-Haltbarkeit</a>: wie lange Nudeln, Reis, Konserven und Wasser halten</li>
+        <li><a href="/vorsorge/lebensmittel/prepper/">Lebensmittel-Vorsorge im Prepper-Level</a></li>
+        <li><a href="/ausruestung/wasser-lagern/">Wasser lagern</a> und <a href="/notfall/trinkwasserausfall/">Trinkwasser im Notfall</a></li>
+        <li><a href="/notfall/stromausfall/kuehlschrank-gefriertruhe/">Kühlschrank und Gefriertruhe bei Stromausfall</a></li>
+        <li><a href="/notfall/stromausfall/offline-notfall-festplatte/">Offline-Notfall-Festplatte</a>: Rezepte, Karten und Anleitungen ohne Netz (Prepper-Level)</li>
+      </ul>
+    </div>
+    <CalcCta level={3} text="Wie viel brauchen Sie genau? Der Notvorrat-Rechner im Prepper-Level erstellt eine Einkaufsliste in ganzen Packungen für Erwachsene, Kinder, Babys und Haustiere." />
+    <div id="faq"><Faq items={faq} /></div>
+    <Sources items={[
+      { nombre: 'BBK: Bevorraten – Lebensmittel und Getränke für den Notfall', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/Bevorraten/bevorraten.html' },
+      { nombre: 'BBK: Ratgeber für Notfallvorsorge und richtiges Handeln in Notsituationen', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Ratgeber-Checkliste/ratgeber-checkliste_node.html' },
+      { nombre: 'BLE: Vorratstabelle (Ernährungsvorsorge)', url: 'https://www.ernaehrungsvorsorge.de/private-vorsorge/notvorrat/vorratstabelle/' },
+      { nombre: 'DGE: Referenzwerte für die Nährstoffzufuhr', url: 'https://www.dge.de/wissenschaft/referenzwerte/' },
+      { nombre: 'Verbraucherzentrale: Konserven – Haltbarkeit und Lagerung', url: 'https://www.verbraucherzentrale.de/wissen/lebensmittel/auswaehlen-zubereiten-aufbewahren/konserven-alles-zu-haltbarkeit-und-lagerung-58933' },
+      { nombre: 'LAVES Niedersachsen: Finger weg von aufgetriebenen Konserven (Botulismus)', url: 'https://www.laves.niedersachsen.de/startseite/lebensmittel/lebensmittelhygiene/finger-weg-von-aufgetriebenen-konserven-und-aufgegangenen-weckglasern-es-konnte-clostridium-botulinum-dahinter-stecken-164410.html' },
+      { nombre: 'BfR: Fragen und Antworten zu Vitamin D', url: 'https://www.bfr.bund.de/de/fragen_und_antworten_zu_vitamin_d-131898.html' },
+    ]} updated={new Date('2026-12-11')} />
+  </section>
+</Base>
+<style>
+  .toc{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4) var(--space-5);margin:var(--space-6) 0}
+  .toc ol{margin:.5em 0 0;padding-left:1.25em;columns:2 260px;font-size:var(--size-sm)}
+  .toc li{margin:.15em 0}
+  .plevel{font-size:var(--size-xs);font-weight:700;letter-spacing:.02em;text-transform:none;vertical-align:middle;margin-left:.35em}
+  .table-scroll{overflow-x:auto}
+</style>

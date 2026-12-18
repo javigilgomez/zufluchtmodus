@@ -1,0 +1,23 @@
+---
+// Galerie für 4–5 echte Fotos (Basis-Kits). Rendert nichts, solange in src/data/kit-fotos.ts keine Fotos für die Seite stehen.
+import { KIT_FOTOS, type KitFoto } from '../data/kit-fotos';
+interface Props { fotos?: KitFoto[]; title?: string }
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+const { fotos = KIT_FOTOS[path] ?? [], title = 'So sieht es bei uns aus' } = Astro.props;
+---
+{fotos.length > 0 && (
+  <section class="kitfotos">
+    <h2>{title}</h2>
+    <div class="kitfotos__grid">
+      {fotos.slice(0, 5).map((f) => (
+        <figure><img src={f.src} alt={f.alt} loading="lazy" decoding="async" />{f.text && <figcaption>{f.text}</figcaption>}</figure>
+      ))}
+    </div>
+  </section>
+)}
+<style>
+  .kitfotos__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.75rem}
+  .kitfotos figure{margin:0}
+  .kitfotos img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+  .kitfotos figcaption{font-size:var(--size-sm);opacity:.8;margin-top:.3rem}
+</style>

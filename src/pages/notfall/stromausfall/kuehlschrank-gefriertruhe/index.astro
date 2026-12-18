@@ -1,0 +1,102 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import Icon from '../../../../components/Icon.astro';
+import Callout from '../../../../components/Callout.astro';
+import Faq from '../../../../components/Faq.astro';
+import Sources from '../../../../components/Sources.astro';
+import { SITE } from '../../../../data/site';
+const URL_ = `${SITE.url}/notfall/stromausfall/kuehlschrank-gefriertruhe/`;
+const crumbs = [{ name: 'Notfall', href: '/notfall/' }, { name: 'Stromausfall', href: '/notfall/stromausfall/' }, { name: 'Kühlschrank und Gefriertruhe', href: '/notfall/stromausfall/kuehlschrank-gefriertruhe/' }];
+const title = 'Stromausfall: Wie lange bleiben Kühlschrank und Gefriertruhe kalt? Was Sie noch essen können';
+const desc = 'Kühlschrank und Gefriertruhe bei Stromausfall: wie lange sie ohne Strom kalt bleiben (Tabelle), was Sie sofort tun, welche Lebensmittel zuerst verderben, was Sie wieder einfrieren dürfen und wann Sie wegwerfen müssen.';
+const zeiten = [
+  ['Kühlschrank, Tür geschlossen', 'etwa 4 bis 6 Stunden', 'Verbraucherzentrale'],
+  ['Gefrierschrank oder -truhe, gut gefüllt, geschlossen', 'oft bis zu 48 Stunden', 'Verbraucherzentrale, FoodSafety.gov'],
+  ['Gefrierschrank, etwa halb gefüllt, geschlossen', 'etwa 24 Stunden', 'FoodSafety.gov'],
+];
+const faq = [
+  { q: 'Wie lange bleibt ein Kühlschrank ohne Strom kalt?', a: 'Bei geschlossener Tür je nach Füllstand und Isolierung etwa vier bis sechs Stunden, so die Verbraucherzentrale. Jedes Öffnen lässt warme Luft hinein und verkürzt die Zeit. Ein Kühlschrankthermometer zeigt, ob die Temperatur noch im sicheren Bereich ist.' },
+  { q: 'Wie lange hält eine Gefriertruhe bei Stromausfall?', a: 'Gut gefüllt und geschlossen oft bis zu 48 Stunden, halb gefüllt etwa 24 Stunden. Steigt die Temperatur von minus 18 auf minus 12 Grad, bleibt Gefriergut laut Verbraucherzentrale gesundheitlich unbedenklich. Entscheidend ist, die Truhe geschlossen zu halten.' },
+  { q: 'Darf ich angetaute Lebensmittel wieder einfrieren?', a: 'Lebensmittel, die noch Eiskristalle haben oder höchstens 4 Grad kalt sind, können Sie nach den Empfehlungen von FoodSafety.gov wieder einfrieren oder gleich verarbeiten. Was vollständig aufgetaut ist, verarbeiten Sie zeitnah: gut durchgaren und essen. Rohes Fleisch, Geflügel und Fisch, die länger warm lagen, entsorgen Sie.' },
+  { q: 'Welche Lebensmittel muss ich nach einem Stromausfall wegwerfen?', a: 'Leicht verderbliche Lebensmittel, die länger über 7 Grad lagen: rohes Fleisch, Hackfleisch, Fisch, Geflügel, Milchprodukte, Eierspeisen, zubereitete Salate und Reste. Im Zweifel gilt: lieber wegwerfen. Hartkäse, Butter, ungeöffnete Getränke, Obst und Gemüse sind deutlich robuster.' },
+  { q: 'Kann ich den Kühlschrank mit einer Powerstation betreiben?', a: 'Ja, wenn die Powerstation den Anlaufstrom des Kompressors verkraftet und genug Kapazität hat. Ein Kühlschrank verbraucht im Mittel grob 60 Watt, weil der Kompressor taktet. Wie lange Ihr Akku reicht, rechnet der Powerstation-Rechner aus.' },
+  { q: 'Zahlt die Versicherung verdorbene Lebensmittel nach einem Stromausfall?', a: 'Das hängt vom Vertrag und von der Ursache ab. Die Verbraucherzentrale rät, Schäden zu dokumentieren, etwa mit Fotos und einer Liste. Fragen Sie bei Ihrer Hausratversicherung nach, ob Gefriergut mitversichert ist.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, datePublished: '2026-12-09', dateModified: '2026-12-16', inLanguage: 'de-DE', author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }, mainEntityOfPage: URL_ },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base type="article" title="Stromausfall: Wie lange bleiben Kühlschrank und Gefriertruhe kalt?" description={desc} crumbs={crumbs} schema={schema} image="/og/notfall-stromausfall.png">
+  <section class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="refrigerator" size={16} /> Stromausfall</p>
+    <h1>Kühlschrank und Gefriertruhe bei Stromausfall: Wie lange bleibt alles kalt?</h1>
+    <p class="lead">Erste Regel bei Stromausfall: Tür zu. Ein geschlossener Kühlschrank hält laut <a href="https://www.verbraucherzentrale-niedersachsen.de/wissen/lebensmittel/auswaehlen-zubereiten-aufbewahren/verpflegung-bei-stromausfall-vorraete-sichern-tiefkuehlkost-retten-und-ohne-strom-kochen-124714">Verbraucherzentrale</a> etwa 4 bis 6 Stunden kühl, eine gut gefüllte, geschlossene Gefriertruhe oft bis zu 48 Stunden. Steigt die Temperatur im Gefriergerät von minus 18 auf minus 12 Grad, bleibt Gefriergut noch unbedenklich. Danach entscheiden Lebensmittelart und Dauer, was Sie noch essen können.</p>
+    <Callout tone="success" title="Das Wichtigste in 30 Sekunden">
+      <ul>
+        <li>Kühlschrank und Gefriertruhe <strong>geschlossen halten</strong> und alle im Haushalt informieren.</li>
+        <li>Herd und Backofen ausschalten, damit nichts anbrennt, wenn der Strom zurückkommt.</li>
+        <li>Zuerst essen, was im Kühlschrank am schnellsten verdirbt. Das Gefriergut bleibt zu.</li>
+        <li>Wenn der Strom zurück ist: Temperatur prüfen, dann sortieren. Im Zweifel wegwerfen.</li>
+      </ul>
+    </Callout>
+    <div class="prose">
+      <h2 id="wie-lange">Wie lange bleiben Kühlschrank und Gefriertruhe ohne Strom kalt?</h2>
+      <table>
+        <thead><tr><th>Gerät und Zustand</th><th>Bleibt ausreichend kalt</th><th>Quelle</th></tr></thead>
+        <tbody>{zeiten.map(([a, b, c]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>)}</tbody>
+      </table>
+      <p>Das sind Richtwerte. Wie lange Ihr Gerät wirklich durchhält, hängt von Füllstand, Isolierung, Alter und Raumtemperatur ab. Ein volles Gerät hält länger, weil die gefrorene Ware selbst Kälte speichert. Ein kleines Gefrierfach im Kühlschrank taut schneller auf als eine große Truhe. Im Sommer geht es schneller als im Winter.</p>
+      <p>Nach Angaben der Verbraucherzentrale bleiben Lebensmittel auch dann gesundheitlich unbedenklich, wenn die Temperatur im Gefriergerät von minus 18 auf minus 12 Grad steigt. Ab dann zählt jede Stunde.</p>
+
+      <h2 id="sofort">Was Sie sofort tun sollten</h2>
+      <ol>
+        <li><strong>Türen zu lassen.</strong> Jeder Blick hinein lässt warme Luft herein. Kleben Sie notfalls einen Zettel auf die Tür, damit Kinder und Mitbewohner nicht aus Gewohnheit öffnen.</li>
+        <li><strong>Hitzequellen ausschalten.</strong> Herd, Backofen und Bügeleisen ausschalten, sonst besteht Brandgefahr, wenn der Strom plötzlich zurückkommt.</li>
+        <li><strong>Kälte gezielt nutzen.</strong> Wenn Sie den Kühlschrank ohnehin öffnen müssen: Kühlakkus oder gefrorene Wasserflaschen aus dem Gefrierfach nach unten in den Kühlschrank legen und empfindliche Lebensmittel dicht dazu packen.</li>
+        <li><strong>Informieren.</strong> Radio einschalten oder in einer <a href="/warn-apps/">Warn-App</a> nachsehen, wie lange der Ausfall voraussichtlich dauert. Bei einem kurzen Ausfall müssen Sie gar nichts umräumen.</li>
+      </ol>
+      <p>Alles Weitere zum Verhalten bei einem Stromausfall finden Sie im <a href="/notfall/stromausfall/">Stromausfall-Ratgeber</a>.</p>
+
+      <h2 id="reihenfolge">Was zuerst verdirbt: die richtige Reihenfolge beim Essen</h2>
+      <p>Sobald der Kühlschrank wärmer als 4 Grad wird, vermehren sich Bakterien schneller. Besonders empfindlich sind nach der Verbraucherzentrale <strong>Milchprodukte, Fleisch, Fisch, Eierspeisen und fertig zubereitete Salate</strong>. Verbrauchen Sie diese zuerst, solange es im Kühlschrank noch unter 7 Grad ist.</p>
+      <ul>
+        <li><strong>Zuerst:</strong> Reste, Aufschnitt, offene Milch und Joghurt, Frischfleisch und Fisch (gut durchgaren, wenn Sie kochen können).</li>
+        <li><strong>Danach:</strong> Eier, Butter, Hartkäse, Obst und Gemüse aus dem Kühlschrank. Sie halten deutlich länger.</li>
+        <li><strong>Zuletzt:</strong> Ihr <a href="/notvorrat/">Notvorrat</a> aus Konserven, Brot, Nüssen und Trockenwaren, der ohne Kühlung auskommt.</li>
+      </ul>
+      <p>Wer ohne Strom kochen möchte, braucht einen <a href="/ausruestung/campingkocher/">Campingkocher</a>, der nur im Freien oder bei guter Belüftung benutzt wird, und einen <a href="/ausruestung/co-melder/">CO-Melder</a>, wenn Sie mit Gas oder Holz arbeiten. Grills gehören nie in geschlossene Räume.</p>
+
+      <h2 id="danach">Wenn der Strom zurück ist: was Sie noch essen können</h2>
+      <p>Öffnen Sie zuerst das Gefriergerät und prüfen Sie die Temperatur, am besten mit einem Thermometer. Nach FoodSafety.gov, der Verbraucherinformationsseite der US-Behörden, gilt:</p>
+      <ul>
+        <li><strong>Noch Eiskristalle oder höchstens 4 Grad:</strong> Das Lebensmittel kann wieder eingefroren oder gleich verarbeitet werden. Qualität und Konsistenz können etwas leiden.</li>
+        <li><strong>Vollständig aufgetaut, aber noch kalt:</strong> zeitnah verarbeiten, gut durchgaren und essen. Gegarte Speisen und rohes Gemüse möglichst bald verbrauchen.</li>
+        <li><strong>Lange warm gelegen:</strong> Rohes Fleisch, Hackfleisch, Geflügel, Fisch, Milchprodukte und Speisen mit Ei entsorgen.</li>
+      </ul>
+      <Callout tone="warning" title="Im Zweifel wegwerfen">
+        <p>Probieren Sie keine Lebensmittel, um ihre Sicherheit zu prüfen. Riechen oder sehen sie ungewöhnlich aus oder sind Sie unsicher, wie lange sie warm lagen, entsorgen Sie sie. Eine Lebensmittelvergiftung ist während eines Stromausfalls, wenn Arztpraxen und Apotheken eingeschränkt erreichbar sind, besonders unangenehm.</p>
+      </Callout>
+      <p>Dokumentieren Sie größere Verluste mit Fotos und einer Liste. Ob eine Versicherung zahlt, hängt vom Vertrag und von der Ursache ab.</p>
+
+      <h2 id="vorbereiten">So bereiten Sie Kühlschrank und Gefriertruhe vor</h2>
+      <ul>
+        <li><strong>Kühlakkus und Wasserflaschen einfrieren:</strong> Ein paar gefrorene Flaschen im Gefrierfach füllen Lücken und dienen bei einem Ausfall als Kälte-Reserve. Später haben Sie damit auch Trinkwasser.</li>
+        <li><strong>Gefriertruhe voll halten:</strong> Lücken mit gefrorenen Wasserflaschen füllen, dann bleibt es länger kalt.</li>
+        <li><strong>Thermometer bereitlegen:</strong> Ein einfaches Kühlschrankthermometer funktioniert ohne Strom, die Digitalanzeige nicht.</li>
+        <li><strong>Kühlbox griffbereit:</strong> für Medikamente, die gekühlt werden müssen, wie Insulin. Sprechen Sie die Lagerung bei längerem Ausfall mit Ihrer Apotheke ab.</li>
+        <li><strong>Notstrom planen:</strong> Eine <a href="/ausruestung/powerstation/">Powerstation</a> kann den Kühlschrank stundenweise betreiben. Wie lange sie reicht, zeigt der <a href="/rechner/powerstation-rechner/">Powerstation-Rechner</a>.</li>
+      </ul>
+      <p>Damit der Stromausfall gar nicht erst zum Problem fürs Essen wird, gehört ein Vorrat ohne Kühlung in jede Wohnung. Wie lange er hält, steht im Ratgeber <a href="/notvorrat/haltbarkeit/">Notvorrat-Haltbarkeit</a>, welche Mengen Sie brauchen, im <a href="/rechner/notvorrat-rechner/">Notvorrat-Rechner</a>.</p>
+    </div>
+    <Faq items={faq} />
+    <Sources items={[
+      { nombre: 'Verbraucherzentrale Niedersachsen: Verpflegung bei Stromausfall', url: 'https://www.verbraucherzentrale-niedersachsen.de/wissen/lebensmittel/auswaehlen-zubereiten-aufbewahren/verpflegung-bei-stromausfall-vorraete-sichern-tiefkuehlkost-retten-und-ohne-strom-kochen-124714' },
+      { nombre: 'Verbraucherzentrale: Was tun bei Stromausfall?', url: 'https://www.verbraucherzentrale.de/energie/strom-sparen/was-tun-bei-stromausfall-gut-vorbereitet-und-richtig-handeln-116320' },
+      { nombre: 'FoodSafety.gov: Food Safety During Power Outage', url: 'https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage' },
+      { nombre: 'BBK: Vorsorge und Handeln bei Stromausfall', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Stromausfall/stromausfall_node.html' },
+    ]} updated={new Date('2026-12-16')} />
+  </section>
+</Base>

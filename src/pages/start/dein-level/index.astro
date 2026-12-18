@@ -1,0 +1,94 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Icon from '../../../components/Icon.astro';
+const crumbs = [{ name: 'Einstieg', href: '/start/' }, { name: 'Welche Stufe?', href: '/start/dein-level/' }];
+const Q = [
+  { q: 'Wie viel Trinkwasser haben Sie gerade zu Hause?', link: '/vorsorge/wasser/', o: ['Fast nichts', 'Für 1–2 Tage', 'Für 3 Tage oder mehr (2 Liter pro Person und Tag)', 'Für 10 Tage oder mehr, und ich kann Wasser aufbereiten'] },
+  { q: 'Morgen fällt der Strom 24 Stunden aus. Wie machen Sie Licht?', link: '/vorsorge/strom-licht/', o: ['Mit der Handy-Taschenlampe', 'Ich habe Lampen, weiß aber nicht, ob mit Batterien', 'LED-Taschenlampen mit Ersatzbatterien', 'Stirnlampen, Laternen und eine Powerstation oder ein Solarpanel'] },
+  { q: 'Wie informieren Sie sich ohne Internet und Mobilfunk?', link: '/vorsorge/kommunikation/', o: ['Weiß ich nicht', 'Mit dem Autoradio', 'Ich habe ein Batterie- oder Kurbelradio', 'Radio + schriftlicher Familien-Kontaktplan + Funkgeräte'] },
+  { q: 'Wie viele Tage könnten Sie essen, ohne einzukaufen und ohne Kühlschrank?', link: '/vorsorge/lebensmittel/', o: ['Keine', '1–2 Tage', '3 Tage oder mehr', '10 Tage oder mehr, mit rotierendem Vorrat'] },
+  { q: 'Und zum Kochen oder Aufwärmen ohne Strom?', link: '/vorsorge/lebensmittel/fortgeschritten/', o: ['Gar nicht', 'Nur Kaltes', 'Ich habe einen Campingkocher (und nutze ihn nur im Freien)', 'Kocher + Brennstoff für Tage + ich kann sicher damit umgehen'] },
+  { q: 'Verbandkasten und Medikamente?', link: '/vorsorge/gesundheit/', o: ['Kein Verbandkasten', 'Etwas da, nie geprüft', 'Vollständiger Kasten und Dauermedikamente für eine Woche', 'Alles davon + Erste-Hilfe-Kurs'] },
+  { q: 'Haben Sie Bargeld und Kopien Ihrer Dokumente?', link: '/vorsorge/dokumente-bargeld/', o: ['Nein', 'Etwas Bargeld', 'Bargeld in kleinen Scheinen + Kopien in wasserdichter Hülle', 'Alles davon + verschlüsselte Kopie außer Haus'] },
+  { q: 'Wenn Sie in 10 Minuten die Wohnung verlassen müssten …', link: '/vorsorge/notfallrucksack/', o: ['Ich wüsste nicht, was einpacken', 'Ich habe eine Vorstellung', 'Ich habe einen gepackten Rucksack', 'Ein Rucksack pro Person + durchdachte Fluchtroute'] },
+  { q: 'Gibt es einen Familienplan (Treffpunkt, wer holt wen ab)?', link: '/vorsorge/familie/', o: ['Nein', 'Grob besprochen', 'Ja, mit Nummern auf Papier', 'Ja, und wir haben ihn schon geübt'] },
+  { q: 'Wissen Sie, was in den ersten Minuten eines Stromausfalls, bei Hochwasser oder Sturm zu tun ist? Und haben Sie NINA oder KATWARN installiert?', link: '/warn-apps/', o: ['Nein', 'So ungefähr', 'Ja, ich habe die Ratgeber gelesen und eine Warn-App', 'Ja, ausgedruckt beim Notfallset und Warn-App aktiv'] },
+];
+---
+<Base title="Test: Wie gut sind Sie auf den Notfall vorbereitet?" description="10 Fragen, um zu sehen, wie gut Ihr Haushalt auf Stromausfall, Hochwasser, Hitze oder andere Notlagen vorbereitet ist, und was als Nächstes zu tun ist." crumbs={crumbs}>
+  <section class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="sparkles" size={16} /> Test · 2 Minuten</p>
+    <h1>Welche Stufe passt zu Ihnen?</h1>
+    <p class="lead">Antworten Sie ehrlich. Niemand sieht Ihre Antworten: Der Test läuft nur in Ihrem Browser.</p>
+    <form id="quiz" class="quiz">
+      {Q.map((x, i) => (
+        <fieldset class="q" data-link={x.link}>
+          <legend><span>{i + 1}/{Q.length}</span> {x.q}</legend>
+          {x.o.map((o, j) => (
+            <label><input type="radio" name={`q${i}`} value={j} required /><span>{o}</span></label>
+          ))}
+        </fieldset>
+      ))}
+      <button class="btn btn--accent btn--lg" type="submit">Ergebnis anzeigen</button>
+    </form>
+    <div id="result" class="result" hidden aria-live="polite">
+      <p class="eyebrow">Ihr Ergebnis</p>
+      <h2 id="r-title"></h2>
+      <div class="meter"><span id="r-bar"></span></div>
+      <p id="r-text" class="lead"></p>
+      <h3>Hier geht es weiter</h3>
+      <ul id="r-links" class="rlinks"></ul>
+      <p><button class="btn btn--ghost" type="button" id="again">Test wiederholen</button></p>
+    </div>
+  </section>
+</Base>
+<script>
+  const levels = [
+    { max: 0.25, t: 'Stufe 0 · Ohne Netz', x: 'Ein Stromausfall von einem Tag würde Sie derzeit in Schwierigkeiten bringen. Die gute Nachricht: Mit einem Nachmittag und wenig Geld sind Sie schon eine Stufe weiter.' },
+    { max: 0.5, t: 'Stufe 1 · Sie sind dabei', x: 'Einiges ist vorhanden, aber wichtige Teile fehlen noch. Vervollständigen Sie das Basis-Set, dann sind Sie für 72 Stunden gerüstet.' },
+    { max: 0.75, t: 'Stufe 2 · Basis komplett', x: 'Sie sind besser aufgestellt als die meisten: 72 Stunden würden Sie überstehen. Der nächste Schritt ist die Fortgeschrittenen-Stufe in den schwächsten Kategorien, und das BBK-Ziel von 10 Tagen.' },
+    { max: 1.01, t: 'Stufe 3 · Fortgeschritten', x: 'Ihr Zuhause ist wirklich vorbereitet. Prüfen Sie alle 6 Monate und helfen Sie Familie und Nachbarn, die Basis zu erreichen. Wenn Sie mehr wollen: Die Prepper-Stufe (Jahresvorrat, Inselstrom, Kurzwellenfunk) finden Sie unter „Vorsorge“.' },
+  ];
+  const form = document.getElementById('quiz') as HTMLFormElement;
+  const res = document.getElementById('result')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const sets = [...form.querySelectorAll<HTMLFieldSetElement>('fieldset')];
+    let sum = 0; const weak: { q: string; link: string; v: number }[] = [];
+    sets.forEach((fs) => {
+      const v = Number((fs.querySelector('input:checked') as HTMLInputElement).value);
+      sum += v;
+      if (v < 2) weak.push({ q: fs.querySelector('legend')!.textContent!.replace(/^\d+\/\d+\s*/, ''), link: fs.dataset.link!, v });
+    });
+    const score = sum / (sets.length * 3);
+    const L = levels.find((l) => score < l.max)!;
+    document.getElementById('r-title')!.textContent = L.t;
+    document.getElementById('r-text')!.textContent = L.x;
+    (document.getElementById('r-bar') as HTMLElement).style.width = Math.round(score * 100) + '%';
+    const ul = document.getElementById('r-links')!; ul.innerHTML = '';
+    const items = weak.sort((a, b) => a.v - b.v).slice(0, 4);
+    if (!items.length) items.push({ q: 'Die Fortgeschrittenen-Stufe jeder Kategorie ansehen', link: '/vorsorge/', v: 3 });
+    items.forEach((w) => { const li = document.createElement('li'); const a = document.createElement('a'); a.href = w.link; a.textContent = w.q; li.append(a); ul.append(li); });
+    const li = document.createElement('li'); const a = document.createElement('a'); a.href = '/start/basis-set-an-einem-nachmittag/'; a.textContent = 'Plan: Ihr Basis-Set an einem Nachmittag'; li.append(a); ul.append(li);
+    form.hidden = true; res.hidden = false; res.scrollIntoView({ behavior: 'smooth' });
+  });
+  document.getElementById('again')!.addEventListener('click', () => { form.reset(); form.hidden = false; res.hidden = true; form.scrollIntoView(); });
+</script>
+<style>
+  .quiz{display:grid;gap:var(--space-5);margin-top:var(--space-8)}
+  .q{border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5);background:var(--color-surface);margin:0}
+  .q legend{font:600 var(--size-lg)/1.3 var(--font-heading);color:var(--color-heading);padding:0 .3em}
+  .q legend span{font:700 var(--size-xs)/1 var(--font-body);color:var(--color-secondary);margin-right:.3em}
+  .q label{display:flex;gap:.7em;align-items:flex-start;padding:.65em .8em;border-radius:var(--radius-sm);cursor:pointer;margin-top:var(--space-1)}
+  .q label:hover{background:var(--color-bg-subtle)}
+  .q input{margin-top:.25em;accent-color:var(--color-primary);width:1.1em;height:1.1em}
+  .q label:has(input:checked){background:var(--color-secondary-soft);font-weight:600}
+  .result{margin-top:var(--space-8);padding:var(--space-8);border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:var(--shadow-md);border-top:6px solid var(--color-accent)}
+  .result h2{font-size:var(--size-3xl);margin:0 0 var(--space-4)}
+  .meter{height:12px;border-radius:99px;background:var(--color-bg-subtle);overflow:hidden}
+  .meter span{display:block;height:100%;background:linear-gradient(90deg,var(--signal-500),var(--amber-400),var(--sage-500));transition:width .8s var(--motion-ease)}
+  .rlinks{display:grid;gap:var(--space-2);padding-left:1.2em}
+  .rlinks a{font-weight:600}
+</style>

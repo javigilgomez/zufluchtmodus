@@ -1,0 +1,12 @@
+# Häufige Suchbegriffe als Kurz-URLs
+/notvorrat-liste  /notvorrat/  301
+/notvorrat-liste/  /notvorrat/  301
+/stromausfall  /notfall/stromausfall/  301
+/blackout  /notfall/stromausfall/  301
+/notfallrucksack  /vorsorge/notfallrucksack/  301
+/fluchtrucksack  /vorsorge/notfallrucksack/  301
+/warnapps  /warn-apps/  301
+/nina  /warn-apps/  301
+/katwarn  /warn-apps/  301
+/warntag  /warn-apps/#warntag  301
+/impressum.html  /impressum/  301

@@ -1,0 +1,24 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { AFFILIATE, OWNER } from '../../data/site';
+---
+<LegalPage title="Affiliate-Hinweis und Werbekennzeichnung" description="Wie sich Zufluchtmodus finanziert: Amazon-Affiliate-Links (Werbelinks) und unsere redaktionellen Grundsätze." href="/affiliate-hinweis/">
+  <p><strong>{AFFILIATE.amazonDisclosure}</strong></p>
+  <p>Zufluchtmodus nimmt am Partnerprogramm von Amazon EU teil, einem Affiliate-Werbeprogramm, das es Websites ermöglicht, durch Werbung und Verlinkung zu Amazon.de Werbekostenerstattung zu verdienen.</p>
+  <h2>Was das für Sie bedeutet</h2>
+  <ul>
+    <li>Links mit der Kennzeichnung „Werbelink“ oder einem Sternchen (*) sowie Schaltflächen wie „Preis bei Amazon prüfen“ sind <strong>Werbelinks (Affiliate-Links)</strong>. Wenn Sie nach dem Klick bei Amazon kaufen, erhalten wir eine Provision. <strong>Für Sie wird es nicht teurer.</strong></li>
+    <li>Wir zeigen keine Preise, weil sie sich täglich ändern. Sie sehen immer den aktuellen Preis bei Amazon.</li>
+    <li>Wir markieren diese Links für Suchmaschinen als bezahlt (<code>rel="sponsored nofollow"</code>).</li>
+    <li>Die meisten Links führen zu Suchergebnissen auf Amazon.de und nicht zu einem einzelnen Angebot. Welches Produkt Sie dort wählen, entscheiden Sie selbst.</li>
+  </ul>
+  <h2>Unsere redaktionellen Grundsätze</h2>
+  <ul>
+    <li>Wir empfehlen zuerst, was Sie brauchen, nicht, was am meisten Provision bringt. Viele Tipps (Leitungswasser, Konserven, ein Familienplan, die Warn-App) haben keinen Link.</li>
+    <li>Die technischen Daten stammen von den Herstellern und sind jeweils verlinkt.</li>
+    <li>Wir haben bisher keine eigenen Labortests durchgeführt. Wenn wir Produkte testen, kennzeichnen wir das deutlich samt Messergebnissen. Erhalten wir ein Produkt kostenlos, sagen wir es.</li>
+    <li>Keine Marke bezahlt dafür, dass sie bei uns erscheint oder wie sie einsortiert wird.</li>
+  </ul>
+  <h2>Kontakt</h2>
+  <p>Fragen zu unseren Affiliate-Links? Schreiben Sie an <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>.</p>
+</LegalPage>

@@ -1,0 +1,362 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import Icon from '../../../../components/Icon.astro';
+import Callout from '../../../../components/Callout.astro';
+import Faq from '../../../../components/Faq.astro';
+import Sources from '../../../../components/Sources.astro';
+import ProductBox from '../../../../components/ProductBox.astro';
+import AffiliateNote from '../../../../components/AffiliateNote.astro';
+import { SITE } from '../../../../data/site';
+const URL_ = `${SITE.url}/notfall/stromausfall/offline-notfall-festplatte/`;
+const crumbs = [{ name: 'Notfall', href: '/notfall/' }, { name: 'Stromausfall', href: '/notfall/stromausfall/' }, { name: 'Offline-Notfall-Festplatte', href: '/notfall/stromausfall/offline-notfall-festplatte/' }];
+const title = 'Wenn das Internet nicht zurückkommt: Offline-Notfall-Festplatte und Wissens-SSD (Prepper-Level)';
+const desc = 'Prepper-Level: So bauen Sie eine Offline-Notfall-Festplatte für den Fall, dass das Internet nach einem schweren Ereignis dauerhaft ausfällt. Drei Stufen von 128 GB bis 4 TB, Karten für Deutschland, Erste Hilfe, Reparaturwissen, lokale KI, verschlüsselte Familienmappe, Haltbarkeit und Wartungsplan.';
+
+const stufen = [
+  ['Stufe 1: Essenzielles Kit', '128–256 GB', 'USB-C-Stick oder microSD plus Kartenleser', 'ca. 70 GB', 'Karten, Erste Hilfe, Reparatur, abgespeckte Wikipedia, Familienmappe, ein kleines KI-Modell', 'Handy, Notebook'],
+  ['Stufe 2: Wissens-SSD', '1 TB', 'robuste externe SSD', 'ca. 360 GB', 'Wikipedia mit Bildern, Medizin, Bücher, Lernstoff, DACH- und Nachbarländerkarten, mehrere KI-Modelle', 'Notebook, Tablet, Handy'],
+  ['Stufe 3: Archiv', '2–4 TB', 'SSD plus zweite Kopie auf Festplatte', 'ca. 1,5 TB', 'Englische Wikipedia mit Bildern, komplettes Fachwissen zu IT und Technik, große Büchersammlung, Europakarten, große KI-Modelle, Familienarchiv', 'Notebook oder Mini-PC'],
+];
+// Kategorie, Stufe 1, Stufe 2, Stufe 3 (in GB, gerundet, Richtwerte)
+const zeilen = [
+  ['Nachschlagewerk (Wikipedia über Kiwix)', 17, 100, 174],
+  ['Schwesterprojekte (Wikibooks, Wiktionary, Wikisource, Wikiversity, Wikivoyage)', 4, 9, 28],
+  ['Bücher (Projekt Gutenberg)', 10, 40, 216],
+  ['IT und Technik (Q&amp;A-Archive wie Stack Overflow)', 0, 9, 116],
+  ['Medizin und Erste Hilfe', 4, 12, 12],
+  ['Reparatur, Wasser, Energie, Praxis', 4, 11, 11],
+  ['Lernen und Naturwissenschaft', 0, 3, 26],
+  ['Karten und Navigations-Apps', 8, 20, 40],
+  ['Lokale KI-Modelle und Spracherkennung', 9, 25, 120],
+  ['Programme und Installationsabbilder', 9, 20, 30],
+  ['Verschlüsselte Familienmappe', 3, 10, 100],
+  ['Bücher, Hörbücher und Filme zum Zeitvertreib', 0, 100, 600],
+];
+const summe = [1, 2, 3].map((i) => zeilen.reduce((s, z) => s + z[i], 0));
+const fmtGb = (n: number) => n === 0 ? 'nicht nötig' : (n >= 1000 ? `ca. ${(n / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 })} TB` : `ca. ${n} GB`);
+
+const kiwix = [
+  ['Wikipedia Deutsch, mit Bildern (wikipedia_de_all_maxi)', '47 GB', 'Stufe 2, 3'],
+  ['Wikipedia Deutsch, ohne Bilder (wikipedia_de_all_nopic)', '17 GB', 'Stufe 1'],
+  ['Wikipedia Deutsch, nur Einleitungen (wikipedia_de_all_mini)', '5,4 GB', 'Stufe 1, wenn der Platz knapp ist'],
+  ['Wikipedia Englisch, mit Bildern (wikipedia_en_all_maxi)', 'ca. 127 GB (in der Liste „119G“)', 'Stufe 3'],
+  ['Wikipedia Englisch, ohne Bilder (wikipedia_en_all_nopic)', 'ca. 53 GB (in der Liste „49G“)', 'Stufe 2'],
+  ['Wikibooks Deutsch', '3,1 GB', 'Stufe 2, 3'],
+  ['Wiktionary Deutsch (Wörterbuch)', '1,5 GB', 'alle'],
+  ['Wikisource Deutsch (Quellentexte)', '2,4 GB', 'Stufe 2, 3'],
+  ['Wikiversity Deutsch (Lernmaterial)', '1,1 GB', 'Stufe 2, 3'],
+  ['Wikivoyage Deutsch (Reiseführer)', '1,0 GB', 'Stufe 2, 3'],
+  ['Projekt Gutenberg Deutsch', '10 GB', 'alle'],
+  ['Projekt Gutenberg Englisch, komplett', '206 GB', 'Stufe 3'],
+  ['Stack Overflow Englisch', '107 GB', 'Stufe 3'],
+];
+const medizin = [
+  ['Wikipedia Medizin Deutsch (wikipedia_de_medicine_maxi)', '0,4 GB'],
+  ['Wikipedia Medizin Englisch (wikipedia_en_medicine_maxi)', '1,7 GB'],
+  ['MDWiki, englischsprachige medizinische Enzyklopädie', '2 bis 10 GB je nach Variante'],
+  ['Medizinische Kurzleitfäden (Quick Guides for Medicine, Video-Archiv)', '0,5 GB'],
+  ['Offizielle PDFs: BBK-Ratgeber, Erste-Hilfe-Leitfäden Ihres Hilfsdienstes, Medikamentenplan, Impfausweis (Scan)', 'unter 0,5 GB'],
+];
+const praxis = [
+  ['iFixit auf Deutsch (Reparaturanleitungen für Geräte)', '3,3 GB'],
+  ['Wasser, Erste Hilfe und Katastrophennachsorge (kleine Zusammenstellungen auf Englisch)', 'zusammen unter 1 GB'],
+  ['Appropedia (angepasste Technik) und Energypedia (Energie)', '0,6 und 0,8 GB'],
+  ['Urban-Prepper-Videos (englisch)', 'ca. 2 GB'],
+  ['Q&amp;A-Archive: Elektronik, Heimwerken, Gartenbau, Ubuntu', '4,0, 1,9, 0,9 und 2,6 GB'],
+];
+const ki = [
+  ['Gemma 3 4B (Google, kann auch Bilder lesen)', 'ca. 3,4 GB', 'ca. 8 GB RAM', 'Grundversion für Notebook und Mini-PC'],
+  ['Mistral 7B', 'ca. 4,4 GB', 'ca. 16 GB RAM oder GPU mit 8 GB', 'schnell, nur Text'],
+  ['Llama 3.1 8B', 'ca. 4,9 GB', 'ca. 16 GB RAM oder GPU mit 8 GB', 'ausgewogener Allrounder'],
+  ['Qwen 3 8B', 'ca. 5,2 GB', 'ca. 16 GB RAM oder GPU mit 8 GB', 'stark bei Logik und Rechnen'],
+  ['Modelle mit 14B Parametern', 'ca. 9 GB', '16 GB RAM, besser GPU mit 12 GB', 'merklich besser, aber langsamer ohne GPU'],
+];
+const hardware = [
+  ['Schock und Sturz', 'Unempfindlich, keine beweglichen Teile', 'Anfällig, besonders im Betrieb'],
+  ['Strombedarf', 'niedrig', 'höher, bei Handy-Anschluss oft zu viel'],
+  ['Daten ohne Strom', 'Ladung in den Flash-Zellen lässt mit der Zeit nach, Wärme beschleunigt das', 'Magnetisch gespeichert, aber Lager und Schmierstoff können nach Jahren festsitzen'],
+  ['Tempo beim Kopieren großer Dateien', 'sehr gut', 'mäßig'],
+  ['Preis pro Terabyte', 'höher', 'niedriger'],
+  ['Rolle in diesem Konzept', 'Hauptkopie, die Sie benutzen', 'Zweitkopie, die im Schrank liegt'],
+];
+const wartung = [
+  ['Alle 3 Monate', 'Hauptkopie anschließen, Kiwix und Karten-App starten, eine Wikipedia-Suche und eine Karte offline testen (Flugmodus an)', '10 Minuten'],
+  ['Alle 6 Monate', 'Beide Laufwerke anschließen, mindestens 30 Minuten eingeschaltet lassen. Bei einer SSD lesen Sie dazu alle Dateien einmal (Prüfsummen oder Kopierlauf), bei der Festplatte genügt Einschalten und ein Stichprobenlauf', '1 Stunde'],
+  ['Jährlich', 'Familienmappe aktualisieren (neue Verträge, Impfungen, Fotos, Kontakte), Passwort-Zettel prüfen, KI-Modelle und Programme auf neue Versionen ansehen', '2 Stunden'],
+  ['Alle 1 bis 2 Jahre', 'Große Wikipedia-Dateien und Karten ersetzen: neue Datei laden, prüfen, erst dann die alte löschen', 'ein Abend'],
+  ['Nach 4 bis 5 Jahren', 'SSD und Festplatte durch neue Geräte ersetzen und die Daten umkopieren', 'ein Wochenende'],
+];
+const wochenende = [
+  ['Samstag, 9–11 Uhr', 'Vorbereitung', 'Laufwerk auf exFAT formatieren (nicht FAT32: dort sind Dateien über 4 GB nicht möglich). Ordnerstruktur anlegen: 00-Start, 01-Familienmappe, 02-Karten, 03-Wissen, 04-Medizin, 05-Praxis, 06-KI, 07-Programme, 08-Medien.'],
+  ['Samstag, 11–15 Uhr', 'Downloads anstoßen', 'Kiwix-Programme für alle Systeme laden, dann die ZIM-Dateien aus der Kiwix-Bibliothek. Große Dateien laufen im Hintergrund, am besten per Kabel-LAN, über Nacht fortsetzen.'],
+  ['Samstag, 15–18 Uhr', 'Familienmappe', 'Dokumente einscannen oder fotografieren, in einen VeraCrypt-Container legen, Passwörter in KeePassXC speichern. Kontaktliste, Medikamentenplan, Versicherungsnummern, Fotos von Haus, Zählern und Haustieren.'],
+  ['Sonntag, 9–12 Uhr', 'Karten und KI', 'Karten für Deutschland, Österreich, die Schweiz und die Nachbarländer in Organic Maps und OsmAnd laden und die Dateien sichern. Ollama und LM Studio als Installationsdateien ablegen, zwei Modelle laden und einmal offline testen.'],
+  ['Sonntag, 12–14 Uhr', 'Zweite Kopie', 'Alles auf die zweite Kopie spiegeln und die Prüfsummen vergleichen. Eine Kopie in den Notfallrucksack, die andere zu Verwandten oder in einen anderen Raum.'],
+  ['Sonntag, 14–17 Uhr', 'Probetag', 'WLAN aus, Flugmodus an, nur Powerbank oder Powerstation: Können Sie die Dokumente öffnen, eine Karte laden, Erste-Hilfe-Seiten lesen und die KI fragen? Notieren Sie, was fehlt, und holen Sie es nach.'],
+];
+const faq = [
+  { q: 'Wie groß muss die Notfall-SSD sein, wenn das Internet dauerhaft ausfällt?', a: 'Planen Sie für Jahre, nicht für Tage, und lieber mit Reserve. Das hängt davon ab, was Sie damit vorhaben. Für den praktischen Kern aus Karten, Erster Hilfe, Reparaturanleitungen, abgespeckter Wikipedia und Familienmappe reichen 128 bis 256 GB (Stufe 1, rund 70 GB belegt). Wer die deutsche Wikipedia mit Bildern, Bücher, Lernstoff und mehrere KI-Modelle möchte, nimmt 1 TB (Stufe 2, rund 360 GB belegt). Erst wer die englische Wikipedia mit Bildern, das komplette englische Projekt Gutenberg und viele Medien will, braucht 2 bis 4 TB.' },
+  { q: 'Wie lange hält eine SSD ohne Strom ihre Daten?', a: 'Das lässt sich nicht pauschal sagen. Der Industriestandard JEDEC JESD218 verlangt für Consumer-SSDs eine Datenerhaltung von mindestens einem Jahr bei 30 °C, aber nach Erreichen der angegebenen Schreiblebensdauer. Eine neue, wenig beschriebene SSD in einem kühlen Raum hält in der Regel deutlich länger. Hitze und Abnutzung verkürzen die Zeit. Deshalb gilt: Alle sechs Monate anschließen, einmal komplett lesen lassen und die Zweitkopie auf einer Festplatte aufbewahren.' },
+  { q: 'Reicht ein Smartphone zum Lesen der Daten, wenn es keine Updates mehr gibt?', a: 'Für Karten, Wikipedia (Kiwix für Android) und Dokumente ja, sofern das Handy USB-OTG unterstützt und das Laufwerk mit seinem Strom auskommt. Probieren Sie das vorher aus. Eine SSD zieht deutlich weniger Strom als eine Festplatte, kann den Handyakku aber trotzdem spürbar belasten. Für KI-Modelle ab 7B und das Kopieren großer Dateien brauchen Sie ein Notebook oder einen Mini-PC mit 16 GB RAM.' },
+  { q: 'Darf ich Wikipedia, Bücher und Karten einfach so kopieren?', a: 'Wikipedia (CC BY-SA), Wikibooks, Wiktionary und Karten aus OpenStreetMap (ODbL) sind frei lizenziert und ausdrücklich zur Weitergabe gedacht, auch Projekt Gutenberg ist gemeinfrei. Anders sieht es bei Filmen, Serien, E-Books und Hörbüchern aus dem Handel oder der Mediathek aus. Kopieren Sie nur, was Sie selbst gekauft haben, privat nutzen dürfen oder was gemeinfrei ist. Das ist keine Rechtsberatung.' },
+  { q: 'Ersetzt die Festplatte den Notvorrat oder den Ausdruck auf Papier?', a: 'Nein. Auch in einer Welt ohne Netz gilt: Wasser, Essen, Wärme, Medikamente und Licht sind wichtiger als jedes Datenarchiv, und ein Laufwerk ist ohne Strom und Lesegerät nutzlos. Drucken Sie deshalb die wichtigsten Seiten aus: Notrufnummern, Erste-Hilfe-Karte, Kontaktliste und Treffpunkte. Das Laufwerk ergänzt Papier und Vorrat, es ersetzt sie nicht.' },
+  { q: 'Kann ich medizinische Fragen der KI vertrauen?', a: 'Nein, nicht allein. Lokale Sprachmodelle erfinden gelegentlich Fakten (sie „halluzinieren“), und kleinere Modelle tun das häufiger. Nutzen Sie sie als Gedächtnisstütze, zum Zusammenfassen und zum Suchen in den Texten, die Sie bereits haben. Bei Verdacht auf einen Notfall gilt die 112, und wenn kein Netz da ist, der Weg zur nächsten Wache oder Hilfsstelle. Die Texte auf der Platte (Erste-Hilfe-Leitfaden, MDWiki) ersetzen keine ärztliche Behandlung.' },
+  { q: 'Brauche ich einen Faraday-Beutel?', a: 'Für die meisten Haushalte ist er nicht nötig, auch bei einem schweren Sonnensturm nicht. Ein ausgeschaltetes, abgezogenes Laufwerk ist bei einem Sonnensturm oder Stromausfall nicht gefährdet. Sinnvoller ist ein stoßfester, wasserdichter Koffer. Ein Faraday-Beutel kann als zusätzliche Schicht für die Zweitkopie dienen, schützt aber nicht vor Wasser, Hitze oder Stürzen.' },
+  { q: 'Was passiert, wenn das Archiv später nicht mehr lesbar ist?', a: 'Dann gibt es in diesem Szenario keine zweite Chance aus dem Netz. Deshalb gehören zwei Kopien auf verschiedener Technik, getrennte Lagerorte und regelmäßige Prüfungen dazu. Erzeugen Sie beim Erstellen Prüfsummen (SHA-256) für die großen Dateien und speichern Sie die Liste auf beiden Laufwerken. Bei der Halbjahres-Wartung vergleichen Sie die Prüfsummen. Weicht eine Datei ab, kopieren Sie sie von der anderen Kopie neu. Ohne Prüfsummen merken Sie einen stillen Fehler oft erst im Ernstfall.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, datePublished: '2026-12-11', dateModified: '2026-12-11', inLanguage: 'de-DE', author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }, mainEntityOfPage: URL_ },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base type="article" title={title} description={desc} crumbs={crumbs} schema={schema} image="/og/notfall-internet-ausfall.png">
+  <section class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="zap" size={16} /> Dauerhafter Netzausfall · <span class="badge badge--prepper plevel">Prepper-Level</span></p>
+    <h1>Wenn das Internet nicht zurückkommt: Die Offline-Notfall-Festplatte für eine Welt ohne Netz</h1>
+    <p class="lead">Die meisten Ratgeber rechnen mit ein paar dunklen Tagen und der Frage, wann das Netz zurückkommt. Dieser hier geht vom schlimmeren Fall aus: Nach einem schweren Ereignis (einem extremen Sonnensturm mit geomagnetischem Sturm, einem globalen Ausfall der Infrastruktur, einer Kriegslage an den Kabeln, Sendern und Rechenzentren oder einem langanhaltenden Zusammenbruch der Netze) kommt das Internet nicht zurück, nicht nach Tagen und vielleicht nicht nach Jahren. Dann liegt das Wissen, auf das sich unser Alltag stützt, in Clouds, die niemand mehr erreicht. Die Frage ist nicht mehr, wie man überbrückt, sondern wie Menschen weiterleben, heilen, reparieren, anbauen, Kinder unterrichten und das angesammelte Wissen bewahren, ohne je wieder von einer Verbindung abhängig zu sein. Dieser Ratgeber zeigt, wie Sie in einem Wochenende ein Laufwerk aufbauen, das Karten für Deutschland und die Nachbarländer, Erste-Hilfe-Wissen, Reparaturanleitungen, ein Nachschlagewerk, Bücher, ein lokales KI-Modell und Ihre verschlüsselte Familienmappe enthält.</p>
+    <Callout tone="warning" icon="shield" title="Prepper-Level: weit mehr als die 10-Tage-Empfehlung des BBK">
+      <p>Das BBK empfiehlt jedem Haushalt einen Vorrat für <strong>10 Tage</strong> und eine Notfallmappe mit Papierdokumenten. Diese Anleitung geht bewusst darüber hinaus: Sie richtet sich an alle, die Vorsorge für den <strong>dauerhaften oder unbefristeten Verlust des Internets</strong> ernst nehmen: Wissen, Bildung und Familie über Monate und Jahre hinweg. Wenn Wasser, Essen, Licht und Wärme noch nicht stehen, beginnen Sie mit dem <a href="/start/72-stunden-kit/">72-Stunden-Kit</a> und der <a href="/notvorrat/">Notvorrat-Liste nach BBK</a>. Ein Datenarchiv ersetzt keinen Vorrat.</p>
+    </Callout>
+    <nav class="toc" aria-label="Inhalt">
+      <strong>Inhalt</strong>
+      <ol>
+        <li><a href="#wofuer">Was es heißt, ohne Netz weiterzuleben</a></li>
+        <li><a href="#stufen">Drei Stufen: 128 GB, 1 TB, 2 bis 4 TB</a></li>
+        <li><a href="#mappe">Die verschlüsselte Familienmappe: was bleiben muss</a></li>
+        <li><a href="#karten">Wege ohne Netz: Karten für Deutschland und Europa</a></li>
+        <li><a href="#medizin">Heilen und versorgen ohne Arzt online</a></li>
+        <li><a href="#praxis">Reparieren, anbauen, Wasser und Energie sichern</a></li>
+        <li><a href="#nachschlagen">Das Gedächtnis der Menschheit auf einer Platte</a></li>
+        <li><a href="#lesen">Lesen und unterrichten, wenn Schulen und Bibliotheken still sind</a></li>
+        <li><a href="#ki">Ein Assistent, der ohne Netz denkt: lokale KI</a></li>
+        <li><a href="#software">Notfall-Programme und Installationsabbilder</a></li>
+        <li><a href="#hardware">Haltbarkeit über Jahre: SSD oder Festplatte?</a></li>
+        <li><a href="#strom">Strom für das Lesegerät in einer Welt mit wenig Strom</a></li>
+        <li><a href="#wochenende">Aufbauplan für ein Wochenende, solange das Netz noch da ist</a></li>
+        <li><a href="#wartung">Pflegen, solange es geht: Wartung und Test</a></li>
+        <li><a href="#produkte">Geprüfte Ausrüstung</a></li>
+        <li><a href="#faq">Häufige Fragen</a></li>
+      </ol>
+    </nav>
+    <div class="prose">
+      <h2>Das Wichtigste in Kürze</h2>
+      <ul>
+        <li><strong>Ausgangslage:</strong> Das Netz kommt vielleicht nie zurück. Das Archiv wird deshalb für Jahre gedacht, nicht für Tage.</li>
+        <li><strong>Reihenfolge:</strong> Zuerst die verschlüsselte Familienmappe und die Offline-Karten, dann Erste Hilfe und Reparaturwissen, erst danach Wikipedia, Bücher und KI.</li>
+        <li><strong>Größe:</strong> Ein sinnvolles Kit passt auf einen 128-GB-Stick (rund 70 GB belegt). Eine Wissens-SSD mit 1 TB nimmt rund 360 GB auf, ein Archiv mit der englischen Wikipedia und großen Büchersammlungen rund 1,5 TB.</li>
+        <li><strong>Zwei Kopien auf verschiedener Technik:</strong> Eine robuste SSD zum Benutzen, eine Festplatte im Schrank oder bei Verwandten.</li>
+        <li><strong>Pflege:</strong> Alle sechs Monate anschließen, lesen und die Prüfsummen vergleichen. Ein ungeprüftes Archiv ist ein Wunsch, kein Plan.</li>
+        <li><strong>Lesegerät und Strom gehören dazu:</strong> Ein Notebook, ein Handy mit OTG und eine Powerbank oder <a href="/notfall/stromausfall/powerstation-stromausfall-kaufberatung/">Powerstation</a> sind Teil des Systems.</li>
+      </ul>
+
+      <h2 id="wofuer">Was es heißt, ohne Netz weiterzuleben</h2>
+      <p>Wer heute etwas nicht weiß, fragt das Netz. Wie behandelt man eine infizierte Wunde, wie setzt man Saatgut, wie repariert man eine Pumpe, welche Pflanze ist essbar, wie rechnet man einen Dreisatz? Das Wissen liegt nicht mehr in Büchern, Köpfen und Handwerkstraditionen, sondern in Diensten, die auf Strom, Kabel und Rechenzentren angewiesen sind. Fällt das Netz dauerhaft aus, verschwindet dieses Wissen nicht, weil es gelöscht wird, sondern weil niemand mehr darauf zugreifen kann. Eine Gemeinschaft, die ihre Kenntnisse nicht lokal bewahrt, fängt an vielen Stellen wieder bei null an.</p>
+      <p>Deshalb ist die Offline-Notfall-Festplatte kein Werkzeug zum Überbrücken, sondern ein <strong>Archiv für die Zeit danach</strong>. Sie bewahrt Nachschlagewerke, Anleitungen, Karten, Bücher und Unterlagen, die ohne Verbindung lesbar sind, und sie lässt sich weitergeben: an Nachbarn, an Kinder, an die Menschen, die nach Ihnen kommen. Wenn dann jemand im Haus eine Wunde versorgen, ein Gerät reparieren, einen Weg ohne Navi finden oder an die Versicherungsnummer kommen muss, hilft nur, was <em>lokal</em> vorhanden ist.</p>
+      <p>Wie ein dauerhafter Ausfall entstehen kann, ist offen. Denkbar sind ein extremer Sonnensturm, der Transformatoren und Satelliten beschädigt, ein globaler Systemfehler, ein Angriff auf die Infrastruktur oder ein Zusammenbruch, der über Jahre anhält. Sicher ist nur: <strong>Vorbereiten kann man das Archiv nur, solange das Netz noch steht.</strong> Danach ist es zu spät zum Herunterladen.</p>
+      <p>Ebenso wichtig ist die Grenze. Das Laufwerk <strong>macht nicht satt, wärmt nicht und reinigt kein Wasser</strong>. Es hilft auch nicht, wenn Sie kein Gerät zum Lesen haben oder der Akku leer ist. Planen Sie die Reihenfolge so: <a href="/notvorrat/6-monate-vorrat-konserven/">Vorrat</a> und <a href="/ausruestung/wasserfilter/">Wasser</a> zuerst, dann <a href="/notfall/stromausfall/heizen-ohne-strom-winter/">Wärme</a>, dann Wissen. Dieselbe Vorsorge hilft auch bei kürzeren Lagen wie einem <a href="/notfall/stromausfall/">Stromausfall</a>, einem <a href="/notfall/internet-ausfall/">Ausfall von Internet und Mobilfunk</a>, einem <a href="/notfall/cyberangriff/">Cyberangriff</a> oder einer <a href="/notfall/evakuierung/">Evakuierung</a>.</p>
+
+      <h2 id="stufen">Drei Stufen: 128 GB, 1 TB, 2 bis 4 TB</h2>
+      <p>Niemand muss mit dem Terabyte-Archiv starten. Beginnen Sie mit dem Kit, das ein Wochenende braucht, und bauen Sie es aus. Die Größen sind Richtwerte auf Basis der Dateien, die in der Kiwix-Bibliothek und bei den Kartenanbietern im Dezember 2026 aktuell sind.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Stufe</th><th>Laufwerk</th><th>Bauform</th><th>belegt</th><th>Inhalt</th><th>Lesegerät</th></tr></thead>
+          <tbody>{stufen.map(([a, b, c, d, e, f]) => <tr><td><strong>{a}</strong></td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td><td>{f}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p>Die folgende Tabelle zeigt, woraus sich die Belegung zusammensetzt. Die Werte sind eigene Richtwerte und gerundet:</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Bereich</th><th>Stufe 1</th><th>Stufe 2</th><th>Stufe 3</th></tr></thead>
+          <tbody>
+            {zeilen.map(([a, b, c, d]) => <tr><td set:html={a}></td><td>{fmtGb(b)}</td><td>{fmtGb(c)}</td><td>{fmtGb(d)}</td></tr>)}
+            <tr><td><strong>Summe</strong></td><td><strong>{fmtGb(summe[0])}</strong></td><td><strong>{fmtGb(summe[1])}</strong></td><td><strong>{fmtGb(summe[2])}</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Rechnen Sie immer <strong>mindestens 30 Prozent Reserve</strong> ein. Wenn Sie eine große Wikipedia-Datei aktualisieren, liegen alte und neue Version kurz nebeneinander. Bei der englischen Wikipedia mit Bildern sind das schnell 250 GB zusätzlich. Stufe 3 sollte deshalb auf einem Laufwerk mit 2 TB oder mehr liegen, und mit 4 TB haben Sie Luft für Familienarchiv, Medien und Updates.</p>
+
+      <h2 id="mappe">Die verschlüsselte Familienmappe: was bleiben muss</h2>
+      <p>Wenn Konten, Portale und Postfächer nicht mehr erreichbar sind, bleibt nur, was Sie lokal gesichert haben. Wer Sie sind, wem was gehört, welche Medikamente jemand braucht und wo die Familie sich trifft: Das steht dann auf Papier oder auf diesem Laufwerk. Das BBK rät seit Jahren zu einer Notfallmappe mit Kopien der wichtigsten Dokumente. Die digitale Version davon ist der wertvollste Teil Ihrer Platte, wiegt aber fast nichts. Er ist in Stufe 1 der erste Ordner und gehört in jede Kopie.</p>
+      <ul>
+        <li><strong>Ausweise und Urkunden:</strong> Personalausweis, Reisepass, Geburts- und Heiratsurkunden, Führerschein, Fahrzeugpapiere, Impfausweis, Organspendeausweis.</li>
+        <li><strong>Verträge und Policen:</strong> Versicherungen mit Telefonnummer der Schadenmeldung, Grundbuchauszug und Mietvertrag, Strom- und Gasverträge, Bankverbindungen (ohne Zugangsdaten im Klartext).</li>
+        <li><strong>Gesundheit:</strong> Medikamentenplan, Allergien, Blutgruppe, Hausarzt und Facharzt, Patientenverfügung und Vorsorgevollmacht, Hinweise zu Haustieren.</li>
+        <li><strong>Kontakte und Treffpunkte:</strong> Telefonnummern aller Angehörigen, Schule, Arbeitgeber, Nachbarn, Hausverwaltung, plus die vereinbarten Treffpunkte.</li>
+        <li><strong>Fotos:</strong> Familienmitglieder (zur Suche), Haustiere, Zähler, Absperrhähne und Sicherungskasten (damit Sie nicht im Dunkeln suchen).</li>
+      </ul>
+      <p>Legen Sie das alles in einen <strong>VeraCrypt-Container</strong> und speichern Sie die Passwörter in <strong>KeePassXC</strong>. Beide sind freie Software, es gibt sie für Windows, macOS und Linux. Wichtig: Das Hauptpasswort schreiben Sie auf Papier und hinterlegen es an einem sicheren Ort oder bei einer Vertrauensperson. Wer nur im Kopf weiß, wie das Laufwerk geöffnet wird, sperrt im Ernstfall alle anderen aus. Mehr zur Papiermappe finden Sie unter <a href="/vorsorge/dokumente-bargeld/">Dokumente und Bargeld</a>.</p>
+
+      <h2 id="karten">Wege ohne Netz: Karten für Deutschland und Europa</h2>
+      <p>Ohne Netz gibt es keine Routenplanung, keine Staumeldungen und keine Auskunft, welcher Weg noch offen ist. Wer fliehen, Angehörige erreichen oder Hilfe holen muss, braucht Karten, die ohne Verbindung funktionieren. Zwei freie Apps nutzen die Daten von OpenStreetMap und funktionieren komplett offline, wenn die Karten geladen sind:</p>
+      <ul>
+        <li><strong>Organic Maps</strong> (Android, iOS, Linux): schlanke Bedienung, Suche, Routing für Auto, Rad und zu Fuß, Wanderwege. Deutschland ist in Regionen aufgeteilt, die sich einzeln laden lassen. Die Karten werden etwa alle zwei Wochen aktualisiert.</li>
+        <li><strong>OsmAnd</strong> (Android, iOS): mehr Einstellungen, gut für Wander- und Outdoorfans, Kartenverwaltung nach Region.</li>
+      </ul>
+      <p>Laden Sie in beiden Apps die Karten für Ihre Heimatregion, die Fluchtroute und das Fluchtziel. Ein Richtwert für die Rohdaten: Die komplette OpenStreetMap-Datei für Deutschland hat laut Geofabrik rund 4,6 GB, einzelne Länder wie Bayern (821 MB), Nordrhein-Westfalen (877 MB) oder Baden-Württemberg (626 MB) sind deutlich kleiner. Die fertigen Karten in den Apps haben andere Formate und Größen, planen Sie für Deutschland, Österreich und die Schweiz grob 8 bis 20 GB ein und für ganz Europa ab etwa 40 GB (Schätzung, abhängig von Detailgrad und Höhenlinien).</p>
+      <p>Kopieren Sie außer den Karten auch die <strong>Installationsdateien der Apps</strong> (APK von F-Droid oder der Hersteller-Website, bei iOS geht das nicht) und exportierte Lesezeichen, etwa Ihre Treffpunkte, Brunnen, Notunterkünfte und Apotheken. Wer Wikivoyage Deutsch (1 GB) ablegt, bekommt Reiseführer-Texte zu Orten dazu. Und: Ergänzen Sie die digitale Karte durch eine <strong>Papierkarte</strong> Ihrer Region, Wanderkarten im Maßstab 1:25.000 bis 1:50.000 sind für den Fußweg genauer als jede Straßenkarte.</p>
+
+      <h2 id="medizin">Heilen und versorgen ohne Arzt online</h2>
+      <p>In einer Lage ohne Netz sind Ärztinnen, Pflegende und Apotheken schwer erreichbar, und Rat aus dem Netz gibt es nicht mehr. Was bleibt, ist, was Menschen wissen und nachlesen können. Medizinwissen ist deshalb der Bereich, in dem Sie am meisten Wert auf Qualität legen sollten. Nutzen Sie Material von Hilfsorganisationen, Behörden und gut gepflegten Nachschlagewerken, und prüfen Sie das Datum.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Inhalt</th><th>Größe</th></tr></thead>
+          <tbody>{medizin.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Deutsche Leitfäden:</strong> Die Erste-Hilfe-Unterlagen von DRK, Johannitern, Maltesern oder ASB sowie die Ratgeber des <a href="https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Ratgeber-Checkliste/ratgeber-checkliste_node.html" rel="noopener" target="_blank">BBK</a> liegen oft als PDF vor. Prüfen Sie in der Lizenz, ob Sie die Datei privat speichern dürfen, und laden Sie sie nur von der Seite der Organisation.</li>
+        <li><strong>Erste-Hilfe-Apps:</strong> Die Apps der Hilfsorganisationen arbeiten nach der Installation meist offline. Testen Sie das im Flugmodus, bevor Sie sich darauf verlassen.</li>
+        <li><strong>Wikipedia Medizin Deutsch</strong> (0,4 GB) ist ein guter Einstieg zum Nachschlagen von Symptomen und Begriffen, <strong>MDWiki</strong> liefert englischsprachige Übersichten mit Quellen.</li>
+      </ul>
+      <Callout tone="danger" icon="octagon-alert" title="Kein Ersatz für ärztliche Hilfe">
+        <p>Die Texte auf dem Laufwerk helfen, Wissen aufzufrischen. Sie ersetzen keine Diagnose, keine Behandlung und keinen Erste-Hilfe-Kurs. In einem Notfall wählen Sie die <strong>112</strong>. Fällt das Netz aus, gehen Sie zur nächsten Wache, Feuerwehr oder Anlaufstelle Ihrer Kommune. Medikamente und Dosierungen nur nach ärztlicher Anweisung. Ein Kurs bei einer Hilfsorganisation bringt mehr als jeder Ordner.</p>
+      </Callout>
+      <p>Legen Sie ergänzend die <a href="/ausruestung/erste-hilfe-set/">Erste-Hilfe-Ausrüstung</a> und die <a href="/vorsorge/gesundheit/">Gesundheits-Vorsorge</a> bereit: Wissen ohne Verbandmaterial hilft wenig.</p>
+
+      <h2 id="praxis">Reparieren, anbauen, Wasser und Energie sichern</h2>
+      <p>Ohne Netz gibt es keine Ersatzteile auf Bestellung, keine Hotline und keine Bedienungsanleitung als Download. Wer Geräte am Leben halten, Wasser aufbereiten, Strom erzeugen und Nahrung anbauen will, braucht Anleitungen, die er besitzt. Anleitungen zum Selbermachen sind kompakt und im Ernstfall Gold wert.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Inhalt</th><th>Größe</th></tr></thead>
+          <tbody>{praxis.map(([a, b]) => <tr><td set:html={a}></td><td>{b}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Wasser:</strong> BBK-Hinweise zur Trinkwassernotversorgung, Anleitungen zum Abkochen, Filtern und Desinfizieren sowie Bedienungsanleitungen Ihrer <a href="/ausruestung/wasserfilter/">Wasserfilter</a> als PDF. Siehe auch <a href="/notfall/trinkwasserausfall/">Trinkwasser im Notfall</a>.</li>
+        <li><strong>Energie:</strong> Anleitungen zu Solarpanels, Laderegler, Akkus und Sicherungen. Legen Sie die Handbücher Ihrer Geräte ab, sie sind schnell vergriffen oder offline nicht auffindbar.</li>
+        <li><strong>Funk:</strong> Eine Übersicht zu PMR446 (lizenzfrei, 446 MHz, wenige Hundert Meter bis wenige Kilometer) und CB-Funk. Für Amateurfunk brauchen Sie ein Zeugnis der Bundesnetzagentur (Klasse N, E oder A), siehe <a href="https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/SpezielleAnwendungen/Amateurfunk/start.html" rel="noopener" target="_blank">Bundesnetzagentur: Amateurfunk</a>. Das <a href="/vorsorge/kommunikation/">Thema Kommunikation</a> erklärt die Grundlagen.</li>
+        <li><strong>Garten und Pflanzen:</strong> Langfristig wird der eigene Anbau zur Lebensgrundlage. Legen Sie Anbauwissen und heimische Wild- und Nutzpflanzen aus Büchern, Wikipedia-Artikeln und Fragen-und-Antworten-Archiven zu Gartenbau. Verwechslungsgefahr bei Wildpflanzen und Pilzen: im Zweifel nicht essen.</li>
+      </ul>
+
+      <h2 id="nachschlagen">Das Gedächtnis der Menschheit auf einer Platte</h2>
+      <p>Wikipedia, freie Lehrbücher und Wörterbücher sind in wenigen Jahrzehnten zu dem geworden, was früher Bibliotheken und Lexika waren. Sie sind frei lizenziert und lassen sich vollständig mitnehmen. Wer sie lokal ablegt, bewahrt einen großen Teil des geteilten Wissens der Menschheit, auch wenn die Server längst nicht mehr antworten. Das freie Programm <strong>Kiwix</strong> öffnet ZIM-Dateien, das sind komprimierte Kopien ganzer Websites mit Volltextsuche. Es läuft auf Windows, macOS, Linux, Android und iOS. Mit <em>kiwix-serve</em> können Sie die Inhalte sogar per Hotspot im Haus an mehrere Geräte im Browser verteilen. Die Dateien laden Sie über die Kiwix-Bibliothek (library.kiwix.org) oder die Dateiliste auf download.kiwix.org. Die Größen im Dezember 2026:</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Datei</th><th>Größe</th><th>Sinnvoll in</th></tr></thead>
+          <tbody>{kiwix.map(([a, b, c]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p>Die Dateinamen enthalten das Datum der Ausgabe, Größen ändern sich mit jeder Version. Die Liste von Kiwix gibt Größen in binären Einheiten an: „119G“ sind rund 127 Gigabyte. Wichtig ist das Dateisystem: <strong>FAT32</strong> erlaubt nur Dateien bis 4 GB, die großen ZIM-Dateien brauchen <strong>exFAT</strong> (oder NTFS beziehungsweise ext4 auf Linux-Rechnern). exFAT liest auch Android, macOS und Windows ohne Zusatzprogramm. Jede Wikipedia ist ein Nachschlagewerk, keine Anleitung: Die Ausgabe ist ein Schnappschuss, Artikel können Fehler enthalten und sind nicht auf Ihre Lage zugeschnitten.</p>
+      <p>Die Wikipedia-Sprachfassungen unterscheiden sich in drei Varianten: <strong>maxi</strong> (vollständig mit Bildern), <strong>nopic</strong> (vollständiger Text ohne Bilder) und <strong>mini</strong> (nur Einleitungen). Für Stufe 1 ist <em>nopic</em> der beste Kompromiss. Bei medizinischen und technischen Themen sind Bilder allerdings nützlich, dort lohnt <em>maxi</em>.</p>
+
+      <h2 id="lesen">Lesen und unterrichten, wenn Schulen und Bibliotheken still sind</h2>
+      <p>Wenn das Netz dauerhaft ausfällt, verlieren Kinder und Jugendliche nicht nur Unterhaltung, sondern auch den Zugang zu Lernmaterial. Die Bildung einer Generation hängt dann davon ab, was in Familien und Gemeinschaften noch vorhanden ist. Gleichzeitig ist in langen dunklen Zeiten Beschäftigung wichtig, besonders für Kinder. Legen Sie ab:</p>
+      <ul>
+        <li><strong>Bücher:</strong> Projekt Gutenberg Deutsch (10 GB, gemeinfreie Klassiker), Wikisource Deutsch (2,4 GB) und selbst gekaufte E-Books im EPUB-Format. Hörbücher aus gemeinfreien Quellen wie LibriVox oder Ihre eigenen Käufe.</li>
+        <li><strong>Lernstoff:</strong> Wikiversity Deutsch (1,1 GB), die PhET-Simulationen für Physik und Chemie auf Deutsch (rund 0,1 GB) und die LibreTexts-Auszüge zu Mathematik, Physik und Medizin (zusammen rund 3 GB, englisch) für die Älteren. Crash-Course-Videos (23 GB) sind eine Option für Stufe 3.</li>
+        <li><strong>Spiele und Filme:</strong> Offline-Spiele, Brettspiel-Regeln, Familienfotos, Filme aus eigenem Besitz. Das macht in Stufe 2 und 3 viel Platz aus, ist für die Stimmung aber nicht verzichtbar.</li>
+      </ul>
+
+      <h2 id="ki">Ein Assistent, der ohne Netz denkt: lokale KI</h2>
+      <p>Viele Menschen sind es gewohnt, Fragen an einen Online-Assistenten zu stellen. Diese Dienste sind ohne Internet nicht erreichbar. Was bleibt, sind Modelle, die auf dem eigenen Rechner laufen. Mit <strong>Ollama</strong> oder <strong>LM Studio</strong> laufen offene Sprachmodelle ohne Netz auf dem eigenen Rechner. Sie können Texte zusammenfassen, Anleitungen vereinfachen, übersetzen und beim Kochen oder Reparieren Rückfragen beantworten. Mit <strong>Whisper</strong> (Spracherkennung) und <strong>Piper</strong> (Sprachausgabe) lässt sich ein Sprachassistent bauen. Der Haken: Die Modelle brauchen Arbeitsspeicher und Strom.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Modell</th><th>Download</th><th>Speicherbedarf</th><th>Bemerkung</th></tr></thead>
+          <tbody>{ki.map(([a, b, c, d]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p>Die Faustregel für 4-Bit-Modelle: rund 0,6 bis 0,8 GB pro Milliarde Parameter plus 1 bis 2 GB für den Kontext. Ein 8B-Modell belegt in Messungen etwa 5,6 bis 5,8 GB Grafikspeicher. Ohne Grafikkarte läuft es auf dem Prozessor, braucht dann 16 GB RAM und ist deutlich langsamer. Ein Notebook mit 8 GB RAM schafft ein Modell mit 3 bis 4 Milliarden Parametern. Die Zahlen schwanken je nach Programm und Kontextlänge, Ihre Messung ist maßgeblich.</p>
+      <p>Das bedeutet für die Praxis: <strong>Legen Sie in Stufe 1 ein bis zwei kleine Modelle ab</strong>, testen Sie sie und rechnen Sie den Stromverbrauch. Ein Notebook, das unter KI-Last 40 bis 60 W zieht, läuft an einer 256-Wh-Powerstation nur wenige Stunden. Nutzen Sie die KI gezielt statt dauernd. Und bedenken Sie: Sprachmodelle erfinden Dinge, besonders bei Medizin und Recht. Prüfen Sie wichtige Antworten gegen die Quellen auf der Platte.</p>
+
+      <h2 id="software">Notfall-Programme und Installationsabbilder</h2>
+      <p>Ohne Netz kann man kein Programm nachladen, und niemand schickt ein Update. Ein Archiv ist nur so gut wie die Programme, mit denen man es öffnet. Legen Sie deshalb einen Ordner <em>07-Programme</em> mit den Installern für alle Systeme an, die in Ihrem Haushalt laufen:</p>
+      <ul>
+        <li><strong>Kiwix</strong> (Reader und Server), <strong>VLC</strong> (Medienplayer), <strong>LibreOffice</strong> (Office), <strong>VeraCrypt</strong> und <strong>KeePassXC</strong> (Verschlüsselung und Passwörter), <strong>Ollama</strong> und <strong>LM Studio</strong>, die Karten-Apps als APK.</li>
+        <li><strong>Ein bootfähiges Linux</strong> wie Linux Mint oder Ubuntu als ISO (rund 3 bis 6 GB) und ein Stick, mit dem Sie davon starten können. Damit lässt sich ein altes Notebook als Lesegerät nutzen, wenn Ihr Hauptrechner nicht mehr startet.</li>
+        <li><strong>Prüfsummen</strong> der Dateien und eine <strong>README.txt</strong> mit einer Seite „Wie benutze ich das?“, geschrieben für Menschen, die nicht Ihr IT-Wissen haben.</li>
+      </ul>
+
+      <h2 id="hardware">Haltbarkeit über Jahre: SSD oder Festplatte?</h2>
+      <p>Wenn das Netz nie zurückkommt, kann niemand die Daten später erneut herunterladen. Das Archiv muss deshalb so gebaut und gepflegt sein, dass es Jahre übersteht, und zwar ohne Hoffnung auf eine Neuinstallation.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Kriterium</th><th>SSD</th><th>Festplatte (HDD)</th></tr></thead>
+          <tbody>{hardware.map(([a, b, c]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p><strong>Warum Sie mit beiden arbeiten sollten:</strong> Flash-Speicher hält Daten als elektrische Ladung. Ohne Strom entlädt sie sich langsam, schneller bei Wärme und bei stark abgenutzten Zellen. Der Standard JEDEC JESD218 verlangt von Consumer-SSDs mindestens ein Jahr Datenerhaltung bei 30 °C, aber erst am Ende der angegebenen Schreiblebensdauer. Eine neue SSD, die kaum beschrieben wurde, hält meist länger. Verlassen Sie sich trotzdem nicht darauf: Schließen Sie die SSD alle sechs Monate an und lassen Sie sie lesen, dabei kann der Controller Daten auffrischen. Eine Festplatte ist gegen Stürze empfindlich und kann nach Jahren ohne Betrieb schwergängig werden, speichert aber magnetisch und ist als Zweitkopie robust, wenn Sie sie zweimal im Jahr kurz einschalten.</p>
+      <ul>
+        <li><strong>Lagerort:</strong> Kühl, trocken, dunkel, nie im Auto, nie unter dem Dach. Eine Raumtemperatur um 15 bis 20 °C ist ideal.</li>
+        <li><strong>Getrennt lagern:</strong> Eine Kopie im Haus (Notfallrucksack oder Schrank), die zweite bei Verwandten, im Keller eines Freundes oder in einem Bankschließfach. Ein Brand oder Hochwasser trifft sonst beide Kopien.</li>
+        <li><strong>Wasser- und stoßfester Koffer:</strong> Ein Schutzkoffer mit Schaumstoff sichert die Laufwerke samt Kabeln und Adaptern. Ein Beutel mit Trockenmittel hilft gegen Feuchtigkeit.</li>
+        <li><strong>Faraday-Beutel:</strong> Meist unnötig (siehe FAQ). Ein ausgeschaltetes, abgezogenes Laufwerk ist bei einem Stromausfall nicht gefährdet.</li>
+        <li><strong>Handy-Anschluss:</strong> Mit USB-C-Kabel oder <strong>OTG-Adapter</strong> liest ein Android-Handy das Laufwerk. Testen Sie Ihr Modell vorher, nicht jedes Handy versorgt Laufwerke mit Strom.</li>
+      </ul>
+
+      <h2 id="strom">Strom für das Lesegerät in einer Welt mit wenig Strom</h2>
+      <p>Ein dauerhafter Netzausfall geht oft mit knappem oder unzuverlässigem Strom einher. Das beste Archiv hilft nichts ohne Strom für das Lesegerät. Die gute Nachricht: Lesen ist genügsam. Eine SSD zieht beim Lesen nur wenige Watt, ein Handy mit angeschlossenem Laufwerk braucht mehr als normal, und ein sparsames Notebook liegt bei 15 bis 40 W. Das sind Richtwerte, messen Sie Ihre Geräte mit einem Strommessgerät.</p>
+      <ul>
+        <li><strong>Handy plus Powerbank:</strong> Für Karten, Wikipedia und Dokumente die sparsamste Lösung. Eine <a href="/ausruestung/powerbank/">Powerbank</a> mit 20.000 mAh lädt ein Handy mehrere Male.</li>
+        <li><strong>Notebook plus Powerstation:</strong> Wenn Sie lokale KI oder große Dateien nutzen. Rechnen Sie Verbrauch mal Stunden mit dem <a href="/rechner/powerstation-rechner/">Powerstation-Rechner</a> aus. Welche Größe sich lohnt, steht in der <a href="/notfall/stromausfall/powerstation-stromausfall-kaufberatung/">Powerstation-Kaufberatung</a>.</li>
+        <li><strong>Kocher, Licht, Router zuerst:</strong> Planen Sie das Laufwerk im Strom-Budget als Letztes. Wer zu wenig Strom hat, kocht, wärmt und lädt zuerst das Handy. Siehe <a href="/notfall/stromausfall/gaskocher-notfall-kaufberatung/">Gaskocher für den Notfall</a>.</li>
+        <li><strong>Vorrat lesen:</strong> Die Rezepte, Mengen und Haltbarkeitsangaben aus dem <a href="/notvorrat/6-monate-vorrat-konserven/">6-Monats-Vorrat</a> gehören als PDF auf die Platte, damit Sie im Ernstfall nach Plan essen.</li>
+      </ul>
+
+      <h2 id="wochenende">Aufbauplan für ein Wochenende, solange das Netz noch da ist</h2>
+      <p>Alle Downloads setzen voraus, dass die Quellen noch erreichbar sind. Bauen Sie das Archiv deshalb jetzt auf, nicht erst, wenn die Lage ernst wird.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Wann</th><th>Aufgabe</th><th>Was Sie tun</th></tr></thead>
+          <tbody>{wochenende.map(([a, b, c]) => <tr><td><strong>{a}</strong></td><td>{b}</td><td>{c}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p>Der Probetag am Sonntag ist der wichtigste Block. Er zeigt, was fehlt: ein Adapter, ein Kabel, die Anleitung, ein Passwort. Schreiben Sie die Lücken auf und beheben Sie sie in der folgenden Woche.</p>
+
+      <h2 id="wartung">Pflegen, solange es geht: Wartung und Test</h2>
+      <p>Solange Netz und Strom da sind, lässt sich jede Lücke schließen und jedes defekte Laufwerk ersetzen. Diese Zeit sollten Sie nutzen, um das Archiv aktuell, geprüft und lesbar zu halten.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Wann</th><th>Was</th><th>Dauer</th></tr></thead>
+          <tbody>{wartung.map(([a, b, c]) => <tr><td><strong>{a}</strong></td><td>{b}</td><td>{c}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p>Hängen Sie die Termine an den Kalender, zum Beispiel an die Zeitumstellung im März und Oktober. Dann gibt es immer einen Anlass, die Platte zu prüfen, die <a href="/notvorrat/haltbarkeit/">Haltbarkeit der Vorräte</a> durchzugehen und die Batterien zu wechseln.</p>
+
+      <h2 id="produkte">Geprüfte Ausrüstung</h2>
+      <p>Diese Produkte haben wir am 11.12.2026 auf Amazon.de geprüft (verfügbar). Für Stufe 1 genügt ein USB-C-Stick oder eine microSD-Karte mit Kartenleser, dafür empfehlen wir kein bestimmtes Modell. Für Stufe 2 und 3 brauchen Sie eine robuste SSD und eine zweite Kopie:</p>
+    </div>
+    <AffiliateNote />
+    <ProductBox id="sandisk-extreme-portable-ssd-2tb" />
+    <ProductBox id="samsung-t7-shield-2tb" />
+    <ProductBox id="transcend-storejet-25m3c-2tb" />
+    <ProductBox id="ugreen-usb-c-otg-adapter" />
+    <ProductBox id="lykus-hc-2510-wasserdichter-koffer" />
+    <div class="prose">
+      <p class="muted small">Die Kapazitätsangaben beziehen sich auf die Modelle mit 2 TB. Diese SSD- und Festplatten-Linien gibt es auch mit 1 TB und 4 TB, prüfen Sie dann Preis und Verfügbarkeit.</p>
+      <h2>Weiterlesen</h2>
+      <ul>
+        <li><a href="/notfall/stromausfall/powerstation-stromausfall-kaufberatung/">Powerstation bei Stromausfall: Kaufberatung</a></li>
+        <li><a href="/rechner/powerstation-rechner/">Powerstation-Rechner</a></li>
+        <li><a href="/notvorrat/6-monate-vorrat-konserven/">Vorrat für 6 Monate (Prepper-Level)</a></li>
+        <li><a href="/notfall/internet-ausfall/">Internet- und Mobilfunkausfall: was tun?</a></li>
+        <li><a href="/vorsorge/dokumente-bargeld/">Dokumente und Bargeld</a></li>
+        <li><a href="/ausruestung/kurbelradio/">Kurbelradio</a> und <a href="/ausruestung/powerbank/">Powerbank</a></li>
+      </ul>
+    </div>
+    <div id="faq"><Faq items={faq} /></div>
+    <Sources items={[
+      { nombre: 'BBK: Ratgeber für Notfallvorsorge und richtiges Handeln in Notsituationen', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Ratgeber-Checkliste/ratgeber-checkliste_node.html' },
+      { nombre: 'BBK: Bevorraten – Lebensmittel und Getränke für den Notfall', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/Bevorraten/bevorraten.html' },
+      { nombre: 'Kiwix: Bibliothek der ZIM-Dateien', url: 'https://library.kiwix.org/' },
+      { nombre: 'Kiwix: Dateiliste zum Herunterladen', url: 'https://download.kiwix.org/zim/' },
+      { nombre: 'Kiwix: ZIM-Dateien lassen sich nicht auf USB-Stick oder SD-Karte kopieren (FAT32)', url: 'https://get.kiwix.org/en/faq-items/i-cant-copy-zim-files-on-my-hard-drive-or-sd-card/' },
+      { nombre: 'Geofabrik: OpenStreetMap-Daten für Deutschland', url: 'https://download.geofabrik.de/europe/germany.html' },
+      { nombre: 'Organic Maps: Offline-Karten', url: 'https://organicmaps.app/de/' },
+      { nombre: 'OsmAnd: Offline-Karten und Navigation', url: 'https://osmand.net/' },
+      { nombre: 'Ollama: Modellbibliothek', url: 'https://ollama.com/library' },
+      { nombre: 'LM Studio', url: 'https://lmstudio.ai/' },
+      { nombre: 'VeraCrypt', url: 'https://veracrypt.io/' },
+      { nombre: 'KeePassXC', url: 'https://keepassxc.org/' },
+      { nombre: 'Bundesnetzagentur: Amateurfunk', url: 'https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/SpezielleAnwendungen/Amateurfunk/start.html' },
+    ]} updated={new Date('2026-12-11')} />
+  </section>
+</Base>
+<style>
+  .toc{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4) var(--space-5);margin:var(--space-6) 0}
+  .toc ol{margin:.5em 0 0;padding-left:1.25em;columns:2 260px;font-size:var(--size-sm)}
+  .toc li{margin:.15em 0}
+  .plevel{font-size:var(--size-xs);font-weight:700;letter-spacing:.02em;text-transform:none;vertical-align:middle;margin-left:.35em}
+  .table-scroll{overflow-x:auto}
+</style>

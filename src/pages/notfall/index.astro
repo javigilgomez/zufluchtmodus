@@ -1,0 +1,95 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import PlaybookCard from '../../components/PlaybookCard.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import GuideHub from '../../components/GuideHub.astro';
+import { GRUPOS_PLAYBOOK, type GrupoPlaybook } from '../../data/categorias';
+import { TELEFONOS } from '../../data/emergencias';
+import { SITE } from '../../data/site';
+const pbs = (await getCollection('playbooks')).sort((a, b) => a.data.orden - b.data.orden);
+const crumbs = [{ name: 'Krisen-Playbooks', href: '/notfall/' }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Krisen-Playbooks', url: `${SITE.url}/notfall/`, hasPart: pbs.map((p) => ({ '@type': 'Article', name: p.data.title, url: `${SITE.url}/notfall/${p.id}/` })) }];
+---
+<Base title="Krisen-Playbooks: Was tun bei Stromausfall, Hochwasser, Hitze und Co.?" description="Schritt-für-Schritt-Anleitungen für den Ernstfall: Stromausfall, Hochwasser, Sturm, Hitzewelle, Kälte, Trinkwasserausfall, Cyberangriff und mehr. Orientiert an BBK-Empfehlungen, als PDF zum Ausdrucken." crumbs={crumbs} image="/og/notfall.png" schema={schema}>
+  <section class="phero phero--playbook pbhero">
+    <div class="phero__img"><Photo k="incendio" eager sizes="100vw" /></div>
+    <div class="container phero__inner">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow"><span class="badge badge--playbook"><Icon name="siren" size={14} /> Krisen-Playbooks</span></p>
+      <h1>Was tun, wenn es passiert</h1>
+      <p class="lead">Vorsorge gilt für das Davor. Diese Ratgeber sind für <strong>den Moment selbst</strong>: konkrete Schritte für die ersten Minuten, die ersten Stunden und die folgenden Tage. Ohne Theorie. Zum Ausdrucken.</p>
+      <div class="quick" role="list">
+        {pbs.map((p) => <a role="listitem" href={`/notfall/${p.id}/`} class="qchip"><Icon name={p.data.icon} size={18} /> {p.data.nombre}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sos">
+    <div class="container sos__in">
+      <p><Icon name="phone" size={20} /> <strong>Ist gerade jemand in Gefahr?</strong> Rufen Sie die <a href="tel:112">112</a> (Feuerwehr/Rettung) oder die <a href="tel:110">110</a> (Polizei).</p>
+      <p class="small">{TELEFONOS.filter((t) => !['Deutschland', 'Europäische Union'].includes(t.pais)).map((t) => `${t.flag} ${t.principal}`).join(' · ')} · <a href="/notrufnummern/">Alle Nummern</a></p>
+    </div>
+  </section>
+
+  {(Object.keys(GRUPOS_PLAYBOOK) as GrupoPlaybook[]).map((g) => (
+    <section class="section group">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="eyebrow"><Icon name={GRUPOS_PLAYBOOK[g].icon} size={16} /> {GRUPOS_PLAYBOOK[g].nombre}</p><h2>{GRUPOS_PLAYBOOK[g].desc}</h2></div>
+        </div>
+        <div class="grid grid--3">{pbs.filter((p) => p.data.grupo === g).map((p) => <PlaybookCard pb={p} />)}</div>
+      </div>
+    </section>
+  ))}
+
+  <GuideHub title="Vertiefende Ratgeber zu Stromausfall, Hochwasser und Evakuierung" eyebrow="Vertiefung" />
+
+  <section class="section section--subtle">
+    <div class="container pack">
+      <div>
+        <p class="eyebrow"><Icon name="printer" size={16} /> Offline</p>
+        <h2>Alle Krisen-Playbooks in einem PDF</h2>
+        <p class="muted">Ausdrucken, abheften und zum Notfallset legen. Wenn Strom und Internet fehlen, funktioniert Papier immer.</p>
+        <a href="/pdf/notfall-ratgeber-komplett.pdf" class="btn btn--playbook btn--lg" download><Icon name="file-down" size={20} /> Gesamtpaket herunterladen</a>
+      </div>
+      <ul class="pdflist">{pbs.map((p) => <li><a href={`/pdf/notfall-${p.id}.pdf`} download><Icon name="file-text" size={16} /> {p.data.nombre}</a></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container howto">
+      <h2>So sind die Ratgeber aufgebaut</h2>
+      <div class="grid grid--3">
+        <div><Icon name="timer" size={28} /><h3>Nach Zeit gegliedert</h3><p class="muted">Jeder Ratgeber ist in Phasen geordnet: erste Minuten, erste Stunden und „wenn es länger dauert“. Was als <strong>Wichtig</strong> markiert ist, darf nicht übersprungen werden.</p></div>
+        <div><Icon name="badge-check" size={28} /><h3>Mit amtlichen Quellen</h3><p class="muted">Basierend auf Empfehlungen von BBK, Deutschem Wetterdienst (DWD), THW, BSI, RKI, Bundesamt für Strahlenschutz und Feuerwehren, auf jeder Seite verlinkt.</p></div>
+        <div><Icon name="link" size={28} /><h3>Verknüpft mit „Vorsorge“</h3><p class="muted">Jeder Ratgeber verweist auf das, was man vorher zu Hause haben sollte, in den Stufen Basis und Fortgeschritten.</p></div>
+      </div>
+    </div>
+  </section>
+  <Newsletter />
+</Base>
+<style>
+  .pbhero .phero__inner{padding-block:clamp(3rem,7vw,6rem)}
+  .pbhero h1{font-size:var(--size-5xl)}
+  .quick{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-8)}
+  .qchip{display:inline-flex;gap:.45em;align-items:center;padding:.6em 1em;border-radius:var(--radius-pill);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;font-weight:600;font-size:var(--size-sm);backdrop-filter:blur(4px)}
+  .qchip:hover{background:var(--color-playbook);border-color:var(--color-playbook);color:#fff}
+  .sos{background:var(--color-danger-bg);color:var(--color-danger-text)}
+  .sos__in{display:flex;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap;align-items:center;padding-block:var(--space-4)}
+  .sos p{margin:0;display:flex;gap:.5em;align-items:center;flex-wrap:wrap}
+  .sos a{color:inherit;font-weight:800}
+  .group + .group{padding-top:0}
+  .group h2{font-size:var(--size-2xl);max-width:36ch}
+  .pack{display:grid;gap:var(--space-10);grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:center}
+  .pdflist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2);min-width:0;max-width:100%}
+  .pdflist li{min-width:0;max-width:100%}
+  .pdflist a{display:flex;gap:.5em;align-items:center;padding:.6em .8em;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-sm);text-decoration:none;color:var(--color-text);font-size:var(--size-sm);min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  @media (max-width:420px){.pdflist{grid-template-columns:1fr}}
+  .pdflist a:hover{border-color:var(--color-playbook);color:var(--color-playbook-text)}
+  .howto :global(.icon){color:var(--color-playbook)}
+  .howto h3{margin-top:.5em}
+</style>

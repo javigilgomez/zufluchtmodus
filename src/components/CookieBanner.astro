@@ -1,0 +1,82 @@
+---
+import { ADS, ANALYTICS } from '../data/site';
+---
+<div class="cookie" id="cookie" hidden role="dialog" aria-modal="false" aria-labelledby="cookie-title" aria-live="polite">
+  <div class="cookie__in">
+    <div>
+      <p id="cookie-title" class="cookie__t">Ihre Privatsphäre, Ihre Entscheidung</p>
+      <p class="cookie__d">Wir verwenden nur technisch notwendige Speicherungen (z. B. Ihr Farbschema und abgehakte Checklisten, lokal in Ihrem Browser). Mit Ihrer Einwilligung nutzen wir zusätzlich Google Analytics 4 zur anonymisierten Reichweitenmessung. Sie können Ihre Auswahl jederzeit über „Cookie-Einstellungen“ im Seitenfuß ändern oder widerrufen. Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a> und der <a href="/cookies/">Cookie-Übersicht</a>.</p>
+      <form class="cookie__opts" id="cookie-opts" hidden>
+        <label><input type="checkbox" checked disabled /> Notwendig (immer aktiv)</label>
+        <label><input type="checkbox" name="analytics" /> Statistik (Google Analytics 4)</label>
+      </form>
+    </div>
+    <div class="cookie__btns">
+      <button type="button" class="btn btn--primary btn--sm" data-c="reject">Alle ablehnen</button>
+      <button type="button" class="btn btn--primary btn--sm" data-c="accept">Alle akzeptieren</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-c="config">Einstellungen</button>
+    </div>
+  </div>
+</div>
+<script is:inline define:vars={{ ads: ADS, analytics: ANALYTICS }}>
+(function(){
+  var KEY='zm-consent-v1', box=document.getElementById('cookie'), opts=document.getElementById('cookie-opts');
+  function read(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+  function consentUpdate(c){
+    if(typeof gtag!=='function')return;
+    var adsOn=!!(c&&c.ads), anOn=!!(c&&c.analytics);
+    gtag('consent','update',{
+      analytics_storage:anOn?'granted':'denied',
+      ad_storage:adsOn?'granted':'denied',
+      ad_user_data:adsOn?'granted':'denied',
+      ad_personalization:adsOn?'granted':'denied'
+    });
+  }
+  function loadGtag(){
+    if(!analytics.enabled||!analytics.measurementId||document.getElementById('gtag-js'))return;
+    var s=document.createElement('script');s.async=true;s.id='gtag-js';
+    s.src='https://www.googletagmanager.com/gtag/js?id='+analytics.measurementId;
+    document.head.appendChild(s);
+    gtag('js',new Date());
+    gtag('config',analytics.measurementId,{allow_google_signals:false,allow_ad_personalization_signals:false,anonymize_ip:true});
+  }
+  function apply(c){
+    window.zmConsent=c;
+    document.dispatchEvent(new CustomEvent('zm:consent',{detail:c}));
+    consentUpdate(c);
+    if(c&&c.analytics)loadGtag();
+    if(ads.enabled && c && c.ads && !document.getElementById('adsbygoogle-js')){
+      var s=document.createElement('script');s.async=true;s.id='adsbygoogle-js';s.crossOrigin='anonymous';
+      s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ads.client;document.head.appendChild(s);
+    }
+  }
+  function save(c){c.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){};box.hidden=true;apply(c)}
+  var cur=read(); if(cur){apply(cur)}else{box.hidden=false}
+  box.addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;var a=b.dataset.c;
+    if(a==='accept')save({analytics:true,ads:false});
+    else if(a==='reject')save({analytics:false,ads:false});
+    else if(a==='config'){ if(opts.hidden){opts.hidden=false;b.textContent='Auswahl speichern'} else save({analytics:opts.analytics.checked,ads:false}) }
+  });
+  document.addEventListener('click',function(e){if(e.target.closest('[data-cookie-open]')){var c=read()||{};opts.analytics.checked=!!c.analytics;opts.hidden=false;box.hidden=false}});
+})();
+</script>
+<style>
+  .cookie{position:fixed;inset:auto 0 0 0;z-index:var(--z-modal);padding:var(--space-4)}
+  .cookie__in{max-width:980px;margin:0 auto;background:var(--color-surface);color:var(--color-text);border:1px solid var(--color-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:var(--space-5) var(--space-6);display:flex;gap:var(--space-6);align-items:center;flex-wrap:wrap}
+  .cookie__in > div:first-child{flex:1 1 420px}
+  .cookie__t{font-weight:700;color:var(--color-heading);margin:0 0 .25em}
+  .cookie__d{font-size:var(--size-sm);margin:0;color:var(--color-text-muted)}
+  .cookie__btns{display:flex;gap:var(--space-2);flex-wrap:wrap}
+  .cookie__opts{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-3);font-size:var(--size-sm)}
+  .cookie__opts label{display:flex;gap:.4em;align-items:center}
+  [hidden].cookie__opts,.cookie__opts[hidden]{display:none}
+  @media (max-width:700px){
+    .cookie{padding:var(--space-2)}
+    .cookie__in{padding:var(--space-3);gap:var(--space-2);max-height:70svh;overflow:auto}
+    .cookie__t{display:none}
+    .cookie__d{font-size:.78rem;line-height:1.35}
+    .cookie__btns{width:100%;flex-wrap:nowrap}
+    .cookie__btns :global(.btn){flex:1 1 0;min-height:38px;padding-inline:.4em;font-size:.8rem;justify-content:center}
+  }
+  @media (max-width:700px){.cookie__d{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.cookie:has(.cookie__opts:not([hidden])) .cookie__d{-webkit-line-clamp:unset;display:block;overflow:visible}}
+</style>

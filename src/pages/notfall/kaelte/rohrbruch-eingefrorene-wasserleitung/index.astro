@@ -1,0 +1,140 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import Icon from '../../../../components/Icon.astro';
+import Callout from '../../../../components/Callout.astro';
+import Faq from '../../../../components/Faq.astro';
+import Sources from '../../../../components/Sources.astro';
+import ProductBox from '../../../../components/ProductBox.astro';
+import AffiliateNote from '../../../../components/AffiliateNote.astro';
+import KitFotos from '../../../../components/KitFotos.astro';
+import { SITE } from '../../../../data/site';
+const URL_ = `${SITE.url}/notfall/kaelte/rohrbruch-eingefrorene-wasserleitung/`;
+const crumbs = [{ name: 'Notfall', href: '/notfall/' }, { name: 'Kälte', href: '/notfall/kaelte/' }, { name: 'Rohrbruch und eingefrorene Leitung', href: '/notfall/kaelte/rohrbruch-eingefrorene-wasserleitung/' }];
+const title = 'Wasserrohrbruch und eingefrorene Wasserleitung: Was tun? Sofortmaßnahmen Stunde für Stunde';
+const desc = 'Rohrbruch in Wohnung oder Haus? Hauptwasserhahn zu, Strom sichern, Wasser aufnehmen, Vermieter und Versicherung informieren. Dazu: eingefrorene Leitung richtig auftauen, Frostschäden vermeiden und was Mieter beachten müssen, nach GDV, DWD und BBK.';
+const wer = [
+  ['Wasserleitung im Haus (Rohr, Verbindung)', 'Wohngebäudeversicherung (Eigentümer/Vermieter)', 'Vermieter bzw. Eigentümer'],
+  ['Ihre Möbel, Teppiche, Elektronik', 'Hausratversicherung (Mieter oder Eigentümer)', 'Bewohner'],
+  ['Schaden in der Wohnung darunter', 'Wohngebäude bzw. Hausrat der Nachbarn, ggf. Ihre Haftpflicht', 'je nach Ursache'],
+  ['Undichte Waschmaschine oder Spülmaschine', 'oft Hausrat und Haftpflicht des Besitzers', 'Besitzer des Geräts'],
+];
+const faq = [
+  { q: 'Was mache ich als Erstes bei einem Wasserrohrbruch?', a: 'Sofort das Wasser abstellen: am Absperrventil der Wohnung oder am <strong>Hauptabsperrhahn</strong> neben dem Wasserzähler, meist im Keller oder Hausanschlussraum. Dann die Sicherungen für betroffene Räume ausschalten, wenn Wasser in die Nähe von Steckdosen, Lampen oder Geräten kommt, und erst danach Wasser aufnehmen und Vermieter oder Hausverwaltung informieren.' },
+  { q: 'Wie taue ich eine eingefrorene Wasserleitung auf?', a: 'Langsam und ohne offene Flamme. Hahn öffnen, damit Schmelzwasser abfließen kann, und von der Zapfstelle aus Richtung Eis mit Föhn, warmen Tüchern oder Wärmflasche arbeiten. Keine Lötlampe, kein Gasbrenner. Der GDV rät, bei einer eingefrorenen Leitung einen Fachbetrieb hinzuzuziehen, weil das Rohr bereits gerissen sein kann.' },
+  { q: 'Reicht die Frostschutzstellung am Heizkörper?', a: 'Nein, nicht zuverlässig. Das Sternsymbol am Thermostat hält nur den Raum um den Heizkörper knapp über dem Gefrierpunkt. Leitungen in Außenwänden, Kellern, Garagen oder weit vom Heizkörper entfernt können trotzdem einfrieren. Wenig genutzte Räume sollten moderat beheizt, Außenleitungen abgesperrt und entleert werden.' },
+  { q: 'Wer zahlt den Wasserschaden in der Mietwohnung?', a: 'Den Schaden am Gebäude und an fest eingebauten Teilen trägt in der Regel die Wohngebäudeversicherung des Vermieters, Ihre eigenen Sachen die Hausratversicherung. Mieter müssen einen Wasserschaden unverzüglich melden. Wer grob fahrlässig handelt, etwa die Wohnung bei Frost wochenlang unbeheizt lässt, riskiert, selbst zu haften.' },
+  { q: 'Darf ich nach einem Rohrbruch das Leitungswasser trinken?', a: 'Nach der Reparatur zunächst das Wasser an allen Zapfstellen laufen lassen, bis es gleichmäßig kühl aus der Leitung kommt. So spülen Sie Stagnationswasser und Partikel aus. Ist Schmutz- oder Abwasser in die Leitung gelangt oder verfärbt sich das Wasser, fragen Sie Vermieter oder Wasserversorger, bevor Sie es trinken. Bis dahin hilft der Trinkwasservorrat.' },
+  { q: 'Wie schnell muss ein Wasserschaden getrocknet werden?', a: 'So schnell wie möglich. Schimmel kann sich auf feuchten Baustoffen schon nach wenigen Tagen bilden. Stehendes Wasser sofort aufnehmen, Möbel abrücken, lüften und heizen. Ist Wasser in Estrich, Dämmung oder Wände eingedrungen, braucht es eine professionelle Leckortung und technische Trocknung, die der Versicherer meist organisiert oder bezahlt.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, datePublished: '2026-12-17', dateModified: '2026-12-17', inLanguage: 'de-DE', author: { '@type': 'Organization', name: SITE.name }, publisher: { '@type': 'Organization', name: SITE.name }, mainEntityOfPage: URL_ },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) },
+];
+---
+<Base type="article" title="Wasserrohrbruch und eingefrorene Leitung: Was tun?" description={desc} crumbs={crumbs} schema={schema} image="/og/notfall-kaelte.png">
+  <section class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="droplets" size={16} /> Kälte · Wasserschaden · Notfall-Checkliste</p>
+    <h1>Wasserrohrbruch und eingefrorene Wasserleitung: Was tun?</h1>
+    <p class="lead">Es rauscht in der Wand, Wasser tropft von der Decke oder aus dem Hahn kommt bei strengem Frost plötzlich nichts mehr. Ein Leitungswasserschaden ist der häufigste Gebäudeschaden in Deutschland: Die Wohngebäudeversicherer zählten 2025 rund 1,07 Millionen Fälle, im Schnitt über 4.600 Euro pro Schaden. Wie teuer es wird, entscheidet sich in der ersten Stunde. Dieser Ratgeber führt Sie Schritt für Schritt hindurch.</p>
+    <Callout tone="danger" title="Wasser läuft? Das gilt jetzt">
+      <ul>
+        <li><strong>Wasser abstellen:</strong> Absperrventil der Wohnung oder Hauptabsperrhahn am Wasserzähler zudrehen.</li>
+        <li><strong>Strom sichern:</strong> Sicherungen betroffener Räume aus, wenn Wasser an Steckdosen, Lampen oder Geräte kommt. Nur aus dem Trockenen schalten.</li>
+        <li>Wasser von der Decke und Licht flackert? Raum nicht betreten, Sicherung aus, notfalls Feuerwehr <strong>112</strong>.</li>
+        <li>Eingefrorene Rohre <strong>nie mit offener Flamme</strong> auftauen.</li>
+      </ul>
+    </Callout>
+    <div class="prose">
+      <h2 id="vorher">Bevor etwas passiert: zwei Minuten, die sich lohnen</h2>
+      <p>Die wichtigste Vorbereitung kostet nichts: <strong>Wissen Sie, wo Ihr Hauptabsperrhahn ist?</strong> Im Einfamilienhaus sitzt er fast immer direkt vor oder hinter dem Wasserzähler, meist im Keller oder Hausanschlussraum. In Mietwohnungen gibt es oft zusätzlich Absperrventile hinter einer Revisionsklappe im Bad, in der Küche oder am Wohnungswasserzähler. Gehen Sie heute hin, drehen Sie das Ventil einmal zu und wieder auf und markieren Sie es mit einem Anhänger. Ventile, die jahrelang nicht bewegt wurden, sitzen oft fest. Dann sollten Sie es jetzt merken, nicht wenn Wasser durch die Decke läuft.</p>
+      <p>Notieren Sie außerdem die Nummer der Hausverwaltung oder des Hausmeisters, den Notdienst eines Installateurs, die Schadenhotline Ihrer Versicherung und Ihre Versicherungsnummer. Am besten auf Papier im <a href="/vorsorge/dokumente-bargeld/">Notfallordner</a> und im Handy.</p>
+
+      <h2 id="ablauf">Rohrbruch: Ablauf Stunde für Stunde</h2>
+      <h3>Minute 0 bis 5: stoppen und sichern</h3>
+      <ul>
+        <li><strong>Wasser abstellen.</strong> Erst das nächstgelegene Ventil, wenn Sie es nicht finden oder es klemmt, den Hauptabsperrhahn.</li>
+        <li><strong>Strom:</strong> Läuft Wasser in die Nähe von Steckdosen, Verteilerdosen, Deckenleuchten oder Geräten, schalten Sie die Sicherung des Raums aus. Stehen Sie dabei selbst im Wasser, lassen Sie es und rufen Sie Hilfe.</li>
+        <li><strong>Wasser aus der Wohnung darüber?</strong> Sofort klingeln. Ist niemand da, Hausverwaltung oder Hausmeister anrufen. Bei starkem Wassereintritt und Stromgefahr hilft die Feuerwehr.</li>
+      </ul>
+      <h3>Minute 5 bis 30: Wasser aufnehmen, Schaden begrenzen</h3>
+      <ul>
+        <li>Stehendes Wasser mit Eimern, Wischer, Handtüchern und, wenn die Elektrik sicher ist, mit einem Nass-Trockensauger aufnehmen.</li>
+        <li>Möbel von der Wand rücken, Teppiche aufrollen, Elektronik, Papiere und Bücher hochstellen.</li>
+        <li>Unter tropfende Decken Eimer stellen. Wölbt sich die Decke, nicht darunter stehen: Gipskarton und Putz können plötzlich nachgeben.</li>
+        <li><strong>Fotos und Videos machen,</strong> bevor Sie aufräumen: Wasserstand, Austrittsstelle, beschädigte Gegenstände. Das ist Ihr wichtigster Nachweis gegenüber der Versicherung.</li>
+      </ul>
+      <h3>Stunde 1 bis 3: melden und Fachleute holen</h3>
+      <ul>
+        <li><strong>Mieter:</strong> Vermieter oder Hausverwaltung unverzüglich informieren, auch nachts. Mieter sind gesetzlich verpflichtet, Mängel und Schäden sofort anzuzeigen (§ 536c BGB). Der Vermieter beauftragt in der Regel den Installateur.</li>
+        <li><strong>Eigentümer:</strong> Installateur-Notdienst rufen und die Wohngebäudeversicherung informieren. Viele Versicherer haben eine 24-Stunden-Schadenhotline und vermitteln Handwerker.</li>
+        <li><strong>Hausratversicherung</strong> melden, wenn Ihre Sachen betroffen sind.</li>
+        <li>Notreparatur nur provisorisch: Eine Rohrschelle oder Dichtband kann ein kleines Leck überbrücken, ersetzt aber keine Reparatur durch einen Fachbetrieb.</li>
+      </ul>
+      <h3>Die ersten 24 Stunden: trocknen und versorgen</h3>
+      <ul>
+        <li><strong>Lüften und heizen:</strong> mehrmals täglich stoßlüften, Räume warm halten. Feuchtigkeit muss raus, sonst droht Schimmel.</li>
+        <li><strong>Leckortung und Trocknung:</strong> Ist Wasser in Estrich, Dämmung oder Wände gelaufen, reicht Lüften nicht. Fachfirmen messen die Feuchte und stellen Bautrockner auf. Das organisiert oder bezahlt meist die Versicherung. Fragen Sie vorher nach, bevor Sie selbst Firmen beauftragen.</li>
+        <li><strong>Wasserversorgung:</strong> Bleibt das Wasser bis zur Reparatur abgestellt, helfen Ihr <a href="/vorsorge/wasser/">Trinkwasservorrat</a> und die Tipps aus dem Ratgeber <a href="/notfall/trinkwasserausfall/">Trinkwasserausfall</a>, auch für die Toilette.</li>
+        <li><strong>Nach der Reparatur:</strong> Alle Hähne öffnen und Wasser laufen lassen, bis es gleichmäßig kühl kommt. So spülen Sie Luft, Partikel und abgestandenes Wasser aus.</li>
+      </ul>
+      <AffiliateNote />
+      <ProductBox id="kaercher-wd3-v17" />
+      <ProductBox id="abus-hswm10000" />
+
+      <h2 id="wer-zahlt">Wer zahlt was? Versicherung und Mietrecht</h2>
+      <p>Bei Leitungswasserschäden sind meist mehrere Versicherungen beteiligt. Die folgende Übersicht ist eine Orientierung, maßgeblich sind Ihre Vertragsbedingungen:</p>
+      <table>
+        <thead><tr><th>Was ist beschädigt?</th><th>Typischerweise zuständig</th><th>Wer meldet?</th></tr></thead>
+        <tbody>{wer.map(([a, b, c]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>)}</tbody>
+      </table>
+      <p>Wichtig sind die sogenannten Obliegenheiten: Versicherer erwarten, dass Sie Gebäude und Leitungen in der kalten Jahreszeit ausreichend beheizen oder, bei längerem Leerstand, die Leitungen absperren und entleeren. Wer das grob fahrlässig unterlässt, riskiert Kürzungen. Mieter haben eine ähnliche Pflicht gegenüber dem Vermieter: Die Wohnung darf im Winter nicht so auskühlen, dass Leitungen einfrieren, auch nicht während eines Weihnachtsurlaubs.</p>
+
+      <h2 id="eingefroren">Eingefrorene Wasserleitung: erkennen und richtig auftauen</h2>
+      <p>Der Deutsche Wetterdienst (DWD) warnt vor <strong>Frost</strong>, wenn die Lufttemperatur verbreitet unter den Gefrierpunkt fällt, und vor <strong>strengem Frost</strong> bei überörtlich oder anhaltend weniger als minus 10 Grad. Spätestens dann sind Leitungen in Außenwänden, unbeheizten Kellern, Garagen, Gartenhäusern und Dachböden gefährdet. Laut Gesamtverband der Versicherer (GDV) verursachen frostbedingte Leitungswasserschäden im Schnitt rund 25.000 versicherte Schadenfälle pro Jahr.</p>
+      <p><strong>Anzeichen:</strong> Aus einem Hahn kommt nur noch ein dünner Strahl oder gar nichts, während andere Zapfstellen funktionieren. Die Leitung fühlt sich eiskalt an, manchmal ist Reif sichtbar. Gefährlich: Eis dehnt sich um etwa neun Prozent aus und kann Rohre und Fittings sprengen. Der eigentliche Schaden zeigt sich oft erst beim Auftauen, wenn das Wasser durch den Riss schießt.</p>
+      <ol>
+        <li><strong>Wasser am betroffenen Strang absperren,</strong> wenn möglich. So läuft beim Auftauen eines gerissenen Rohrs nicht sofort alles voll.</li>
+        <li><strong>Hahn an der Zapfstelle öffnen,</strong> damit Schmelzwasser und Druck entweichen können.</li>
+        <li><strong>Langsam erwärmen,</strong> von der Zapfstelle aus Richtung Eis: Föhn, warme feuchte Tücher, Wärmflasche, Raum mit einem Heizlüfter vorsichtig erwärmen.</li>
+        <li><strong>Niemals offene Flamme:</strong> keine Lötlampe, kein Gasbrenner, kein Feuerzeug. Brandgefahr, und Kunststoff- oder Verbundrohre schmelzen. Auch Heißluftpistolen sind für Laien zu riskant.</li>
+        <li><strong>Kontrollieren:</strong> Läuft wieder Wasser, die gesamte Leitung auf Tropfen und feuchte Stellen prüfen. Im Zweifel und bei verdeckten Leitungen einen Installateur holen. Das rät auch der GDV.</li>
+      </ol>
+
+      <h2 id="vorbeugen">Frostschäden vorbeugen: Checkliste für Winter und Kältewelle</h2>
+      <ul>
+        <li><strong>Außenleitungen</strong> für Garten und Terrasse vor dem ersten Frost absperren, entleeren und den Außenhahn offen lassen.</li>
+        <li><strong>Alle Räume temperieren,</strong> auch Gästezimmer, Keller mit Leitungen und das Bad im Urlaub. Die Frostschutzstellung am Thermostat reicht laut GDV nicht, um weiter entfernte Leitungen zu schützen.</li>
+        <li><strong>Kellerfenster</strong> bei Frost geschlossen halten. Ein gekipptes Fenster neben einer Wasserleitung reicht für einen Schaden.</li>
+        <li><strong>Ungedämmte Leitungen</strong> in kalten Bereichen mit Rohrisolierung versehen. Eine elektrische Rohrbegleitheizung nur nach Herstellerangaben installieren lassen.</li>
+        <li><strong>Leerstand und Urlaub:</strong> Wasser abstellen, Leitungen entleeren oder Nachbarn bitten, Heizung und Wohnung zu kontrollieren.</li>
+        <li><strong>Wassermelder</strong> am tiefsten Punkt, unter Spüle, Waschmaschine und an der Heizung. Ein batteriebetriebener Melder funktioniert auch ohne Strom und WLAN.</li>
+        <li><strong>Wasch- und Spülmaschine:</strong> Zulaufschläuche alle paar Jahre tauschen, Aquastop nutzen, Wasserhahn nach dem Waschen zudrehen.</li>
+      </ul>
+
+      <h2 id="stromausfall">Kälte, Stromausfall und Heizung: der doppelte Notfall</h2>
+      <p>Besonders kritisch wird es, wenn bei strengem Frost zusätzlich der Strom ausfällt. Ohne Strom laufen auch Gas- und Ölheizungen nicht, weil Umwälzpumpe und Steuerung Strom brauchen. Das Haus kühlt dann über Stunden und Tage aus, und Leitungen in Außenwänden frieren als Erstes ein. Dauert der Ausfall länger und sinkt die Temperatur im Haus deutlich, sprechen Sie mit dem Installateur oder Vermieter darüber, die Anlage vorsorglich zu entleeren. Wie Sie sich und die Wohnung in dieser Lage warm halten, beschreiben die Ratgeber <a href="/notfall/stromausfall/heizen-ohne-strom-winter/">Heizen ohne Strom</a> und <a href="/notfall/kaelte/">Kälte und Schneechaos</a>. Steht zusätzlich Wasser im Keller, finden Sie Hilfe bei <a href="/notfall/hochwasser/hochwasserschutz-haus/">Hochwasserschutz fürs Haus</a>.</p>
+      <p>Bleiben Sie in Kältelagen informiert: Warnungen des DWD und der Behörden kommen über die Warn-Apps NINA und KATWARN, die WarnWetter-App und Cell Broadcast. Wie Sie diese richtig einrichten, lesen Sie unter <a href="/warn-apps/">Warn-Apps</a>.</p>
+
+      <h2 id="kit">Ihr kleines Wasserschaden-Set</h2>
+      <ul>
+        <li>Lage von Hauptabsperrhahn und Wohnungsventilen bekannt und markiert</li>
+        <li>Wassermelder an Waschmaschine, Heizung und tiefstem Punkt</li>
+        <li>Zwei Eimer, Bodenwischer, alte Handtücher, Gummistiefel</li>
+        <li>Nass-Trockensauger mit FI-geschützter Steckdose</li>
+        <li><a href="/ausruestung/stirnlampen/">Stirnlampe</a>, falls Sie die Sicherung ausschalten müssen</li>
+        <li>Notfallnummern: Hausverwaltung, Installateur-Notdienst, Versicherung</li>
+        <li><a href="/ausruestung/wasser-lagern/">Trinkwasservorrat</a> für einige Tage ohne Leitungswasser</li>
+      </ul>
+    </div>
+    <KitFotos />
+    <Faq items={faq} />
+    <Sources items={[
+      { nombre: 'GDV: Leitungswasserschäden – weniger Fälle, aber höhere Kosten (inkl. Frostschäden)', url: 'https://www.gdv.de/gdv/medien/medieninformationen/leitungswasserschaeden-weniger-faelle-aber-hoehere-kosten-219842' },
+      { nombre: 'DWD: Warnkriterien (Frost, strenger Frost)', url: 'https://www.dwd.de/DE/wetter/warnungen_aktuell/kriterien/warnkriterien.html' },
+      { nombre: 'BBK: Hitze und Kälte', url: 'https://www.bbk.bund.de/DE/Themen/Risikomanagement/Baulicher-Bevoelkerungsschutz/Schutz-vor-Naturgefahren/Hitze-K%C3%A4lte/hitze-kaelte_node.html' },
+      { nombre: 'Umweltbundesamt: Trinkwasser', url: 'https://www.umweltbundesamt.de/themen/wasser/trinkwasser' },
+    ]} updated={new Date('2026-12-17')} />
+  </section>
+</Base>

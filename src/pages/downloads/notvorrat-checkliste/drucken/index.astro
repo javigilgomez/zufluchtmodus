@@ -1,0 +1,37 @@
+---
+import Print from '../../../../layouts/Print.astro';
+import PrintHeader from '../../../../components/PrintHeader.astro';
+import { SITE } from '../../../../data/site';
+import { CATS, rows } from '../../../../lib/rechner';
+// Mengen für 1 Erwachsenen, 10 Tage, Level „Fortgeschritten“ (BBK-Standard).
+const rs = rows({ A: 1, K: 0, B: 0, H: 0, C: 0, D: 10, lv: 2 }).filter((r) => !['baby', 'kinder', 'tiere', 'rucksack'].includes(r.item.cat));
+const cats = CATS.filter((c) => rs.some((r) => r.item.cat === c.id));
+---
+<Print title="Notvorrat-Checkliste für 10 Tage">
+  <PrintHeader kicker="Kostenlose Checkliste" title="Notvorrat-Checkliste: 10 Tage" subtitle="Mengen pro erwachsener Person nach BBK und BLE. Für mehrere Personen multiplizieren oder den Notvorrat-Rechner nutzen. Abhaken, was schon da ist." url={`${SITE.url}/rechner/notvorrat-rechner/`} />
+  <div class="cols">
+    {cats.map((c) => (
+      <section class="cat">
+        <h2>{c.name}</h2>
+        <ul>
+          {rs.filter((r) => r.item.cat === c.id).map((r) => (
+            <li><span class="box" /><span class="t">{r.item.name}</span>{r.label && <span class="q">{r.label}</span>}</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <footer class="pf"><span>Persönliche Liste: zufluchtmodus.de/rechner/notvorrat-rechner/</span><span>Richtwerte nach BBK und BLE. Allgemeine Informationen; folgen Sie im Notfall den amtlichen Anweisungen.</span></footer>
+</Print>
+<style>
+  .cols{columns:2;column-gap:7mm}
+  @media screen and (max-width:700px){.cols{columns:1}}
+  .cat{margin-bottom:4mm}
+  h2{break-after:avoid}
+  h2{font-size:11pt;margin:0 0 1.5mm;padding-bottom:1mm;border-bottom:.4mm solid #14352F}
+  li{display:flex;gap:2mm;align-items:flex-start;padding:.9mm 0;border-bottom:.2mm solid #E5DDCB;font-size:8.4pt;line-height:1.3;break-inside:avoid;min-width:0}
+  .box{flex:none;width:3.4mm;height:3.4mm;border:.4mm solid #14352F;border-radius:.7mm;margin-top:.3mm}
+  .t{flex:1;min-width:0;overflow-wrap:anywhere}
+  .q{flex:none;font-weight:700;font-size:8pt;color:#14352F;max-width:45%;overflow-wrap:anywhere}
+  .pf{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4mm;margin-top:3mm;padding-top:2mm;border-top:.3mm solid #E5DDCB;font-size:7pt;color:#7D7767;min-width:0}
+</style>

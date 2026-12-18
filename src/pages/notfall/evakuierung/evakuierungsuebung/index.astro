@@ -1,0 +1,135 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import Icon from '../../../../components/Icon.astro';
+import Callout from '../../../../components/Callout.astro';
+import Faq from '../../../../components/Faq.astro';
+import Sources from '../../../../components/Sources.astro';
+import ProductBox from '../../../../components/ProductBox.astro';
+import AffiliateNote from '../../../../components/AffiliateNote.astro';
+import { SITE } from '../../../../data/site';
+const URL_ = `${SITE.url}/notfall/evakuierung/evakuierungsuebung/`;
+const crumbs = [{ name: 'Notfall', href: '/notfall/' }, { name: 'Evakuierung', href: '/notfall/evakuierung/' }, { name: 'Evakuierungsübung und Evakuierungsplan', href: '/notfall/evakuierung/evakuierungsuebung/' }];
+const title = 'Evakuierungsübung und Evakuierungsplan für zu Hause: Checkliste mit Vorlage';
+const desc = 'Evakuierungsplan für Familie und Haushalt erstellen, Evakuierungsübung in 10 Minuten durchspielen: Checkliste, Vorlage zum Ausdrucken, Fluchtwege, Treffpunkt, Kinder, Haustiere und Mehrfamilienhaus.';
+const bausteine = [
+  ['Fluchtwege', 'Zwei Wege aus jeder Wohnung und jedem Stockwerk, mit Skizze des Grundrisses', 'Wohnungstür und Balkon oder Fenster; im Haus Treppenhaus, nie der Aufzug'],
+  ['Treffpunkte', 'Ein naher Sammelplatz nach dem Verlassen des Hauses, ein zweiter im Stadtteil', 'Hof, Spielplatz an der Ecke; Bahnhof oder Schule als zweiter Punkt'],
+  ['Zielort', 'Wohin Sie bei einer längeren Evakuierung fahren, mit Alternativroute', 'Verwandte außerhalb des Gefahrengebiets, 20 bis 50 km entfernt'],
+  ['Kontaktperson', 'Eine Person außerhalb der Region, bei der sich alle melden', 'Name, zwei Nummern, auf Papier im Notgepäck'],
+  ['Aufgabenverteilung', 'Wer holt Kinder, wer nimmt Dokumente, wer kümmert sich um Haustiere', 'Rollen vorher festlegen, nicht erst im Stress'],
+  ['Notgepäck', 'Wo der Rucksack steht, was drin ist, wer ihn greift', 'Nähe der Wohnungstür, Inhalt siehe Checkliste Notfallrucksack'],
+  ['Ausschalten und Abschließen', 'Herd aus, Strom und Gas nach Anweisung abstellen, Fenster schließen, Tür abschließen', 'Nur wenn es die Zeit erlaubt und die Behörden es empfehlen'],
+];
+const ablauf = [
+  ['0:00', 'Alarm', 'Jemand ruft „Übung: Evakuierung!“ oder das Handy zeigt eine Beispielmeldung. Zeit läuft.'],
+  ['0:00 bis 2:00', 'Entscheiden', 'Alle stoppen, Rollen greifen: Wer holt wen, wer nimmt Rucksack und Dokumente.'],
+  ['2:00 bis 6:00', 'Packen und sichern', 'Rucksack, Dokumentenmappe, Medikamente, Schlüssel, Handy, Haustier in die Transportbox. Herd und Elektrogeräte aus.'],
+  ['6:00 bis 8:00', 'Verlassen', 'Wohnung abschließen, Fluchtweg nutzen (Treppenhaus), Nachbarn informieren.'],
+  ['8:00 bis 10:00', 'Sammeln', 'Treffpunkt erreichen, Anwesenheit prüfen, Kontaktperson anrufen.'],
+];
+const faq = [
+  { q: 'Wie oft sollte man eine Evakuierungsübung machen?', a: 'Für den Haushalt genügt einmal im Jahr, zum Beispiel beim Wechsel auf die Winterzeit, wenn Sie ohnehin Rauchmelder und Batterien prüfen. Wer Kinder hat, übt kurz und spielerisch öfter. In Betrieben, Schulen und Kitas legen Brandschutzvorschriften und der Brandschutzbeauftragte die Abstände fest.' },
+  { q: 'Wie lange sollte eine Evakuierung zu Hause dauern?', a: 'Als Übungsziel hat sich ein Zeitfenster von zehn Minuten bewährt: Rucksack und Dokumente greifen, Herd ausschalten, Wohnung verlassen, Treffpunkt erreichen. Im echten Ernstfall (Brand, Gefahrstoffe) verlassen Sie das Haus sofort und nehmen nur mit, was Sie ohne Verzögerung greifen können.' },
+  { q: 'Was gehört in einen Evakuierungsplan für die Familie?', a: 'Fluchtwege und Treffpunkte, ein Ziel und eine Ausweichroute, eine Kontaktperson außerhalb der Region, Aufgaben für jedes Familienmitglied, der Standort des Notgepäcks und eine Liste mit Telefonnummern und Dokumenten auf Papier.' },
+  { q: 'Wer ordnet eine Evakuierung an?', a: 'Die Entscheidung treffen die zuständigen Behörden, je nach Lage Feuerwehr, Polizei oder Katastrophenschutz. Die Aufforderung kommt über Durchsagen, Warn-Apps, Cell Broadcast, Radio oder direkt an der Haustür. Gehen Sie nur auf eigene Faust, wenn Sie unmittelbar bedroht sind, etwa bei Feuer.' },
+  { q: 'Muss ich bei einer Evakuierung meine Wohnung verlassen?', a: 'Wenn die Behörden die Evakuierung anordnen, sollten Sie ihr folgen: Sie schützt Sie und die Einsatzkräfte. Die Rückkehr ist erst nach der Freigabe durch die Behörden erlaubt.' },
+  { q: 'Wie evakuiere ich Menschen mit Gehbehinderung oder Pflegebedarf?', a: 'Planen Sie früh mit Hilfe: Nachbarn, Pflegedienst, Angehörige. Informieren Sie bei Pflegegrad den Pflegedienst über Ihren Evakuierungsplan und melden Sie bei der Feuerwehr, wenn jemand im Haus Unterstützung braucht. Aufzüge sind bei Brand tabu, Treppensessel und Tragehilfen sollten vorab geklärt sein.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, datePublished: '2026-12-09', dateModified: '2026-12-09', inLanguage: 'de-DE', author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }, mainEntityOfPage: URL_ },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base type="article" title="Evakuierungsübung und Evakuierungsplan: Checkliste für zu Hause" description={desc} crumbs={crumbs} schema={schema} image="/og/notfall-evakuierung.png">
+  <section class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="route" size={16} /> Evakuierung</p>
+    <h1>Evakuierungsübung und Evakuierungsplan für zu Hause: Checkliste und Vorlage</h1>
+    <p class="lead">Wer eine Evakuierung einmal durchgespielt hat, braucht im Ernstfall keine Minute mehr zum Überlegen. Hier lesen Sie, was in einen Evakuierungsplan gehört, wie Sie eine Evakuierungsübung für Familie oder Haushalt in zehn Minuten durchführen und worauf Sie bei Kindern, Haustieren und im Mehrfamilienhaus achten.</p>
+    <Callout tone="success" title="Das Wichtigste in 30 Sekunden">
+      <ul>
+        <li>Ein Evakuierungsplan besteht aus <strong>Fluchtwegen, Treffpunkt, Ziel, Kontaktperson und Aufgaben</strong>.</li>
+        <li>Üben Sie einmal im Jahr: Rucksack greifen, Herd aus, Wohnung verlassen, Treffpunkt erreichen. Ziel: zehn Minuten.</li>
+        <li>Bei Brand und Gefahrstoffen gilt: <strong>sofort raus</strong>, nichts mitnehmen, was Zeit kostet. Alarm über die 112.</li>
+        <li>Die Anordnung einer Evakuierung kommt von den Behörden. Folgen Sie ihr und kehren Sie erst nach Freigabe zurück.</li>
+      </ul>
+    </Callout>
+
+    <div class="prose">
+      <h2 id="plan">Was gehört in einen Evakuierungsplan?</h2>
+      <p>Ein Evakuierungsplan muss nicht lang sein. Er braucht vor allem Antworten auf sieben Fragen, die alle im Haushalt kennen und notfalls auch ohne Papier sagen können. Die folgende Tabelle ist zugleich die Vorlage zum Ausfüllen.</p>
+      <table>
+        <thead><tr><th>Baustein</th><th>Was Sie festlegen</th><th>Beispiel</th></tr></thead>
+        <tbody>{bausteine.map(([a, b, c]) => <tr><td><strong>{a}</strong></td><td>{b}</td><td>{c}</td></tr>)}</tbody>
+      </table>
+      <p>Tragen Sie die Antworten auf einem Blatt zusammen und hängen Sie es sichtbar an einen festen Ort, zum Beispiel an die Innenseite der Wohnungstür oder in die Dokumentenmappe. Eine zweite Kopie gehört in den <a href="/vorsorge/notfallrucksack/">Notfallrucksack</a>.</p>
+      <p><button type="button" class="btn btn--ghost" id="print-plan"><Icon name="file-down" size={18} /> Seite drucken</button></p>
+
+      <h2 id="familie">Evakuierungsplan für die Familie in sechs Schritten</h2>
+      <ol>
+        <li><strong>Gefahren kennen:</strong> Wohnen Sie in einem Gebiet mit Hochwasser, Industrie oder Waldbrandrisiko? Dann sind Evakuierungen wahrscheinlicher. Informationen geben Ihre Kommune und die <a href="/warn-apps/">Warn-Apps</a>.</li>
+        <li><strong>Wege zeichnen:</strong> Zeichnen Sie einen einfachen Grundriss mit zwei Fluchtwegen pro Raum und markieren Sie Rauchmelder, Feuerlöscher und Treppenhaus.</li>
+        <li><strong>Treffpunkte festlegen:</strong> Ein naher Punkt (etwa der Spielplatz an der Ecke) und ein zweiter weiter weg.</li>
+        <li><strong>Kontakte sammeln:</strong> Eine Kontaktperson außerhalb der Region, Nummern auf Papier. Wie Sie Ihr Telefon dafür einrichten, steht in der <a href="/vorsorge/kommunikation/">Checkliste Kommunikation</a>.</li>
+        <li><strong>Aufgaben verteilen:</strong> Jeder hat eine Rolle, auch Kinder (Tasche greifen, Haustier rufen).</li>
+        <li><strong>Gepäck bereitstellen:</strong> Rucksack und <a href="/vorsorge/dokumente-bargeld/">Dokumentenmappe</a> an einem festen Platz in Türnähe.</li>
+      </ol>
+      <p>Wie das Notgepäck aussieht, steht in der <a href="/vorsorge/nach-risiko/evakuierung/">Vorsorge-Checkliste Evakuierung</a>, was bei einer behördlichen Aufforderung zu tun ist, im <a href="/notfall/evakuierung/">Ratgeber Evakuierung</a>. Die Grundlagen zum Plan für den gesamten Haushalt finden Sie im <a href="/vorsorge/familie/">Vorsorge für die Familie</a>.</p>
+
+      <h2 id="uebung">Die Evakuierungsübung: Ablauf in zehn Minuten</h2>
+      <p>Sagen Sie vorher, dass es eine Übung ist, besonders bei Kindern, und nehmen Sie die Uhrzeit. Der Ablauf kann so aussehen:</p>
+      <table>
+        <thead><tr><th>Minute</th><th>Phase</th><th>Was passiert</th></tr></thead>
+        <tbody>{ablauf.map(([a, b, c]) => <tr><td>{a}</td><td><strong>{b}</strong></td><td>{c}</td></tr>)}</tbody>
+      </table>
+      <p>Besprechen Sie danach in fünf Minuten, was gut und was schlecht lief: Hat jemand das Notgepäck nicht gefunden? Waren die Schuhe unerreichbar? Hat das Handy gefehlt? Ändern Sie den Plan und üben Sie nach einigen Monaten erneut, am besten mit einer anderen Annahme (Nacht, Strom aus, Treppenhaus voller Rauch).</p>
+
+      <h2 id="checkliste">Checkliste Evakuierungsübung</h2>
+      <ul class="checklist">
+        <li>Wissen alle, <strong>wo der Notfallrucksack steht</strong> und was drin ist?</li>
+        <li>Sind <strong>Schlüssel, Handy, Ladegerät und Powerbank</strong> an einem festen Platz?</li>
+        <li>Liegt die <strong>Dokumentenmappe</strong> griffbereit, mit Ausweis, Versicherungen, Impfpass und Medikamentenplan?</li>
+        <li>Sind <strong>Fluchtwege frei</strong> (Treppenhaus, Balkon, Keller), Fahrräder und Kinderwagen nicht im Weg?</li>
+        <li>Funktionieren <strong>Rauchmelder</strong> (Taste drücken) und gibt es eine Taschenlampe pro Person?</li>
+        <li>Kennt jeder <strong>Treffpunkt und Kontaktperson</strong>, auch die Kinder?</li>
+        <li>Sind <strong>Haustiere</strong> erreichbar, mit Transportbox, Leine und Futter?</li>
+        <li>Ist das <strong>Auto</strong> mindestens halb vollgetankt, die Route bekannt?</li>
+        <li>Stehen die <strong>Nummern auf Papier</strong>, falls das Handy leer ist?</li>
+      </ul>
+
+      <h2 id="faelle">Besondere Fälle: Kinder, Haustiere, Pflege, Mehrfamilienhaus</h2>
+      <ul>
+        <li><strong>Kinder:</strong> Üben Sie spielerisch, ohne Angst zu machen. Jedes Kind lernt Nachname, Telefonnummer der Eltern und den Treffpunkt. Ein kleiner Rucksack mit Kuscheltier, Wasser und Notizzettel gibt Sicherheit.</li>
+        <li><strong>Haustiere:</strong> Transportbox, Leine, Futter für wenige Tage, Impfpass. Nicht jede Notunterkunft nimmt Tiere auf. Fragen Sie vorab bei Ihrer Kommune nach.</li>
+        <li><strong>Pflege und Behinderung:</strong> Frühzeitig Hilfe organisieren, Pflegedienst einbeziehen, Hilfsmittel und Medikamente im Gepäck. Notrufe sind auch über die <a href="/notrufnummern/">App nora</a> und Fax möglich.</li>
+        <li><strong>Mehrfamilienhaus:</strong> Bei Brand nie den Aufzug benutzen. Türen schließen, Rauch bleibt dann draußen, und über das Treppenhaus verlassen, solange es rauchfrei ist. Ist der Fluchtweg verraucht, bleiben Sie in der Wohnung, schließen die Tür, dichten sie ab und machen sich am Fenster bemerkbar. Rufen Sie die 112.</li>
+        <li><strong>Hochhaus oder Keller:</strong> Informieren Sie sich über Fluchtwege und Sammelplätze in der Brandschutzordnung Ihres Hauses.</li>
+      </ul>
+
+      <h2 id="betrieb">Evakuierungsübung im Betrieb, Verein oder in der Schule</h2>
+      <p>Für Arbeitsstätten verlangen die Arbeitsstättenregeln Flucht- und Rettungspläne, die Unterweisung der Beschäftigten und regelmäßige Übungen. Die Einzelheiten stehen in der Technischen Regel für Arbeitsstätten ASR A2.3 und in der Brandschutzordnung (DIN 14096). Zuständig sind Arbeitgeber, Brandschutzbeauftragte und die Feuerwehr. Für Vereine, Kitas und Schulen gelten die Vorgaben des jeweiligen Bundeslandes. Die Hinweise auf dieser Seite sind für Haushalte gedacht und ersetzen keine betriebliche Gefährdungsbeurteilung.</p>
+
+      <h2 id="ausstattung">Was Sie für den Ernstfall bereithalten</h2>
+      <p>Für den Weg aus dem Haus und die ersten Stunden haben sich drei Dinge bewährt: Licht, Strom für das Handy und Information. Die folgenden Produkte sind eine Auswahl aus unseren Vergleichen:</p>
+    </div>
+    <div class="grid grid--2" style="margin-top:var(--space-4)">
+      <ProductBox id="bd-spot-400-de" compact />
+      <ProductBox id="anker-zolo-20000-45w-de" compact />
+    </div>
+    <div class="prose">
+      <p>Weitere Ausrüstung: <a href="/ausruestung/stirnlampen/">Stirnlampen im Vergleich</a>, <a href="/ausruestung/powerbank/">Powerbank</a> und <a href="/ausruestung/kurbelradio/">Kurbelradio</a>.</p>
+    </div>
+    <AffiliateNote />
+    <Faq items={faq} />
+    <Sources items={[
+      { nombre: 'BBK: Ratgeber für Notfallvorsorge und richtiges Handeln in Notsituationen', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Ratgeber-Checkliste/ratgeber-checkliste_node.html' },
+      { nombre: 'BBK: Schutz suchen', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Schutz-suchen/schutz-suchen_node.html' },
+      { nombre: 'BAuA: Technische Regeln für Arbeitsstätten (ASR A2.3 Fluchtwege und Notausgänge)', url: 'https://www.baua.de/DE/Angebote/Regelwerk/ASR/ASR-A2-3.html' },
+      { nombre: 'THW: Technisches Hilfswerk', url: 'https://www.thw.de/DE/Startseite/startseite_node.html' },
+    ]} updated={new Date('2026-12-09')} />
+  </section>
+</Base>
+<script>
+  document.getElementById('print-plan')?.addEventListener('click', () => window.print());
+</script>

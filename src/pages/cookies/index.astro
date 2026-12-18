@@ -1,0 +1,36 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { OWNER, ANALYTICS } from '../../data/site';
+---
+<LegalPage title="Cookie-Übersicht" description="Welche Speicherungen Zufluchtmodus nutzt, wofür sie dienen und wie Sie Ihre Einwilligung ändern oder widerrufen." href="/cookies/">
+  <p>Ein Cookie ist eine kleine Datei, die eine Website in Ihrem Browser ablegt. Wir nutzen außerdem den lokalen Speicher des Browsers (localStorage) für ähnliche Zwecke. So gehen wir damit um:</p>
+  <h2>Technisch notwendig (ohne Einwilligung)</h2>
+  <p>Diese Einträge sind für Funktionen erforderlich, die Sie ausdrücklich nutzen (§ 25 Abs. 2 Nr. 2 TDDDG). Sie bleiben ausschließlich auf Ihrem Gerät.</p>
+  <table>
+    <thead><tr><th>Name</th><th>Zweck</th><th>Dauer</th></tr></thead>
+    <tbody>
+      <tr><td>zm-rechner-v1</td><td>Speichert Ihre Angaben und Haken im Notvorrat-Rechner (nur in Ihrem Browser)</td><td>Bis Sie ihn löschen</td></tr>
+      <tr><td>zm-consent-v1</td><td>Speichert Ihre Cookie-Auswahl</td><td>Bis Sie ihn löschen</td></tr>
+      <tr><td>zm-theme</td><td>Merkt sich das helle oder dunkle Farbschema</td><td>Bis Sie ihn löschen</td></tr>
+      <tr><td>zm-check-*</td><td>Merkt sich, welche Punkte Sie in Checklisten abgehakt haben</td><td>Bis Sie ihn löschen</td></tr>
+    </tbody>
+  </table>
+  <h2>Statistik (nur mit Ihrer Einwilligung)</h2>
+  <p>Wenn Sie zustimmen, setzen wir <strong>Google Analytics 4</strong> (Google Ireland Limited, Irland) ein, um zu verstehen, welche Seiten hilfreich sind. Ohne Ihre Zustimmung wird das Skript nicht geladen und es werden keine Cookies gesetzt. {ANALYTICS.enabled && ANALYTICS.measurementId ? '' : 'Derzeit ist Google Analytics auf dieser Website noch nicht aktiv; die Auswahl hat daher noch keine Wirkung.'} Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a> und bei <a href="https://policies.google.com/privacy?hl=de" rel="noopener" target="_blank">Google</a>.</p>
+  <table>
+    <thead><tr><th>Name</th><th>Zweck</th><th>Dauer</th></tr></thead>
+    <tbody>
+      <tr><td>_ga</td><td>Unterscheidet Besucher pseudonym</td><td>2 Jahre</td></tr>
+      <tr><td>_ga_*</td><td>Speichert den Sitzungsstatus (Google Analytics 4)</td><td>2 Jahre</td></tr>
+    </tbody>
+  </table>
+  <h2>Werbung</h2>
+  <p>Derzeit schalten wir <strong>keine Anzeigen</strong> und setzen keine Werbe-Cookies ein. Sollte sich das ändern, holen wir vorher Ihre ausdrückliche Einwilligung ein.</p>
+  <h2>Affiliate-Links zu Amazon</h2>
+  <p>Wenn Sie einen mit „Werbelink“ gekennzeichneten Link anklicken und zu Amazon.de wechseln, kann Amazon dort eigene Cookies setzen, um einen Kauf zuzuordnen. Das geschieht erst auf der Amazon-Seite. Siehe <a href="https://www.amazon.de/gp/help/customer/display.html?nodeId=201890250" rel="noopener" target="_blank">Cookie-Hinweise von Amazon</a>.</p>
+  <h2>Einwilligung ändern oder widerrufen</h2>
+  <p><button class="btn btn--primary btn--sm" type="button" data-cookie-open>Cookie-Einstellungen öffnen</button></p>
+  <p>Sie können Cookies und lokale Daten außerdem jederzeit in den Einstellungen Ihres Browsers löschen.</p>
+  <h2>Kontakt</h2>
+  <p>Fragen zu dieser Übersicht? Schreiben Sie an <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>.</p>
+</LegalPage>

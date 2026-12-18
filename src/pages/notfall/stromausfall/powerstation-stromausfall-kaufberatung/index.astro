@@ -1,0 +1,143 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import Icon from '../../../../components/Icon.astro';
+import Callout from '../../../../components/Callout.astro';
+import Faq from '../../../../components/Faq.astro';
+import Sources from '../../../../components/Sources.astro';
+import ProductBox from '../../../../components/ProductBox.astro';
+import AffiliateNote from '../../../../components/AffiliateNote.astro';
+import { SITE } from '../../../../data/site';
+import KitFotos from '../../../../components/KitFotos.astro';
+const URL_ = `${SITE.url}/notfall/stromausfall/powerstation-stromausfall-kaufberatung/`;
+const crumbs = [{ name: 'Notfall', href: '/notfall/' }, { name: 'Stromausfall', href: '/notfall/stromausfall/' }, { name: 'Powerstation Kaufberatung', href: '/notfall/stromausfall/powerstation-stromausfall-kaufberatung/' }];
+const title = 'Powerstation bei Stromausfall: Welche Größe brauchen Sie wirklich?';
+const desc = 'Welche Powerstation passt zum Stromausfall? Wh-Rechnung für Router, Handy, CPAP, Kühlschrank und Heizungspumpe, LiFePO4 vs. Li-ion, Laufzeit-Tabelle, Solarladen und drei geprüfte Modelle bei Amazon.de.';
+const verbrauch = [
+  ['WLAN-Router', '10–20 W', '24', '240–480 Wh', 'Tag und Nacht'],
+  ['2 Smartphones laden', '10–20 W', '3', '30–60 Wh', 'je nach Akku'],
+  ['LED-Licht, 3 Lampen', '15–30 W', '5', '75–150 Wh', 'abends'],
+  ['Laptop (Homeoffice)', '30–65 W', '6', '180–390 Wh', 'tagsüber'],
+  ['CPAP-Gerät (ohne Heizbefeuchter)', '30–60 W', '8', '240–480 Wh', 'Nacht, Herstellerangabe prüfen'],
+  ['Kühlschrank, Kompressor taktet', '40–80 W im Mittel', '24', '1.000–1.900 Wh', 'Anlaufstrom beachten'],
+  ['Heizungspumpe und Brennersteuerung', 'oft 50–150 W', '12', '600–1.800 Wh', 'Typenschild prüfen'],
+];
+const laufzeiten = [
+  ['256 Wh', 'ca. 14 Std.', 'ca. 13', 'ca. 3,5 Std.', 'ca. 2,5 Std.'],
+  ['768 Wh', 'ca. 41 Std.', 'ca. 40', 'ca. 10 Std.', 'ca. 8 Std.'],
+  ['1.024 Wh', 'ca. 55 Std.', 'ca. 54', 'ca. 13,5 Std.', 'ca. 10 Std.'],
+];
+const faq = [
+  { q: 'Wie groß muss eine Powerstation für einen Stromausfall sein?', a: 'Für Router, zwei Handys und Licht über einen Tag reichen etwa 300 bis 500 Wh. Wenn Sie ein CPAP-Gerät oder Laptop dazunehmen, planen Sie 700 bis 1.000 Wh ein. Wer einen Kühlschrank im Intervall und die Heizungspumpe betreiben will, kommt auf 1.000 Wh und mehr. Rechnen Sie Ihre Geräte im <a href="/rechner/powerstation-rechner/">Powerstation-Rechner</a> durch.' },
+  { q: 'LiFePO4 oder Li-ion: Was ist besser für den Notfall?', a: 'LiFePO4 (LFP) hält laut Herstellern mehrere tausend Ladezyklen und gilt als thermisch stabiler. Li-ion (NMC) ist leichter und kompakter, altert aber früher. Für eine Notstromreserve, die selten genutzt wird und lange lagert, ist LiFePO4 die sicherere Wahl.' },
+  { q: 'Kann ich einen Kühlschrank mit einer Powerstation betreiben?', a: 'Ja, wenn die Dauerleistung und besonders die Spitzenleistung für den Anlaufstrom des Kompressors ausreichen. Ein Kühlschrank braucht im Mittel grob 40 bis 80 Watt, beim Anlaufen mehrere hundert. Er läuft nicht dauernd, die Kapazität reicht dann länger. Tür geschlossen halten, siehe <a href="/notfall/stromausfall/kuehlschrank-gefriertruhe/">Kühlschrank bei Stromausfall</a>.' },
+  { q: 'Kann ich ein CPAP-Gerät oder medizinische Geräte betreiben?', a: 'Viele CPAP-Geräte laufen mit rund 30 bis 60 Watt, mit Heizbefeuchter deutlich mehr. Prüfen Sie Typenschild und Herstellerangaben, und sprechen Sie bei lebenswichtigen Geräten mit Ihrem Arzt oder dem Gerätelieferanten über eine Notstrom-Lösung. Eine Powerstation ist dafür kein zertifizierter Ersatz einer medizinischen USV.' },
+  { q: 'Wie lade ich die Powerstation bei Stromausfall nach?', a: 'Über Solarpanels, über das Auto (12-V-Anschluss) oder, sobald der Strom zurück ist, am Netz. Solarladen im Winter liefert deutlich weniger Energie, rechnen Sie nur mit einem Bruchteil der Nennleistung. Ein Teil der Powerstationen nimmt Panels bis zu einer bestimmten Eingangsleistung, prüfen Sie die Herstellerangabe.' },
+  { q: 'Wie lagere ich eine Powerstation richtig?', a: 'Kühl und trocken, möglichst mit etwa 50 bis 80 Prozent Ladung. Laden Sie sie alle paar Monate nach, damit der Akku nicht tiefentlädt. Lagern Sie sie nicht in der Nähe von Wärmequellen oder im Auto bei Hitze.' },
+  { q: 'Reicht eine Powerbank für den Stromausfall?', a: 'Für Handys, Taschenlampen und Router mit USB-Eingang ja. Eine 20.000-mAh-Powerbank lädt ein Smartphone mehrmals. Für Laptop, Kühlschrank oder CPAP ist eine Powerstation mit Steckdose sinnvoller. Mehr dazu auf der Seite <a href="/ausruestung/powerbank/">Powerbank</a>.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, datePublished: '2026-12-11', dateModified: '2026-12-17', inLanguage: 'de-DE', author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }, mainEntityOfPage: URL_ },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) },
+];
+---
+<Base type="article" title="Powerstation bei Stromausfall: Welche Größe? Kaufberatung" description={desc} crumbs={crumbs} schema={schema} image="/og/notfall-stromausfall.png">
+  <section class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="zap-off" size={16} /> Stromausfall</p>
+    <h1>Powerstation bei Stromausfall: Welche Größe brauchen Sie wirklich?</h1>
+    <p class="lead">Powerstationen gibt es von 250 bis weit über 2.000 Wattstunden. Mehr Kapazität ist nicht automatisch besser: Sie ist schwerer und teurer. Dieser Ratgeber zeigt, wie Sie den Bedarf Ihres Haushalts in Wattstunden berechnen, was LiFePO4 bringt und welche Modelle bei Amazon.de zum Zeitpunkt der Recherche lieferbar waren.</p>
+    <Callout tone="success" title="Die Kurzantwort">
+      <ul>
+        <li><strong>ca. 250–500 Wh:</strong> Router, Handys, Licht, Laptop über ein bis zwei Tage.</li>
+        <li><strong>ca. 700–1.000 Wh:</strong> zusätzlich CPAP-Gerät, Heizungspumpe oder Kühlschrank im Intervall.</li>
+        <li><strong>über 1.000 Wh:</strong> mehrere Tage mit Kühlschrank und mehr, dafür schwer und teuer.</li>
+        <li>Wichtig: Dauerleistung <em>und</em> Spitzenleistung müssen zu Ihren Geräten passen.</li>
+      </ul>
+    </Callout>
+    <div class="prose">
+      <h2 id="rechnen">So rechnen Sie Ihren Bedarf in Wh</h2>
+      <p>Die Formel ist einfach: <strong>Leistung (W) × Stunden = Energie (Wh)</strong>. Addieren Sie alle Geräte, die Sie während eines Ausfalls wirklich brauchen. Rechnen Sie 15 bis 20 Prozent Verluste durch Wechselrichter und Akku hinzu und planen Sie so, dass Sie die Powerstation nicht auf null entladen müssen.</p>
+      <table>
+        <thead><tr><th>Gerät</th><th>Leistung (typisch)</th><th>Std. pro Tag</th><th>Energie pro Tag</th><th>Hinweis</th></tr></thead>
+        <tbody>{verbrauch.map(([a, b, c, d, e]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>)}</tbody>
+      </table>
+      <p>Die Werte sind typische Spannen für deutsche Haushalte. Ihre Geräte können anders liegen: Das Typenschild oder ein einfaches Strommessgerät zeigt die echten Zahlen. Wer es genau wissen will, nutzt den <a href="/rechner/powerstation-rechner/">Powerstation-Rechner</a>.</p>
+
+      <h2 id="beispiele">Beispiele: Drei typische Haushalte</h2>
+      <ul>
+        <li><strong>Minimal (ca. 300 Wh pro Tag):</strong> Router 12 Stunden (ca. 150 Wh), zwei Handys (50 Wh), LED-Licht (80 Wh). Das schafft eine kleine Powerstation von rund 250 bis 300 Wh gerade so, deshalb besser täglich nachladen.</li>
+        <li><strong>Homeoffice oder CPAP (ca. 600–800 Wh pro Tag):</strong> Router, Laptop, Handys, Licht, CPAP-Gerät in der Nacht. Eine Powerstation mit 768 Wh reicht für einen Tag, mit Solar oder Auto-Nachladung länger.</li>
+        <li><strong>Familie mit Kühlschrank und Heizungspumpe (ca. 1.500–2.500 Wh pro Tag):</strong> Hier sind 1.000 Wh nur eine Überbrückung. Planen Sie zusätzlich Solar oder ein Auto-Ladekabel ein.</li>
+      </ul>
+
+      <h2 id="laufzeit">Laufzeit-Tabelle: Wie lange hält welche Größe?</h2>
+      <table>
+        <thead><tr><th>Kapazität</th><th>Router (15 W)</th><th>Handy-Ladungen (je ca. 15 Wh)</th><th>Kühlschrank (60 W)</th><th>Heizungspumpe (80 W)</th></tr></thead>
+        <tbody>{laufzeiten.map(([a, b, c, d, e]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>)}</tbody>
+      </table>
+      <p>Die Werte gehen von rund 80 Prozent nutzbarer Energie aus (nominelle Kapazität × 0,8 ÷ Leistung) und sind Richtwerte. Ihre echte Laufzeit hängt von Geräten, Temperatur und Alter des Akkus ab. Bei Kälte sinkt die nutzbare Kapazität einiger Akkus.</p>
+
+      <h2 id="leistung">Dauerleistung und Spitzenleistung</h2>
+      <p>Neben der Kapazität zählt die Leistung. Die Dauerleistung (W) gibt an, wie viele Geräte gleichzeitig laufen. Die Spitzenleistung benötigen Geräte mit Motor, wie Kühlschrank oder Pumpe, kurz beim Anlaufen. Wasserkocher, Heizlüfter und Toaster brauchen 1.500 bis 2.000 Watt und leeren die Akkus in Minuten. Sie sind kein Anwendungsfall für eine Powerstation im Stromausfall.</p>
+
+      <h2 id="lfp">LiFePO4 oder Li-ion: Die Zellchemie</h2>
+      <table>
+        <thead><tr><th>Eigenschaft</th><th>LiFePO4 (LFP)</th><th>Li-ion (NMC)</th></tr></thead>
+        <tbody>
+          <tr><td>Ladezyklen</td><td>laut Hersteller meist mehrere tausend</td><td>meist einige hundert bis 1.000+</td></tr>
+          <tr><td>Gewicht</td><td>etwas schwerer</td><td>leichter</td></tr>
+          <tr><td>Thermische Stabilität</td><td>sehr gut</td><td>gut, aber empfindlicher</td></tr>
+          <tr><td>Lagerung</td><td>auch über lange Zeit unkritisch</td><td>Selbstentladung beachten</td></tr>
+        </tbody>
+      </table>
+      <p>Für die Notfallvorsorge, bei der das Gerät oft jahrelang in der Ecke liegt, ist LiFePO4 die bessere Wahl. Alle hier gezeigten Modelle nutzen laut Herstellerangabe LiFePO4-Zellen.</p>
+
+      <h2 id="solar">Solar-Laden bei Stromausfall</h2>
+      <p>Solarpanels verlängern die Laufzeit, wenn der Ausfall mehrere Tage dauert. Im Winter liefert ein Panel an einem trüben Tag nur einen Bruchteil der Nennleistung. Rechnen Sie deshalb eher mit 10 bis 30 Prozent. Prüfen Sie, ob die Powerstation Panels mit der passenden Spannung und Leistung annimmt, und lassen Sie die Panels nie ohne Aufsicht auf dem Balkon liegen. Eine Alternative ist die Ladung über den 12-V-Anschluss im Auto, solange Sie das Fahrzeug im Freien laufen lassen.</p>
+      <Callout tone="danger" title="Nie im Haus laufen lassen">
+        <p>Der Motor eines Autos oder Stromerzeugers darf nie in Garage, Keller oder Wohnung laufen. Kohlenmonoxid ist lebensgefährlich. Wer mit Benzin oder Gas Strom erzeugt, braucht einen <a href="/ausruestung/co-melder/">CO-Melder</a> und viel Frischluft.</p>
+      </Callout>
+
+      <h2 id="empfehlungen">Drei Powerstationen im Vergleich</h2>
+      <p>Alle drei Modelle waren bei der Recherche am 11.12.2026 auf Amazon.de verfügbar. Die Angaben stammen von den Herstellern und Produktseiten. Preise nennen wir nicht, weil sie sich laufend ändern.</p>
+      <table>
+        <thead><tr><th>Modell</th><th>Kapazität</th><th>AC-Leistung</th><th>Für wen</th></tr></thead>
+        <tbody>
+          <tr><td>Jackery Explorer 240 v2</td><td>256 Wh</td><td>300 W</td><td>Router, Handys, Licht</td></tr>
+          <tr><td>EcoFlow RIVER 2 Pro</td><td>768 Wh</td><td>3 × 800 W</td><td>Homeoffice, CPAP, mehrere Tage mit Solar</td></tr>
+          <tr><td>EcoFlow DELTA 3 Plus</td><td>1.024 Wh</td><td>1.800 W (Spitze 3.600 W)</td><td>Kühlschrank, Heizungspumpe, Familien</td></tr>
+        </tbody>
+      </table>
+      <AffiliateNote />
+      <ProductBox id="jackery-explorer-240-v2-de" />
+      <ProductBox id="ecoflow-river-2-pro-asin-de" />
+      <ProductBox id="ecoflow-delta-3-plus-asin-de" />
+      <p>Mehr Modelle, darunter Bluetti und Anker, stellen wir auf der Seite <a href="/ausruestung/powerstation/">Powerstation für den Stromausfall</a> vor.</p>
+
+      <h2 id="powerbank">Und die Powerbank?</h2>
+      <p>Eine Powerbank ist leichter und billiger. Für Handys, Router mit USB-Eingang und Taschenlampen reicht sie. Eine bewährte Basis ist die Anker Zolo mit 20.000 mAh, die Sie als Zweitreserve im Notfallrucksack lassen können.</p>
+      <ProductBox id="anker-zolo-20000-45w-de" compact />
+
+      <h2 id="lesen-ohne-netz">Wissen im Blackout: Was Sie lesen können</h2>
+      <p>Strom allein reicht nicht, wenn Karten, Anleitungen und Dokumente im Netz liegen. Wie Sie dafür eine Wissens-SSD aufbauen und mit einer kleinen Powerstation oder Powerbank lesen, steht im Prepper-Level-Ratgeber <a href="/notfall/stromausfall/offline-notfall-festplatte/">Offline-Notfall-Festplatte</a>.</p>
+
+      <h2 id="sicherheit">Sicherheit und Pflege</h2>
+      <ul>
+        <li>Nur in trockenen, belüfteten Räumen laden und nutzen. Nicht abdecken.</li>
+        <li>Keine Verlängerungskabel mit Mehrfachsteckdosen überlasten.</li>
+        <li>Nicht ins Hausnetz einspeisen. Verbraucher stecken Sie direkt an die Powerstation.</li>
+        <li>Alle drei bis sechs Monate nachladen und den Akku prüfen.</li>
+        <li>Bei Beschädigung, Aufblähen oder Geruch nicht mehr verwenden und den Hersteller kontaktieren.</li>
+      </ul>
+      <p>Wie Sie warm bleiben, wenn der Strom im Winter ausfällt, lesen Sie im Ratgeber <a href="/notfall/stromausfall/heizen-ohne-strom-winter/">Heizen ohne Strom im Winter</a>. Den Gesamtüberblick finden Sie im <a href="/notfall/stromausfall/">Stromausfall-Ratgeber</a>, den passenden Vorrat im Ratgeber <a href="/notvorrat/6-monate-vorrat-konserven/">Notvorrat für 6 Monate mit Konserven</a>.</p>
+    </div>
+    <KitFotos />
+    <Faq items={faq} />
+    <Sources items={[
+      { nombre: 'BBK: Vorsorge und Handeln bei Stromausfall', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Stromausfall/stromausfall_node.html' },
+      { nombre: 'Verbraucherzentrale: Was tun bei Stromausfall?', url: 'https://www.verbraucherzentrale.de/energie/strom-sparen/was-tun-bei-stromausfall-gut-vorbereitet-und-richtig-handeln-116320' },
+      { nombre: 'Herstellerangaben und Amazon.de-Produktseiten (Jackery Explorer 240 v2, EcoFlow RIVER 2 Pro, DELTA 3 Plus), abgerufen am 17.12.2026', url: 'https://www.amazon.de/dp/B0BFQD5RMJ' },
+    ]} updated={new Date('2026-12-17')} />
+  </section>
+</Base>

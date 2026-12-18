@@ -1,0 +1,419 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Icon from '../../../components/Icon.astro';
+import Sources from '../../../components/Sources.astro';
+import Faq from '../../../components/Faq.astro';
+import LinkBox from '../../../components/LinkBox.astro';
+import { AFFILIATE } from '../../../data/site';
+import { CATS, LEVELS, DEFAULT_STATE, rows, renderRows, summarize } from '../../../lib/rechner';
+
+const crumbs = [{ name: 'Notvorrat-Rechner', href: '/rechner/notvorrat-rechner/' }];
+const st = DEFAULT_STATE;
+const rs = rows(st);
+const sum = summarize(st, rs);
+const nf = (n: number) => n.toLocaleString('de-DE');
+const faq = [
+  { q: 'Wie viel Notvorrat empfiehlt das BBK?', a: 'Das BBK empfiehlt einen Vorrat für 10 Tage: pro Person und Tag 2 Liter Wasser (1,5 Liter zum Trinken, 0,5 Liter zum Kochen) und Lebensmittel nach der BLE-Vorratstabelle, rund 2.200 kcal. Für eine Person und 10 Tage sind das 20 Liter und etwa 13,8 kg Lebensmittel.' },
+  { q: 'Was bedeuten die drei Level?', a: '<strong>72 Stunden</strong> ist das Minimum und deckt Wasser, Essen, Licht, Radio und Hausapotheke für 3 Tage. <strong>Fortgeschritten</strong> folgt dem BBK mit 10 Tagen und ergänzt Notfallrucksack, Kochen ohne Strom und Wasseraufbereitung. <strong>Prepper</strong> plant 14 Tage und mehr mit Redundanz, Powerstation mit Solar, Funk und Langzeitnahrung.' },
+  { q: 'Wie rechnet der Rechner Kinder, Babys und Tiere?', a: 'Kinder werden beim Essen mit 70 Prozent eines Erwachsenen gerechnet und beim Wasser wie Erwachsene (2 Liter pro Tag). Babys bekommen eigene Posten wie Anfangsnahrung, Windeln und Feuchttücher. Für Tiere rechnet er als Richtwert 1 Liter Wasser und 300 g Futter pro Hund sowie 0,25 Liter Wasser und 100 g Futter pro Katze und Tag.' },
+  { q: 'Sind die Amazon-Links Werbung?', a: 'Ja. Links mit dem Hinweis „Werbelink*“ führen zu einer Suche auf amazon.de. Wenn Sie dort kaufen, erhalten wir eine kleine Provision, für Sie ändert sich der Preis nicht. ' + AFFILIATE.amazonDisclosure + ' Sie können alles genauso im Supermarkt kaufen: Die Mengen gelten unabhängig vom Händler.' },
+  { q: 'Wo werden meine Angaben gespeichert?', a: 'Nur in Ihrem Browser (localStorage). Der Rechner sendet nichts an einen Server. Mit „Zurücksetzen“ löschen Sie alles. Ihr Haken-Stand bleibt beim nächsten Besuch erhalten.' },
+  { q: 'Kann ich die Liste ausdrucken oder als PDF speichern?', a: 'Ja: „Drucken / PDF“ öffnet die Druckansicht Ihres Browsers; dort können Sie „Als PDF speichern“ wählen. Mit „Liste kopieren“ übernehmen Sie sie in Notizen oder eine Nachricht.' },
+  { q: 'Sollte ich alles auf einmal kaufen?', a: 'Nein. Kaufen Sie bei jedem Einkauf ein paar Teile mehr. Beginnen Sie mit Wasser und den haltbaren Lebensmitteln, die Sie ohnehin essen, dann Licht und Radio, danach den Rest. Den Rest der Level-Liste planen Sie über Monate.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Notvorrat-Rechner', url: 'https://zufluchtmodus.de/rechner/notvorrat-rechner/', applicationCategory: 'LifestyleApplication', operatingSystem: 'Alle', inLanguage: 'de', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, description: 'Berechnet den persönlichen Notvorrat nach BBK-Empfehlung: Einkaufsliste mit Mengen für Wasser, Lebensmittel, Hygiene, Erste Hilfe, Licht, Energie, Radio und mehr.' },
+];
+const stepper = (id: string, label: string, hint: string, min: number, max: number, val: number, icon: string) => ({ id, label, hint, min, max, val, icon });
+const steppers = [
+  stepper('A', 'Erwachsene', 'ab 14 Jahren', 0, 20, st.A, 'user'),
+  stepper('K', 'Kinder', '1 bis 13 Jahre', 0, 20, st.K, 'users'),
+  stepper('B', 'Babys', 'unter 1 Jahr', 0, 5, st.B, 'baby'),
+  stepper('H', 'Hunde', 'mittelgroß', 0, 10, st.H, 'dog'),
+  stepper('C', 'Katzen', 'Hauskatze', 0, 10, st.C, 'cat'),
+];
+---
+<Base title="Notvorrat-Rechner: Ihre Einkaufsliste nach BBK-Empfehlung" description="Der Notvorrat-Rechner erstellt Ihre persönliche Einkaufsliste: Wasser, Lebensmittel, Hygiene, Erste Hilfe, Licht, Energie, Radio und mehr, nach BBK-Empfehlung für 72 Stunden, 10 Tage oder Prepper-Level. Mit Abhaken, Drucken und Liste kopieren." image="/og/notvorrat-rechner.png" crumbs={crumbs} schema={schema}>
+  <section class="container container--wide rz-wrap">
+    <Breadcrumbs items={crumbs} />
+    <header class="rz-hero">
+      <p class="eyebrow"><Icon name="calculator" size={16} /> Das Werkzeug</p>
+      <h1>Notvorrat-Rechner: Ihre persönliche Einkaufsliste</h1>
+      <p class="lead">Tragen Sie ein, wer im Haushalt lebt, wie viele Tage Sie überbrücken wollen und welches Level Sie anstreben. Sie erhalten eine vollständige Liste mit Mengen nach BBK-Empfehlung: Wasser, Essen, Hygiene, Erste Hilfe, Licht, Strom, Radio, Küche und Dokumente.</p>
+      <ul class="rz-bullets"><li><Icon name="check" size={16} /> Mengen nach BBK und BLE</li><li><Icon name="check" size={16} /> Abhaken, was Sie schon haben</li><li><Icon name="check" size={16} /> Drucken, als PDF speichern oder kopieren</li><li><Icon name="check" size={16} /> Bleibt in Ihrem Browser gespeichert</li></ul>
+    </header>
+
+    <div class="rz-form" id="rz-form" role="group" aria-label="Haushalt und Level">
+      <div class="rz-steppers">
+        {steppers.map((s) => (
+          <div class="rz-step">
+            <label for={`rz-${s.id}`}><Icon name={s.icon} size={18} /> {s.label}{s.hint && <small>{s.hint}</small>}</label>
+            <div class="rz-ctl">
+              <button type="button" class="rz-b" data-step={s.id} data-d="-1" aria-label={`${s.label} verringern`}>−</button>
+              <input id={`rz-${s.id}`} type="number" inputmode="numeric" min={s.min} max={s.max} value={s.val} data-f={s.id} />
+              <button type="button" class="rz-b" data-step={s.id} data-d="1" aria-label={`${s.label} erhöhen`}>+</button>
+            </div>
+          </div>
+        ))}
+        <div class="rz-step rz-step--days">
+          <label for="rz-D"><Icon name="calendar-days" size={18} /> Tage<small>Selbstversorgung</small></label>
+          <div class="rz-ctl">
+            <button type="button" class="rz-b" data-step="D" data-d="-1" aria-label="Tage verringern">−</button>
+            <input id="rz-D" type="number" inputmode="numeric" min="1" max="90" value={st.D} data-f="D" />
+            <button type="button" class="rz-b" data-step="D" data-d="1" aria-label="Tage erhöhen">+</button>
+          </div>
+          <div class="rz-presets" aria-label="Schnellauswahl Tage">
+            {[3, 7, 10, 14, 28].map((d) => <button type="button" class="rz-chip" data-days={d}>{d}</button>)}
+          </div>
+        </div>
+      </div>
+      <fieldset class="rz-levels">
+        <legend>Level</legend>
+        {LEVELS.map((l) => (
+          <label class="rz-lv">
+            <input type="radio" name="rz-level" value={l.id} checked={l.id === st.lv} />
+            <span class="rz-lv__c"><strong>{l.name}</strong><em>{l.short}</em><small>{l.desc}</small></span>
+          </label>
+        ))}
+      </fieldset>
+    </div>
+
+    <div class="rz-sum" aria-live="polite">
+      <div><Icon name="droplets" size={22} /><strong id="rz-s-water">{nf(sum.water)}</strong><span>Liter Wasser</span></div>
+      <div><Icon name="flame" size={22} /><strong id="rz-s-kcal">{nf(sum.kcal)}</strong><span>kcal Energie</span></div>
+      <div><Icon name="weight" size={22} /><strong id="rz-s-kg">{nf(sum.kg)}</strong><span>kg Vorrat (Schätzung)</span></div>
+      <div><Icon name="package-check" size={22} /><strong id="rz-s-items">{sum.items}</strong><span>Posten auf der Liste</span></div>
+    </div>
+
+    <div class="rz-bar" role="toolbar" aria-label="Aktionen">
+      <div class="rz-prog"><span id="rz-prog-t">0 von {rs.length} erledigt</span><progress id="rz-prog" max={rs.length} value="0"></progress></div>
+      <div class="rz-actions">
+        <button type="button" class="btn btn--primary btn--sm" id="rz-print"><Icon name="printer" size={16} /> Drucken / PDF</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="rz-copy"><Icon name="copy" size={16} /> Liste kopieren</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="rz-share"><Icon name="link" size={16} /> Link kopieren</button>
+        <label class="rz-toggle"><input type="checkbox" id="rz-hide" /> Erledigtes ausblenden</label>
+        <button type="button" class="rz-reset" id="rz-reset">Zurücksetzen</button>
+      </div>
+      <p class="rz-status" id="rz-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <nav class="rz-jump" aria-label="Kategorien">
+      {CATS.map((c) => <a href={`#cat-${c.id}`} data-jump={c.id}><Icon name={c.icon} size={15} /> {c.name}</a>)}
+    </nav>
+
+    <p class="rz-disc"><Icon name="info" size={16} /> <span><strong>Werbung:</strong> Links mit „Werbelink*“ sind Affiliate-Links zu amazon.de-Suchergebnissen. {AFFILIATE.amazonDisclosure} <a href="/affiliate-hinweis/">Mehr dazu</a>. Die Mengen gelten unabhängig vom Händler.</span></p>
+
+    <div class="rz-printhead" aria-hidden="true">
+      <strong>Notvorrat-Einkaufsliste</strong> · Zufluchtmodus · zufluchtmodus.de
+      <div id="rz-printmeta"></div>
+    </div>
+
+    <div class="rz-list" id="rz-list">
+      {CATS.map((c) => {
+        const html = renderRows(rs, c.id);
+        return (
+          <section class="rz-cat" id={`cat-${c.id}`} data-cat={c.id} hidden={!html}>
+            <h2><Icon name={c.icon} size={22} /> {c.name} <span class="rz-count" data-count={c.id}></span></h2>
+            <p class="rz-blurb">{c.blurb}</p>
+            <ul class="rz-ul" data-ul={c.id} set:html={html}></ul>
+          </section>
+        );
+      })}
+    </div>
+
+    <noscript><p class="rz-noscript">Ohne JavaScript sehen Sie hier die Beispielliste für 2 Erwachsene, 1 Kind, 10 Tage, Level „Fortgeschritten“. Aktivieren Sie JavaScript, um Ihre eigene Liste zu berechnen.</p></noscript>
+
+    <div class="rz-next">
+      <h2>Weiter lesen</h2>
+      <div class="rz-cards">
+        <a href="/downloads/notvorrat-checkliste/"><Icon name="file-down" size={20} /><strong>Notvorrat-Checkliste (PDF)</strong><span>Zwei A4-Seiten zum Ausdrucken und Abhaken, nach BBK.</span></a>
+        <a href="/notvorrat/"><Icon name="list-checks" size={20} /><strong>Notvorrat-Liste (BBK)</strong><span>Die ausführliche Liste mit Erklärungen und Tipps aus Aldi, Lidl, dm und Rossmann.</span></a>
+        <a href="/notfall/stromausfall/"><Icon name="plug-zap" size={20} /><strong>Playbook Stromausfall</strong><span>Was Sie in den ersten Minuten, Stunden und Tagen tun.</span></a>
+        <a href="/vorsorge/wasser/"><Icon name="droplets" size={20} /><strong>Trinkwasser lagern</strong><span>Kanister, Austausch, Abkochen und Filter.</span></a>
+        <a href="/vorsorge/notfallrucksack/"><Icon name="backpack" size={20} /><strong>Notfallrucksack packen</strong><span>Wenn Sie in 10 Minuten los müssen.</span></a>
+        <a href="/warn-apps/"><Icon name="bell-ring" size={20} /><strong>Warn-Apps und Warntag</strong><span>NINA, Katwarn, Cell Broadcast und Sirenen.</span></a>
+        <a href="/rechner/powerstation-rechner/"><Icon name="battery-charging" size={20} /><strong>Powerstation-Rechner</strong><span>Wie groß muss der Akku sein?</span></a>
+      </div>
+    </div>
+
+    <div class="prose rz-prose">
+      <h2>So rechnet der Rechner</h2>
+      <ul>
+        <li><strong>Wasser:</strong> 2 Liter pro Person und Tag (1,5 L zum Trinken, 0,5 L zum Kochen), nach BBK. Ab Level „Fortgeschritten“ kommt Brauchwasser für Hygiene hinzu.</li>
+        <li><strong>Lebensmittel:</strong> BLE-Vorratstabelle für 10 Tage: 3,3 kg Getreideprodukte, 4,0 kg Gemüse und Hülsenfrüchte, 2,5 kg Obst und Nüsse, 2,5 kg Milch und Milchprodukte, 1,2 kg Fisch, Fleisch und Eier, 330 g Fette und Öle. Das sind rund 2.200 kcal pro Erwachsenem und Tag; Kinder rechnen wir mit 70 Prozent.</li>
+        <li><strong>Level:</strong> Jedes höhere Level enthält alle Posten der niedrigeren und fügt neue hinzu. Die Tageszahl stellt sich bei einem Levelwechsel auf 3, 10 oder 14 Tage, solange Sie sie nicht selbst geändert haben.</li>
+        <li><strong>Gerundet wird immer auf:</strong> Packungen, Dosen und Flaschen. Rechnen Sie bei Dosen und Gläsern mit gängigen Größen; die Zahl dient der Orientierung.</li>
+      </ul>
+      <p class="muted xs">Hinweis: Die Liste ersetzt keine individuelle Beratung. Bei Baby, Schwangerschaft, Allergien oder chronischer Erkrankung sprechen Sie Nahrung und Medikamente mit Ihrer Ärztin oder Ihrem Arzt ab. Richtwerte für Tiere sind Schätzungen; fragen Sie Ihre Tierärztin oder Ihren Tierarzt.</p>
+    </div>
+    <LinkBox url="https://zufluchtmodus.de/rechner/notvorrat-rechner/" title="Notvorrat-Rechner" note="Die gedruckte Liste und die fertige Notvorrat-Checkliste (PDF) dürfen Sie unverändert kopieren und verteilen, etwa im Verein oder in der Kita." text="Sie betreuen eine Website, einen Blog, eine Schul-, Kita-, Vereins- oder Gemeindeseite? Verlinken Sie den Rechner gern. Er ist kostenlos, ohne Anmeldung, speichert nichts auf einem Server und rechnet nach den Empfehlungen von BBK und BLE. Kopieren Sie dafür einfach diesen Code:" />
+    <Faq items={faq} />
+    <Sources items={[
+      { nombre: 'BBK: Notfallvorsorge – Essen und Trinken bevorraten', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/Bevorraten/bevorraten.html' },
+      { nombre: 'BBK: Vorsorge für den Stromausfall', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Stromausfall/stromausfall_node.html' },
+      { nombre: 'BLE: Vorratskalkulator (ernaehrungsvorsorge.de)', url: 'https://www.ernaehrungsvorsorge.de/' },
+    ]} updated={new Date('2026-11-24')} />
+  </section>
+</Base>
+
+<script>
+  import { CATS, DEFAULT_STATE, LEVELS, rows, renderRows, summarize, toText } from '../../../lib/rechner';
+  import type { State, Level } from '../../../lib/rechner';
+  const KEY = 'zm-rechner-v1';
+  type Saved = { s: State; checked: Record<string, boolean>; hide: boolean; dTouched: boolean };
+  let st: State = { ...DEFAULT_STATE };
+  let checked: Record<string, boolean> = {};
+  let hide = false;
+  let dTouched = false;
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const nf = (n: number) => n.toLocaleString('de-DE');
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, Math.round(v) || 0));
+  const LIM: Record<string, [number, number]> = { A: [0, 20], K: [0, 20], B: [0, 5], H: [0, 10], C: [0, 10], D: [1, 90] };
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const d = JSON.parse(raw) as Saved;
+        st = { ...DEFAULT_STATE, ...d.s };
+        checked = d.checked || {};
+        hide = !!d.hide;
+        dTouched = !!d.dTouched;
+      }
+    } catch {}
+    const q = new URLSearchParams(location.search);
+    if (['a', 'k', 'b', 'h', 'c', 'd', 'l'].some((k) => q.has(k))) {
+      const g = (k: string, def: number, k2: string) => (q.has(k) ? clamp(Number(q.get(k)), LIM[k2][0], LIM[k2][1]) : def);
+      st.A = g('a', st.A, 'A'); st.K = g('k', st.K, 'K'); st.B = g('b', st.B, 'B');
+      st.H = g('h', st.H, 'H'); st.C = g('c', st.C, 'C'); st.D = g('d', st.D, 'D');
+      const l = Number(q.get('l'));
+      if (l === 1 || l === 2 || l === 3) st.lv = l as Level;
+      if (q.has('d')) dTouched = true;
+    }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ s: st, checked, hide, dTouched } satisfies Saved)); } catch {}
+  }
+  function flash(msg: string) {
+    const el = $('rz-status'); el.textContent = msg;
+    clearTimeout((flash as any).t); (flash as any).t = setTimeout(() => { el.textContent = ''; }, 3500);
+  }
+  function syncInputs() {
+    (Object.keys(LIM) as (keyof State)[]).forEach((k) => { const i = document.querySelector<HTMLInputElement>(`[data-f="${k}"]`); if (i) i.value = String(st[k]); });
+    document.querySelectorAll<HTMLInputElement>('input[name="rz-level"]').forEach((r) => { r.checked = Number(r.value) === st.lv; });
+    document.querySelectorAll<HTMLElement>('[data-days]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.days) === st.D)));
+    ($('rz-hide') as HTMLInputElement).checked = hide;
+    $('rz-list').classList.toggle('hide-done', hide);
+  }
+  let rs = rows(st);
+  function progress() {
+    const total = rs.length;
+    const done = rs.filter((r) => checked[r.item.id]).length;
+    $('rz-prog-t').textContent = `${done} von ${total} erledigt`;
+    const p = $('rz-prog') as HTMLProgressElement; p.max = total; p.value = done;
+    for (const c of CATS) {
+      const list = rs.filter((r) => r.item.cat === c.id);
+      const d = list.filter((r) => checked[r.item.id]).length;
+      const el = document.querySelector<HTMLElement>(`[data-count="${c.id}"]`);
+      if (el) el.textContent = list.length ? `${d}/${list.length}` : '';
+    }
+  }
+  function render() {
+    rs = rows(st);
+    const sum = summarize(st, rs);
+    $('rz-s-water').textContent = nf(sum.water);
+    $('rz-s-kcal').textContent = nf(sum.kcal);
+    $('rz-s-kg').textContent = nf(sum.kg);
+    $('rz-s-items').textContent = String(sum.items);
+    for (const c of CATS) {
+      const html = renderRows(rs, c.id, checked);
+      const sec = document.querySelector<HTMLElement>(`[data-cat="${c.id}"]`)!;
+      sec.hidden = !html;
+      sec.querySelector('ul')!.innerHTML = html;
+      document.querySelector<HTMLElement>(`[data-jump="${c.id}"]`)!.hidden = !html;
+    }
+    const lv = LEVELS.find((l) => l.id === st.lv)!;
+    $('rz-printmeta').textContent = `${st.A} Erwachsene, ${st.K} Kinder, ${st.B} Babys, ${st.H} Hunde, ${st.C} Katzen · ${st.D} Tage · Level: ${lv.name} · Stand: ${new Date().toLocaleDateString('de-DE')}`;
+    syncInputs();
+    progress();
+    save();
+  }
+
+  load(); render();
+
+  const form = $('rz-form');
+  form.addEventListener('input', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.dataset.f) {
+      const k = t.dataset.f as 'A' | 'K' | 'B' | 'H' | 'C' | 'D';
+      if (t.value === '') return;
+      st[k] = clamp(Number(t.value), LIM[k][0], LIM[k][1]);
+      if (k === 'D') dTouched = true;
+      render();
+    }
+  });
+  form.addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.name === 'rz-level') {
+      st.lv = Number(t.value) as Level;
+      if (!dTouched) st.D = LEVELS.find((l) => l.id === st.lv)!.days;
+      render();
+    } else if (t.dataset.f) { syncInputs(); }
+  });
+  form.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest('button') as HTMLButtonElement | null;
+    if (!t) return;
+    if (t.dataset.step) {
+      const k = t.dataset.step as 'A' | 'K' | 'B' | 'H' | 'C' | 'D';
+      st[k] = clamp(st[k] + Number(t.dataset.d), LIM[k][0], LIM[k][1]);
+      if (k === 'D') dTouched = true;
+      render();
+    } else if (t.dataset.days) {
+      st.D = Number(t.dataset.days); dTouched = true; render();
+    }
+  });
+  $('rz-list').addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement;
+    const id = t.dataset.chk; if (!id) return;
+    if (t.checked) checked[id] = true; else delete checked[id];
+    t.closest('li')?.classList.toggle('is-done', t.checked);
+    progress(); save();
+  });
+  ($('rz-hide') as HTMLInputElement).addEventListener('change', (e) => { hide = (e.target as HTMLInputElement).checked; $('rz-list').classList.toggle('hide-done', hide); save(); });
+  $('rz-print').addEventListener('click', () => window.print());
+  $('rz-copy').addEventListener('click', async () => {
+    const text = toText(st, rs, checked);
+    try { await navigator.clipboard.writeText(text); flash('Liste kopiert.'); }
+    catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); flash('Liste kopiert.'); } catch { flash('Kopieren nicht möglich.'); } ta.remove(); }
+  });
+  $('rz-share').addEventListener('click', async () => {
+    const u = new URL(location.href); u.search = new URLSearchParams({ a: String(st.A), k: String(st.K), b: String(st.B), h: String(st.H), c: String(st.C), d: String(st.D), l: String(st.lv) }).toString();
+    try { await navigator.clipboard.writeText(u.toString()); flash('Link mit Ihren Angaben kopiert.'); } catch { flash(u.toString()); }
+  });
+  $('rz-reset').addEventListener('click', () => {
+    if (!confirm('Alle Angaben und Haken zurücksetzen?')) return;
+    st = { ...DEFAULT_STATE }; checked = {}; hide = false; dTouched = false;
+    try { localStorage.removeItem(KEY); } catch {}
+    history.replaceState(null, '', location.pathname);
+    render(); flash('Zurückgesetzt.');
+  });
+</script>
+
+<style is:global>
+  .rz-wrap{padding-bottom:var(--space-16)}
+  .rz-hero{margin-bottom:var(--space-6)}
+  .rz-hero h1{margin-bottom:var(--space-3)}
+  .rz-bullets{list-style:none;padding:0;margin:var(--space-4) 0 0;display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);font-size:var(--size-sm);color:var(--color-text-muted)}
+  .rz-bullets li{display:flex;align-items:center;gap:.4em}
+  .rz-bullets .icon{color:var(--color-secondary)}
+  .rz-form{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--shadow-sm)}
+  .rz-steppers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-4)}
+  .rz-step{display:flex;flex-direction:column;gap:.5em}
+  .rz-step label{font-weight:650;font-size:var(--size-sm);display:flex;flex-direction:column;gap:.1em;color:var(--color-heading)}
+  .rz-step label .icon{color:var(--color-secondary);margin-right:.3em}
+  .rz-step label small{font-weight:400;color:var(--color-text-muted);font-size:var(--size-xs)}
+  .rz-ctl{display:flex;align-items:stretch;border:1.5px solid var(--color-border-strong);border-radius:var(--radius-md);overflow:hidden;background:var(--color-bg)}
+  .rz-ctl input{width:100%;min-width:0;border:0;text-align:center;font:600 var(--size-lg)/1 var(--font-body);background:transparent;color:var(--color-text);padding:.55em 0;-moz-appearance:textfield}
+  .rz-ctl input::-webkit-outer-spin-button,.rz-ctl input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .rz-b{border:0;background:var(--color-bg-subtle);color:var(--color-heading);font:600 1.3rem/1 var(--font-body);width:44px;min-height:44px;cursor:pointer;touch-action:manipulation}
+  .rz-b:hover{background:var(--color-secondary-soft)}
+  .rz-b:active{transform:scale(.94)}
+  .rz-presets{display:flex;gap:.3em;flex-wrap:wrap}
+  .rz-chip{border:1px solid var(--color-border-strong);background:var(--color-bg);color:var(--color-text);border-radius:var(--radius-pill);padding:.25em .7em;font:600 var(--size-xs)/1.4 var(--font-body);cursor:pointer;min-height:28px}
+  .rz-chip[aria-pressed='true']{background:var(--color-primary);color:var(--color-on-primary);border-color:var(--color-primary)}
+  .rz-levels{border:0;margin:var(--space-6) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3)}
+  .rz-levels legend{font-weight:650;font-size:var(--size-sm);color:var(--color-heading);margin-bottom:var(--space-2);padding:0}
+  .rz-lv{position:relative;cursor:pointer;display:block}
+  .rz-lv input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+  .rz-lv__c{display:flex;flex-direction:column;gap:.15em;border:2px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4);height:100%;transition:border-color .15s,background .15s}
+  .rz-lv__c strong{font:700 var(--size-lg)/1.2 var(--font-heading);color:var(--color-heading)}
+  .rz-lv__c em{font-style:normal;font-size:var(--size-xs);text-transform:uppercase;letter-spacing:.06em;color:var(--color-secondary);font-weight:700}
+  .rz-lv__c small{color:var(--color-text-muted);font-size:var(--size-sm);line-height:1.4;margin-top:.3em}
+  .rz-lv input:checked + .rz-lv__c{border-color:var(--color-primary);background:var(--color-secondary-soft)}
+  .rz-lv input:focus-visible + .rz-lv__c{outline:3px solid var(--color-focus,var(--color-secondary));outline-offset:2px}
+  .rz-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-3);margin:var(--space-5) 0}
+  .rz-sum > div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.15em;padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-primary);color:var(--color-on-primary)}
+  .rz-sum strong{font:700 var(--size-2xl)/1.1 var(--font-heading)}
+  .rz-sum span{font-size:var(--size-xs);opacity:.85}
+  .rz-bar{position:sticky;top:var(--header-height);z-index:5;background:var(--color-bg);padding:var(--space-3) 0;border-bottom:1px solid var(--color-border);display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-5);align-items:center}
+  .rz-prog{display:flex;flex-direction:column;gap:.25em;min-width:180px;font-size:var(--size-sm);font-weight:600}
+  .rz-prog progress{width:100%;height:10px;accent-color:var(--color-primary)}
+  .rz-actions{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center;margin-left:auto}
+  .rz-toggle{display:flex;gap:.4em;align-items:center;font-size:var(--size-sm);cursor:pointer;padding:.4em .6em}
+  .rz-toggle input{width:18px;height:18px}
+  .rz-reset{background:none;border:0;color:var(--color-link);text-decoration:underline;cursor:pointer;font:inherit;font-size:var(--size-sm);padding:.4em .6em;min-height:36px}
+  .rz-status{flex-basis:100%;margin:0;min-height:1.2em;font-size:var(--size-sm);color:var(--color-secondary);font-weight:600}
+  .rz-jump{display:flex;gap:.4em;flex-wrap:wrap;margin:var(--space-4) 0}
+  .rz-jump a{display:inline-flex;align-items:center;gap:.4em;padding:.35em .8em;border-radius:var(--radius-pill);border:1px solid var(--color-border-strong);background:var(--color-surface);color:var(--color-text);text-decoration:none;font-size:var(--size-xs);font-weight:600}
+  .rz-jump a:hover{background:var(--color-secondary-soft)}
+  .rz-jump a[hidden]{display:none}
+  .rz-disc{display:flex;gap:.6em;align-items:flex-start;font-size:var(--size-sm);color:var(--color-text-muted);background:var(--color-bg-subtle);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);margin:var(--space-4) 0 var(--space-6);min-width:0;max-width:100%;box-sizing:border-box}
+  .rz-disc > span{flex:1;min-width:0;overflow-wrap:anywhere}
+  .rz-disc .icon{margin-top:.2em}
+  .rz-printhead{display:none}
+  .rz-cat{margin-bottom:var(--space-8)}
+  .rz-cat[hidden]{display:none}
+  .rz-cat h2{font-size:var(--size-2xl);display:flex;align-items:center;gap:.5em;margin-bottom:.2em}
+  .rz-cat h2 .icon{color:var(--color-secondary)}
+  .rz-count{font:600 var(--size-sm)/1 var(--font-body);color:var(--color-text-muted);background:var(--color-bg-subtle);padding:.3em .6em;border-radius:var(--radius-pill);margin-left:.4em}
+  .rz-blurb{color:var(--color-text-muted);font-size:var(--size-sm);margin-bottom:var(--space-3)}
+  .rz-ul{list-style:none;padding:0;margin:0;border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden;background:var(--color-surface)}
+  .rz-row{display:flex;gap:var(--space-4);align-items:center;justify-content:space-between;padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--color-border)}
+  .rz-row:last-child{border-bottom:0}
+  .rz-chk{display:flex;gap:var(--space-3);align-items:flex-start;cursor:pointer;flex:1;min-width:0}
+  .rz-chk input{position:absolute;opacity:0;width:1px;height:1px}
+  .rz-box{flex:none;width:26px;height:26px;border:2px solid var(--color-border-strong);border-radius:7px;background:var(--color-bg);display:grid;place-items:center;margin-top:1px;transition:background .12s,border-color .12s}
+  .rz-box::after{content:'';width:6px;height:12px;border:solid var(--color-on-primary);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);margin-top:-2px;transition:transform .12s}
+  .rz-chk input:checked + .rz-box{background:var(--color-primary);border-color:var(--color-primary)}
+  .rz-chk input:checked + .rz-box::after{transform:rotate(45deg) scale(1)}
+  .rz-chk input:focus-visible + .rz-box{outline:3px solid var(--color-secondary);outline-offset:2px}
+  .rz-txt{display:flex;flex-direction:column;gap:.15em;min-width:0}
+  .rz-name{font-weight:600;color:var(--color-heading)}
+  .rz-note{font-size:var(--size-sm);color:var(--color-text-muted);line-height:1.4}
+  .rz-row.is-done .rz-name{text-decoration:line-through;opacity:.55}
+  .rz-row.is-done .rz-note{opacity:.55}
+  .rz-side{display:flex;flex-direction:column;align-items:flex-end;gap:.4em;flex:none;min-width:0;max-width:100%;text-align:right}
+  .rz-qty{font:700 var(--size-base)/1.2 var(--font-heading);color:var(--color-primary);background:var(--color-secondary-soft);padding:.3em .7em;border-radius:var(--radius-pill);white-space:normal;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+  .rz-buy{font-size:var(--size-xs);font-weight:600;text-decoration:none;color:var(--color-link);display:inline-flex;flex-wrap:wrap;gap:.5em;align-items:center;white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0;box-sizing:border-box}
+  .rz-buy:hover{text-decoration:underline}
+  .rz-ad{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-muted);border:1px solid var(--color-border-strong);padding:.05em .4em;border-radius:4px}
+  .rz-buy--int::after{content:' →'}
+  .hide-done .is-done{display:none}
+  .rz-next{margin-top:var(--space-12)}
+  .rz-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)}
+  .rz-cards a{display:flex;flex-direction:column;gap:.3em;padding:var(--space-5);border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface);text-decoration:none;color:var(--color-text)}
+  .rz-cards a:hover{border-color:var(--color-secondary);box-shadow:var(--shadow-md)}
+  .rz-cards .icon{color:var(--color-secondary)}
+  .rz-cards strong{color:var(--color-heading)}
+  .rz-cards span{font-size:var(--size-sm);color:var(--color-text-muted)}
+  .rz-prose{margin-top:var(--space-10)}
+  .rz-noscript{padding:var(--space-4);background:var(--color-bg-subtle);border-radius:var(--radius-md)}
+  @media (max-width:1000px){.rz-steppers{grid-template-columns:repeat(3,1fr)}.rz-sum{grid-template-columns:repeat(2,1fr)}.rz-cards{grid-template-columns:1fr 1fr}}
+  @media (max-width:700px){
+    .rz-levels{grid-template-columns:1fr}.rz-form{padding:var(--space-4)}.rz-steppers{grid-template-columns:repeat(2,1fr)}
+    .rz-row{flex-direction:column;align-items:stretch;gap:var(--space-2);min-width:0;max-width:100%;box-sizing:border-box}.rz-side{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;text-align:left;padding-left:calc(26px + var(--space-3));min-width:0;max-width:100%}
+    .rz-cards{grid-template-columns:1fr}.rz-bar{position:static}.rz-actions{margin-left:0}
+  }
+  @media print{
+    header.site,footer.site,.nav--drawer,#cookie-banner,.cookie-banner,.skip,.crumbs,.rz-hero,.rz-form,.rz-sum,.rz-bar,.rz-jump,.rz-next,.rz-prose,.faq,.sources,.rz-buy,.rz-count,.rz-noscript,.rz-disc{display:none!important}
+    body{background:#fff!important;color:#000!important;font-size:10.5pt}
+    .container{max-width:none;padding:0}
+    .rz-printhead{display:block;font-size:11pt;margin-bottom:8pt;border-bottom:1pt solid #000;padding-bottom:6pt}
+    .rz-cat{break-inside:avoid-page;margin-bottom:10pt}
+    .rz-cat h2{font-size:13pt;margin:0 0 3pt}
+    .rz-blurb{display:none}
+    .rz-ul{border:0;border-radius:0;background:none}
+    .rz-row{padding:2pt 0;border-bottom:.5pt solid #bbb;break-inside:avoid;gap:8pt}
+    .rz-box{border-color:#000;width:13pt;height:13pt;border-radius:2pt;background:#fff!important;print-color-adjust:exact}
+    .rz-chk input:checked + .rz-box::after{border-color:#000}
+    .rz-chk input:checked + .rz-box{background:#fff!important}
+    .rz-note{display:none}
+    .rz-qty{background:none;padding:0;color:#000;font-size:10pt}
+    .rz-row.is-done .rz-name{text-decoration:line-through}
+    .rz-side{flex-direction:row}
+    .hide-done .is-done{display:none}
+    @page{size:A4;margin:14mm}
+  }
+</style>

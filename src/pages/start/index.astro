@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import Newsletter from '../../components/Newsletter.astro';
+const crumbs = [{ name: 'Einstieg', href: '/start/' }];
+const pasos = [
+  { n: 1, icon: 'sparkles', t: 'Test: Welche Stufe passt zu Ihnen?', d: '2 Minuten, um zu sehen, was Ihnen fehlt. Ohne Anmeldung.', href: '/start/dein-level/', cta: 'Test starten' },
+  { n: 2, icon: 'clock', t: 'Ihr Basis-Set an einem Nachmittag', d: 'Eine kurze Einkaufsliste, nach Geschäft sortiert, und ein 3-Stunden-Plan, damit alles bereitsteht.', href: '/start/basis-set-an-einem-nachmittag/', cta: 'Zum Plan' },
+  { n: 3, icon: 'backpack', t: 'Das 72-Stunden-Kit der EU', d: 'Was die EU-Kommission von jedem Haushalt erwartet, was das BBK empfiehlt und wie Sie beides an Ihr Zuhause anpassen.', href: '/start/72-stunden-kit/', cta: 'Zur Liste' },
+  { n: 4, icon: 'printer', t: 'Drei Ratgeber ausdrucken', d: 'Stromausfall, Hochwasser und Trinkwasserausfall. Legen Sie sie zum Set: Wenn es passiert, gibt es kein WLAN zum Nachschlagen.', href: '/downloads/', cta: 'Zu den Downloads' },
+  { n: 5, icon: 'calendar-check', t: 'Alle 6 Monate prüfen', d: 'Nutzen Sie die Zeitumstellung, um Haltbarkeit, Batterien und Familienplan zu kontrollieren.', href: '#newsletter', cta: 'Erinnerung anfordern' },
+];
+---
+<Base title="Einstieg: So fangen Sie mit der Notfallvorsorge bei null an" description="Leitfaden für den stressfreien Einstieg in die Krisenvorsorge: Test, Basis-Set in einem Nachmittag, das 72-Stunden-Kit der EU und Krisen-Playbooks zum Ausdrucken." crumbs={crumbs}>
+  <section class="phero">
+    <div class="phero__img"><Photo k="familia" eager sizes="100vw" /></div>
+    <div class="container phero__inner">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow"><Icon name="flag" size={16} /> Einstieg</p>
+      <h1>Von null auf vorbereitet, ohne Angst</h1>
+      <p class="lead">Sie brauchen keinen Bunker und kein großes Budget. Sie brauchen Wasser, Licht, ein Radio, etwas zu essen, einen Plan und das Wissen, was im Ernstfall zu tun ist. Diese fünf Schritte führen Sie dorthin.</p>
+    </div>
+  </section>
+  <section class="container container--narrow section--tight">
+    <ol class="steps">
+      {pasos.map((p) => (
+        <li>
+          <span class="steps__n">{p.n}</span>
+          <div class="steps__b">
+            <h2><Icon name={p.icon} size={22} /> {p.t}</h2>
+            <p class="muted">{p.d}</p>
+            <a class="btn btn--primary btn--sm" href={p.href}>{p.cta} <Icon name="arrow-right" size={14} /></a>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="callout callout--info">
+      <Icon name="info" size={22} />
+      <div><strong>Basis, Fortgeschritten und Prepper: Was bedeutet das?</strong> In jeder Kategorie gibt es drei Stufen. Die <span class="badge badge--basic">Basis</span> ist das, was jeder Haushalt haben sollte (Orientierung am BBK: möglichst 10 Tage, mindestens 3 Tage). <span class="badge badge--advanced">Fortgeschritten</span> ist für alle, die ein bis zwei Wochen durchhalten wollen, auf dem Land, in einem Hochwassergebiet oder mit pflegebedürftigen Angehörigen leben. <span class="badge badge--prepper">Prepper</span> ist für alle, die es ernst meinen: Jahresvorrat, Inselstrom, Kurzwellenfunk und Evakuierungsplan. <a href="/vorsorge/prepper/">Zur Prepper-Stufe</a>.</div>
+    </div>
+  </section>
+  <Newsletter />
+</Base>
+<style>
+  .steps{list-style:none;padding:0;margin:0 0 var(--space-10);display:grid;gap:var(--space-4);counter-reset:s}
+  .steps li{display:flex;gap:var(--space-5);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--shadow-sm)}
+  .steps__n{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--color-accent);color:var(--pine-900);font:800 var(--size-xl)/1 var(--font-heading)}
+  .steps h2{font-size:var(--size-xl);margin:0 0 .3em;display:flex;gap:.4em;align-items:center}
+  .steps p{margin:0 0 var(--space-4)}
+</style>

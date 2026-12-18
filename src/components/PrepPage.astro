@@ -1,0 +1,139 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import Checklist from './Checklist.astro';
+import ProductBox from './ProductBox.astro';
+import AffiliateNote from './AffiliateNote.astro';
+import Faq from './Faq.astro';
+import Sources from './Sources.astro';
+import PlaybookCard from './PlaybookCard.astro';
+import Newsletter from './Newsletter.astro';
+import AdSlot from './AdSlot.astro';
+import CalcCta from './CalcCta.astro';
+import { catById, CATEGORIAS } from '../data/categorias';
+import { SITE } from '../data/site';
+
+interface Props { entry: CollectionEntry<'preparate'> }
+const { entry } = Astro.props;
+const d = entry.data;
+const cat = catById(d.categoria);
+const isBasic = d.nivel === 'basico';
+const isPrep = d.nivel === 'prepper';
+const { Content } = await render(entry);
+const pbs = (await getCollection('playbooks')).filter((p) => d.playbooks.includes(p.id));
+const allPbs = await getCollection('playbooks');
+const backlinks = allPbs.filter((p) => p.data.categorias.includes(cat.id) && !d.playbooks.includes(p.id));
+const equipo = (await getCollection('equipo')).filter((e) => d.comparativas.includes(e.id));
+const base = `/vorsorge/${cat.id}/`;
+const url = isBasic ? base : isPrep ? `${base}prepper/` : `${base}fortgeschritten/`;
+const hasRecs = d.checklist.some((it) => typeof it !== 'string' && it.rec);
+const crumbs = [{ name: 'Vorsorge', href: '/vorsorge/' }, { name: cat.nombre, href: base }, ...(isBasic ? [] : [{ name: isPrep ? 'Prepper' : 'Fortgeschritten', href: url }])];
+const idx = CATEGORIAS.findIndex((c) => c.id === cat.id);
+const next = CATEGORIAS[(idx + 1) % CATEGORIAS.length];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, inLanguage: 'de', dateModified: d.actualizado.toISOString(), mainEntityOfPage: SITE.url + url, image: `${SITE.url}/og/vorsorge-${cat.id}.png`, author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: `${SITE.url}/icon-512.png` } } },
+  ...(d.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) }] : []),
+];
+---
+<Base title={d.title} description={d.description} noindex={d.noindex} type="article" image={`/og/vorsorge-${cat.id}.png`} crumbs={crumbs} schema={schema}>
+  <section class="phero">
+    <div class="phero__img"><Photo k={cat.photo} eager sizes="100vw" /></div>
+    <div class="container phero__inner">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow"><Icon name={cat.icon} size={16} /> Vorsorge · {cat.nombre}</p>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.resumen}</p>
+      <nav class="levels" aria-label="Stufe">
+        <a href={base} class="is-basic" aria-current={isBasic ? 'page' : undefined}><Icon name="circle-dot" size={16} /> Basis</a>
+        <a href={`${base}fortgeschritten/`} class="is-adv" aria-current={d.nivel === 'avanzado' ? 'page' : undefined}><Icon name="layers" size={16} /> Fortgeschritten</a>
+        <a href={`${base}prepper/`} class="is-prep" aria-current={isPrep ? 'page' : undefined}><Icon name="flame" size={16} /> Prepper</a>
+      </nav>
+    </div>
+  </section>
+
+  <div class="container section--tight">
+    <div class="with-aside">
+      <div>
+        <section class:list={['listbox', isBasic ? 'listbox--basic' : isPrep ? 'listbox--prep' : 'listbox--adv']}>
+          <header>
+            <span class={`badge ${isBasic ? 'badge--basic' : isPrep ? 'badge--prepper' : 'badge--advanced'}`}>{isBasic ? 'Stufe Basis' : isPrep ? 'Stufe Prepper' : 'Stufe Fortgeschritten'}</span>
+            <h2>{isBasic ? 'Ihre Checkliste, ohne Umschweife' : isPrep ? 'Die Prepper-Liste' : 'Die Liste für Fortgeschrittene'}</h2>
+            <p class="muted small">Haken setzen, was Sie schon haben: wird nur auf diesem Gerät gespeichert.</p>
+          </header>
+          <Checklist id={`prep-${entry.id.replace('/', '-')}`} items={d.checklist} />
+          <div class="listbox__cta">
+            <a class="btn btn--primary" href={`/pdf/checkliste-${cat.id}.pdf`} download><Icon name="file-down" size={18} /> Checkliste herunterladen (PDF)</a>
+            {isBasic && <a class="btn btn--ghost" href={`${base}fortgeschritten/`}>Zur Stufe Fortgeschritten <Icon name="arrow-right" size={16} /></a>}
+            {d.nivel === 'avanzado' && <><a class="btn btn--ghost" href={base}><Icon name="arrow-left" size={16} /> Zurück zur Basis</a><a class="btn btn--ghost" href={`${base}prepper/`}>Weiter zu Prepper <Icon name="arrow-right" size={16} /></a></>}
+            {isPrep && <a class="btn btn--ghost" href={`${base}fortgeschritten/`}><Icon name="arrow-left" size={16} /> Zurück zu Fortgeschritten</a>}
+          </div>
+          {['lebensmittel', 'wasser', 'hygiene', 'strom-licht', 'gesundheit'].includes(cat.id) && <p class="small muted">Alles auf zwei Seiten: die <a href="/downloads/notvorrat-checkliste/">Notvorrat-Checkliste für 10 Tage</a> (PDF, nach BBK) und Ihre eigene Liste mit dem <a href="/rechner/notvorrat-rechner/">Notvorrat-Rechner</a>.</p>}
+        </section>
+
+        <CalcCta level={isBasic ? 1 : isPrep ? 3 : 2} />
+
+        <article class="prose"><Content /></article>
+
+        {d.productos.length > 0 && (
+          <section class="prods">
+            <h2>Empfohlene Ausrüstung</h2>
+            <div class="grid grid--2">{d.productos.map((p) => <ProductBox id={p} compact />)}</div>
+            {equipo.length > 0 && <p class="small">Zum Vervollständigen: {equipo.map((e, i) => <>{i > 0 && ' · '}<a href={`/ausruestung/${e.id}/`}>{e.data.title}</a></>)}</p>}
+          </section>
+        )}
+        {isPrep && <p class="small muted prepnote"><strong>Hinweis:</strong> Inhalte für alle, die weiter gehen möchten, stets im Rahmen der deutschen Gesetze (z. B. Waffen-, Sprengstoff-, Funk- und Baurecht). Nichts davon ersetzt Katastrophenschutz, Ärztinnen und Ärzte oder Fachleute.</p>}
+        <AdSlot slot="inArticle" />
+        <Faq items={d.faq} />
+        <Sources items={d.fuentes} updated={d.actualizado} />
+        {(d.productos.length > 0 || hasRecs) && <AffiliateNote />}
+      </div>
+      <aside>
+        <div class="aside-sticky">
+          <CalcCta variant="box" level={isBasic ? 1 : isPrep ? 3 : 2} />
+          <div class="aside-box pbx">
+            <h3><Icon name="siren" size={18} /> Passiert es gerade?</h3>
+            <ul>{pbs.map((p) => <li><a href={`/notfall/${p.id}/`}><Icon name={p.data.icon} size={18} /> Ratgeber: {p.data.nombre}</a></li>)}</ul>
+          </div>
+          {backlinks.length > 0 && (
+            <div class="aside-box">
+              <h3>Auch nützlich bei</h3>
+              <ul>{backlinks.map((p) => <li><a href={`/vorsorge/nach-risiko/${p.id}/`}><Icon name={p.data.icon} size={18} /> {p.data.nombre}</a></li>)}</ul>
+            </div>
+          )}
+          <div class="aside-box">
+            <h3>Weitere Kategorien</h3>
+            <ul>{CATEGORIAS.filter((c) => c.id !== cat.id).slice(0, 6).map((c) => <li><a href={`/vorsorge/${c.id}/`}><Icon name={c.icon} size={18} /> {c.nombre}</a></li>)}<li><a href="/vorsorge/">Alle 12 ansehen →</a></li></ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <section class="section section--subtle">
+    <div class="container">
+      <div class="section-head"><h2>Passende Krisen-Playbooks</h2><a class="btn btn--ghost" href={`/vorsorge/${next.id}/`}>Weiter: {next.nombre} <Icon name="arrow-right" size={16} /></a></div>
+      <div class="grid grid--4">{pbs.map((p) => <PlaybookCard pb={p} size="sm" />)}</div>
+    </div>
+  </section>
+  <Newsletter />
+</Base>
+<style>
+  .listbox{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--shadow-md);margin-top:calc(-1 * var(--space-16));position:relative;margin-bottom:var(--space-10);min-width:0;max-width:100%;box-sizing:border-box;overflow:hidden}
+@media (max-width:520px){.listbox{padding:var(--space-4)}.listbox__cta .btn{width:100%}}
+  .listbox--basic{border-top:6px solid var(--color-basic)}
+  .listbox--adv{border-top:6px solid var(--color-advanced)}
+  .listbox--prep{border-top:6px solid var(--color-prepper)}
+  .listbox h2{margin:.4em 0 .1em}
+  .listbox header{margin-bottom:var(--space-4)}
+  .listbox__cta{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-5)}
+  .prods{margin-top:var(--space-12)}
+  .pbx{background:var(--color-playbook-bg);border-color:var(--signal-200)}
+  .pbx h3{color:var(--color-playbook-text);display:flex;gap:.4em;align-items:center}
+  .aside-box :global(.icon){color:var(--color-secondary)}
+  .pbx :global(.icon){color:var(--color-playbook)}
+  .prepnote{background:var(--color-prepper-bg);color:var(--color-prepper-text);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4)}
+  .phero .phero__inner{padding-bottom:calc(var(--space-16) + var(--space-8))}
+</style>

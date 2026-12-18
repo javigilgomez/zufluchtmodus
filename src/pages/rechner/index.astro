@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import { SITE } from '../../data/site';
+const crumbs = [{ name: 'Rechner', href: '/rechner/' }];
+const tools = [
+  { href: '/rechner/notvorrat-rechner/', icon: 'calculator', t: 'Notvorrat-Rechner', d: 'Getränke und Lebensmittel nach BBK/BLE für Ihren Haushalt: Personen, Haustiere und Tage.' },
+  { href: '/rechner/powerstation-rechner/', icon: 'battery-charging', t: 'Powerstation-Rechner', d: 'Wie lange hält eine Powerstation oder Powerbank mit Ihren Geräten?' },
+  { href: '/start/dein-level/', icon: 'sparkles', t: 'Test: Welche Stufe?', d: '10 Fragen, wie gut Ihr Zuhause vorbereitet ist.' },
+  { href: '/notrufnummern/', icon: 'phone', t: 'Notrufnummern', d: 'Deutschland, EU, Österreich und Schweiz, zum Ausdrucken.' },
+  { href: '/downloads/', icon: 'file-down', t: 'PDFs zum Ausdrucken', d: 'Alle Krisen-Playbooks und Checklisten als A4-PDF.' },
+];
+const faq = [
+  {
+    "q": "Wie genau ist der Notvorrat-Rechner?",
+    "a": "Er rechnet mit den Richtwerten des BBK (2 Liter Flüssigkeit pro Person und Tag, rund 2.200 kcal pro Erwachsenem und Tag) und den Mengen der BLE-Vorratstabelle für 10 Tage. Das ist ein Durchschnitt: Wer körperlich arbeitet, stillt oder bei Hitze viel schwitzt, braucht mehr. Runden Sie im Zweifel nach oben."
+  },
+  {
+    "q": "Warum 10 Tage und nicht 3 oder 14?",
+    "a": "Die EU-Kommission empfiehlt seit 2025, mindestens 72 Stunden ohne Hilfe auskommen zu können. Das BBK nennt für Deutschland einen Vorrat für 10 Tage. Im Rechner wählen Sie selbst: 3 Tage als Einstieg, 10 Tage als BBK-Standard oder 14 Tage und mehr für längere Ausfälle."
+  },
+  {
+    "q": "Werden meine Eingaben gespeichert oder übertragen?",
+    "a": "Nein. Beide Rechner laufen vollständig im Browser. Es gibt keine Anmeldung, und Ihre Angaben zu Haushalt, Haustieren oder Geräten verlassen Ihr Gerät nicht."
+  },
+  {
+    "q": "Wie rechnet der Rechner Kinder und Babys?",
+    "a": "Kinder werden beim Essen mit etwa 70 Prozent der Menge eines Erwachsenen angesetzt, beim Trinkwasser voll. Babys bekommen eine eigene Liste mit Anfangsnahrung (Richtwert etwa 100 g Pulver pro Tag), Windeln und Fläschchen. Sprechen Sie Details mit Ihrer Kinderarztpraxis ab."
+  },
+  {
+    "q": "Wie oft sollte ich den Vorrat neu berechnen?",
+    "a": "Immer, wenn sich der Haushalt ändert (Baby, Pflegefall, neues Haustier), und sonst einmal im Jahr. Ein guter Termin ist der bundesweite Warntag im September oder die Zeitumstellung."
+  }
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Rechner für die Notfallvorsorge', inLanguage: 'de', url: `${SITE.url}/rechner/`, dateModified: '2026-12-17', publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title="Notvorrat berechnen: Rechner nach BBK für Wasser, Essen und Strom" description="So funktionieren unsere Rechner: Notvorrat nach BBK und BLE (10 Tage, 2 L Wasser, 2.200 kcal), Powerstation-Laufzeit, Lagertipps und Antworten auf häufige Fragen." crumbs={crumbs} schema={schema}>
+  <section class="container section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="wrench" size={16} /> Rechner</p>
+    <h1>Rechner &amp; Werkzeuge für die Notfallvorsorge</h1>
+    <p class="lead">Berechnen, prüfen und herunterladen. Alles läuft im Browser, ohne Anmeldung und ohne Datenübertragung.</p>
+    <div class="grid grid--3 tools">
+      {tools.map((t) => <a class="card tool" href={t.href}><span class="tool__i"><Icon name={t.icon} size={26} /></span><h2>{t.t}</h2><p class="muted small">{t.d}</p></a>)}
+    </div>
+  </section>
+  <section class="container container--narrow section--tight">
+    <article class="prose">
+      <h2>Wofür die Rechner da sind</h2>
+      <p>Die meisten Checklisten nennen Mengen für „eine Person“. Kaum ein Haushalt sieht so aus: Da sind zwei Erwachsene, ein Schulkind, ein Baby und ein Hund, oder eine Seniorin allein mit Katze. Unsere Rechner übersetzen die amtlichen Empfehlungen in eine Einkaufsliste für genau Ihren Haushalt. Sie ersetzen keine Beratung, aber sie nehmen Ihnen das Kopfrechnen ab und zeigen, was wirklich fehlt.</p>
+
+      <h2>So funktioniert der Notvorrat-Rechner</h2>
+      <p>Sie geben ein, wie viele Erwachsene, Kinder und Babys im Haushalt leben, ob Hunde oder Katzen dazugehören und für wie viele Tage Sie vorsorgen wollen. Der <a href="/rechner/notvorrat-rechner/">Notvorrat-Rechner</a> erstellt daraus eine Liste nach Kategorien: Wasser, Lebensmittel, Baby, Hygiene, Hausapotheke, Licht, Strom, Radio, Kochen, Wärme, Sicherheit, Dokumente, Notfallrucksack und Haustiere. Am Ende stehen Gewicht und Liter, damit Sie einschätzen können, wie viel Platz im Keller oder Abstellraum nötig ist.</p>
+      <h3>Die Grundlage: BBK und BLE, 10 Tage</h3>
+      <p>Das Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (<a href="https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Ratgeber-Checkliste/ratgeber-checkliste_node.html" rel="noopener">BBK</a>) empfiehlt einen Vorrat für 10 Tage. Die Bundesanstalt für Landwirtschaft und Ernährung (BLE) liefert dazu eine Vorratstabelle mit Mengen pro Person. Der Rechner übernimmt diese Mengen und skaliert sie nach Personen und Tagen. Drei Stufen stehen zur Wahl:</p>
+      <ul>
+        <li><strong>72 Stunden (Basis):</strong> das Minimum, das auch die EU empfiehlt. Wasser, Essen ohne Kochen, Licht, Radio und Hausapotheke.</li>
+        <li><strong>10 Tage (BBK-Standard):</strong> der Vorrat, den das BBK für Deutschland nennt, plus Notfallrucksack, Kochen ohne Strom und Wasseraufbereitung.</li>
+        <li><strong>14 Tage und mehr (Prepper):</strong> für längere Ausfälle mit Redundanz, Powerstation, Langzeitnahrung und mehr Selbsthilfe.</li>
+      </ul>
+      <h3>Annahmen pro Person</h3>
+      <ul>
+        <li><strong>Wasser:</strong> 2 Liter pro Person und Tag, davon 1,5 Liter zum Trinken und 0,5 Liter zum Kochen. Brauchwasser für Hände, Geschirr und Toilette kommt ab der Stufe Fortgeschritten mit etwa 1 Liter pro Person und Tag dazu.</li>
+        <li><strong>Energie:</strong> rund 2.200 kcal pro Erwachsenem und Tag. Kinder setzt der Rechner beim Essen mit etwa 70 Prozent an, beim Trinkwasser voll.</li>
+        <li><strong>Babys:</strong> eigene Positionen, etwa 100 g Anfangsnahrung pro Tag und rund 6 Windeln.</li>
+        <li><strong>Haustiere:</strong> zusätzlich etwa 1 Liter Wasser pro Hund und 0,25 Liter pro Katze und Tag. Futter rechnen Sie nach der Packungsangabe.</li>
+        <li><strong>Hygiene:</strong> etwa 0,3 Rollen Toilettenpapier und 2 Toilettenbeutel pro Person und Tag für die Notfalltoilette.</li>
+      </ul>
+      <p>Das sind Durchschnittswerte. Bei Hitze, schwerer körperlicher Arbeit, in der Stillzeit oder bei Krankheit mit Fieber und Durchfall steigt der Bedarf deutlich. Runden Sie deshalb immer auf ganze Packungen nach oben.</p>
+
+      <h2>So funktioniert der Powerstation-Rechner</h2>
+      <p>Bei einem <a href="/notfall/stromausfall/">Stromausfall</a> ist die wichtigste Frage: Wie lange laufen Handy, Router, Licht oder ein CPAP-Gerät? Im <a href="/rechner/powerstation-rechner/">Powerstation-Rechner</a> wählen Sie Geräte und Nutzungsdauer. Er addiert den Tagesbedarf in Wattstunden, zieht Umwandlungsverluste des Wechselrichters ab und zeigt, wie lange eine Powerbank oder Powerstation reicht. Wichtig: Balkonkraftwerke schalten sich bei Netzausfall aus Sicherheitsgründen ab und liefern dann keinen Strom. Mehr zur Auswahl lesen Sie in der <a href="/notfall/stromausfall/powerstation-stromausfall-kaufberatung/">Kaufberatung Powerstation</a>.</p>
+
+      <h2>Vom Ergebnis zum Vorrat: Lagertipps</h2>
+      <ul>
+        <li><strong>Kaufen Sie, was Sie ohnehin essen.</strong> Ein Vorrat, den niemand mag, verdirbt. Nudeln, Reis, Haferflocken, Konserven und H-Milch aus dem normalen Supermarkt genügen.</li>
+        <li><strong>Lebendiger Vorrat:</strong> Neues nach hinten, Altes nach vorn, und verbrauchen Sie regelmäßig. So bleibt alles im Haltbarkeitsfenster. Details dazu in <a href="/notvorrat/haltbarkeit/">Haltbarkeit im Notvorrat</a>.</li>
+        <li><strong>Kühl, trocken, dunkel:</strong> Ein Abstellraum oder Schlafzimmerschrank ist oft besser als ein feuchter oder hochwassergefährdeter Keller.</li>
+        <li><strong>Wasser:</strong> Mineralwasser in Flaschen hält lange; Leitungswasser in Kanistern sollten Sie regelmäßig erneuern. Siehe <a href="/ausruestung/wasser-lagern/">Wasser lagern</a>.</li>
+        <li><strong>Ohne Kühlschrank planen:</strong> Was ohne Kühlung haltbar ist und kalt gegessen werden kann, zeigt <a href="/notvorrat/haltbare-lebensmittel-ohne-kuehlung/">Haltbare Lebensmittel ohne Kühlung</a>.</li>
+        <li><strong>Schrittweise kaufen:</strong> Jede Woche ein paar Positionen der Liste verteilt die Kosten und vermeidet Hamsterkäufe.</li>
+      </ul>
+
+      <h2>Weiterlesen</h2>
+      <ul>
+        <li><a href="/notvorrat/">Notvorrat anlegen: der Überblick</a></li>
+        <li><a href="/vorsorge/wasser/">Wasservorrat</a> und <a href="/vorsorge/lebensmittel/">Lebensmittelvorrat</a></li>
+        <li><a href="/notvorrat/6-monate-vorrat-konserven/">Vorrat für 6 Monate mit Konserven</a></li>
+        <li><a href="/vorsorge/notfallrucksack/">Notfallrucksack packen</a></li>
+        <li><a href="/notfall/trinkwasserausfall/">Trinkwasserausfall: was tun?</a></li>
+        <li><a href="/downloads/notvorrat-checkliste/">Notvorrat-Checkliste als PDF</a></li>
+      </ul>
+    </article>
+    <Faq items={faq} title="Häufige Fragen zu den Rechnern" />
+  </section>
+</Base>
+<style>
+  .tools{margin-top:var(--space-8)}
+  .tool{padding:var(--space-6);text-decoration:none;color:var(--color-text)}
+  .tool__i{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--color-secondary-soft);color:var(--color-primary)}
+  .tool h2{font-size:var(--size-xl);margin:var(--space-4) 0 .3em}
+</style>

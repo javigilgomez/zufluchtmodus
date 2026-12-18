@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+interface Props { url: string; title: string; text?: string; heading?: string; note?: string }
+const { url, title, text, heading = 'Gern teilen und verlinken', note = 'Für Druck und Aushang (Schwarzes Brett, Kita, Hausflur) dürfen Sie das PDF unverändert kopieren und verteilen.' } = Astro.props;
+const snippet = `<a href="${url}">${title}</a> (kostenlos, nach BBK-Empfehlung, von zufluchtmodus.de)`;
+---
+<aside class="linkbox" aria-label={heading}>
+  <h2><Icon name="link" size={22} /> {heading}</h2>
+  <p>{text ?? 'Sie betreiben eine Website, einen Blog, eine Schul-, Vereins- oder Gemeindeseite? Verlinken Sie dieses Angebot gern. Es ist kostenlos, werbearm und ohne Anmeldung nutzbar. Kopieren Sie einfach diesen Code:'}</p>
+  <div class="linkbox__code">
+    <code data-snippet>{snippet}</code>
+    <button type="button" class="btn btn--primary linkbox__btn" data-copy><Icon name="copy" size={16} /> <span>Code kopieren</span></button>
+  </div>
+  <p class="small muted">{note} Fragen oder Korrekturen? <a href="/ueber-uns/#kontakt">Schreiben Sie uns</a>.</p>
+</aside>
+<script>
+  document.querySelectorAll<HTMLElement>('.linkbox').forEach((box) => {
+    const btn = box.querySelector<HTMLButtonElement>('[data-copy]');
+    const code = box.querySelector<HTMLElement>('[data-snippet]');
+    btn?.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(code?.textContent ?? ''); const s = btn.querySelector('span'); if (s) { s.textContent = 'Kopiert ✓'; setTimeout(() => { s.textContent = 'Code kopieren'; }, 2000); } }
+      catch { const r = document.createRange(); if (code) { r.selectNodeContents(code); const sel = getSelection(); sel?.removeAllRanges(); sel?.addRange(r); } }
+    });
+  });
+</script>
+<style>
+  .linkbox{margin:var(--space-10) 0;padding:var(--space-6);border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface)}
+  .linkbox h2{display:flex;gap:.4em;align-items:center;font-size:var(--size-xl);margin-top:0}
+  .linkbox__code{display:flex;gap:var(--space-3);align-items:stretch;flex-wrap:wrap;margin:var(--space-4) 0}
+  .linkbox__code code{flex:1 1 320px;min-width:0;padding:.8em 1em;background:var(--color-bg);border:1px dashed var(--color-border);border-radius:var(--radius-sm);font-size:var(--size-sm);overflow-wrap:anywhere;white-space:normal}
+  .linkbox__btn{flex:none}
+</style>

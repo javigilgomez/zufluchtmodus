@@ -1,0 +1,337 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import PlaybookCard from '../components/PlaybookCard.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import Newsletter from '../components/Newsletter.astro';
+import GuideHub from '../components/GuideHub.astro';
+import { CATEGORIAS } from '../data/categorias';
+import { SITE, PROMO, AFFILIATE, amazonAsinUrl } from '../data/site';
+const pbs = (await getCollection('playbooks')).sort((a, b) => a.data.orden - b.data.orden);
+const top = pbs.slice(0, 9);
+const eq = await getCollection('equipo');
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url + '/', inLanguage: 'de-DE', description: SITE.description, publisher: { '@type': 'Organization', name: SITE.name } },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url + '/', logo: SITE.url + '/icon-512.png', sameAs: Object.values(SITE.social) },
+];
+---
+<Base title="Zufluchtmodus · Notfallvorsorge: Notvorrat, Stromausfall & Notfallrucksack" description={SITE.description} schema={schema}>
+  <section class="hero">
+    <div class="hero__img"><Photo k="home" eager sizes="(min-width:900px) 100vw, 100vw" widths={[480, 800, 1200, 1600]} alt="Familie in einer Altbauwohnung bei Stromausfall mit LED-Laterne, Kurbelradio, Wasser und Notfallrucksack auf dem Tisch" /></div>
+    <div class="container hero__in">
+      <p class="eyebrow"><Icon name="shield-check" size={16} /> Der Ratgeber für Krisenvorsorge in Deutschland</p>
+      <h1>Vorsorge ohne Panik.<br /><span>Mit Plan.</span></h1>
+      <p class="lead">Stromausfall, Hochwasser, Hitzewelle, Cyberangriff: Wir zeigen Ihnen, was Sie <strong>vorher</strong> im Haus haben sollten (Basis und Fortgeschritten, orientiert an den Empfehlungen des BBK) und was Sie <strong>im Ernstfall</strong> Schritt für Schritt tun.</p>
+      <div class="hero__cta">
+        <a href="/rechner/notvorrat-rechner/" class="btn btn--accent btn--lg"><Icon name="calculator" size={20} /> Notvorrat-Rechner starten</a>
+        <a href="/notfall/" class="btn btn--playbook btn--lg"><Icon name="siren" size={20} /> Passiert es gerade?</a>
+      </div>
+      <div class="hero__now">
+        <span>Sofort-Hilfe:</span>
+        {pbs.slice(0, 6).map((p) => <a href={`/notfall/${p.id}/`}><Icon name={p.data.icon} size={16} /> {p.data.nombre}</a>)}
+        <a href="/notfall/" class="more">Alle {pbs.length} ansehen →</a>
+      </div>
+      <ul class="hero__stats" aria-label="Key facts">
+        <li><strong>72 h</strong><span>Mindestautarkie laut BBK-Empfehlung</span></li>
+        <li><strong>{pbs.length}</strong><span>Notfall-Anleitungen für den Ernstfall</span></li>
+        <li><strong>{CATEGORIAS.length}</strong><span>Vorsorgebereiche für Ihr Zuhause</span></li>
+        <li><strong>PDF</strong><span>Checklisten zum Ausdrucken für Ihr Set</span></li>
+      </ul>
+    </div>
+  </section>
+
+  {PROMO.activa && (
+    <section class="section section--tight promo-home" aria-labelledby="promo-home-h">
+      <div class="container">
+        <div class="ph">
+          <div class="ph__txt">
+            <p class="eyebrow"><Icon name="star" size={16} /> Weihnachten 2026</p>
+            <h2 id="promo-home-h">Geschenke für Prepper und Outdoor-Fans</h2>
+            <p class="muted">8 Ideen, die im Alltag wirklich gebraucht werden: vom Feuerstahl für die Jackentasche bis zum Multitool. Dazu ein <strong>Survival-Adventskalender</strong> mit 24 Outdoor-Helfern für alle, die noch ein Last-Minute-Geschenk suchen.</p>
+          </div>
+          <div class="ph__cta">
+            <a class="btn btn--accent btn--lg" href={PROMO.guia}><Icon name="arrow-right" size={18} /> Zur Geschenkeliste</a>
+            <a class="btn btn--ghost btn--lg" href={amazonAsinUrl(PROMO.asin)} rel={AFFILIATE.rel} target="_blank">Survival-Adventskalender bei Amazon *</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section paths">
+    <div class="container">
+      <div class="pillars">
+        <a class="path path--calc" href="/rechner/notvorrat-rechner/">
+          <span class="path__k"><Icon name="calculator" size={18} /> Das Werkzeug</span>
+          <h2>Notvorrat-Rechner</h2>
+          <p>Ihre persönliche Einkaufsliste in 30 Sekunden: Wasser, Essen, Hygiene, Erste Hilfe, Licht, Strom und mehr, nach BBK-Empfehlung für Ihren Haushalt.</p>
+          <ul><li><Icon name="check" size={16} /> 72 Stunden, Fortgeschritten oder Prepper</li><li><Icon name="check" size={16} /> Abhaken, drucken, als PDF speichern</li></ul>
+          <span class="path__go">Liste berechnen <Icon name="arrow-right" size={18} /></span>
+        </a>
+        <a class="path path--prep" href="/vorsorge/">
+          <span class="path__k"><Icon name="calendar-check" size={18} /> Vorher</span>
+          <h2>Vorsorge</h2>
+          <p>12 Bereiche (Trinkwasser, Notvorrat, Strom, Hausapotheke, Notfallrucksack …), jeweils in drei Stufen: <strong>Basis</strong>, <strong>Fortgeschritten</strong> und <strong>Prepper</strong>.</p>
+          <ul>
+            <li><span class="badge badge--basic">Basis</span><span>Das, was das BBK empfiehlt (10 Tage)</span></li>
+            <li><span class="badge badge--advanced">Fortgeschritten</span><span>1–2 Wochen, Solarstrom, Redundanz</span></li>
+            <li><span class="badge badge--prepper">Prepper</span><span>Langzeitvorrat, Inselstrom, Funk, Evakuierungsplan</span></li>
+          </ul>
+          <span class="path__go">Zu den Bereichen <Icon name="arrow-right" size={18} /></span>
+        </a>
+        <a class="path path--pb" href="/notfall/">
+          <span class="path__k"><Icon name="zap" size={18} /> Wenn es passiert</span>
+          <h2>Krisen-Playbooks</h2>
+          <p>{pbs.length} Handlungsanleitungen für den kritischen Moment: was in den ersten Minuten, Stunden und Tagen zu tun ist. Auch als PDF zum Ausdrucken.</p>
+          <ul><li><Icon name="timer" size={16} /> Nach Phasen und Priorität geordnet</li><li><Icon name="file-down" size={16} /> Als A4-PDF für Ihr Notfallset</li></ul>
+          <span class="path__go">Zu den Playbooks <Icon name="arrow-right" size={18} /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight steps" aria-labelledby="steps-h">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow"><Icon name="compass" size={16} /> Ohne Stress</p><h2 id="steps-h">In 3 Schritten starten</h2></div></div>
+      <ol class="steps__grid">
+        <li><a class="step" href="/start/dein-level/"><span class="step__n">1</span><span class="step__ic"><Icon name="sparkles" size={22} /></span><h3>Level bestimmen</h3><p>2-Minuten-Test: Wo stehen Sie und was kommt als Nächstes?</p><span class="step__go">Test starten <Icon name="arrow-right" size={16} /></span></a></li>
+        <li><a class="step" href="/start/basis-set-an-einem-nachmittag/"><span class="step__n">2</span><span class="step__ic"><Icon name="clock" size={22} /></span><h3>Basis-Set zusammenstellen</h3><p>Ein Nachmittag, eine kurze Liste: Wasser, Essen, Licht, Apotheke.</p><span class="step__go">Set ansehen <Icon name="arrow-right" size={16} /></span></a></li>
+        <li><a class="step" href="/rechner/notvorrat-rechner/"><span class="step__n">3</span><span class="step__ic"><Icon name="calculator" size={22} /></span><h3>Notvorrat berechnen</h3><p>Genaue Mengen je nach Haushaltsgröße.</p><span class="step__go">Rechner öffnen <Icon name="arrow-right" size={16} /></span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--tight calcteaser">
+    <div class="container">
+      <div class="ct">
+        <div class="ct__txt">
+          <p class="eyebrow"><Icon name="calculator" size={16} /> Der schnellste Einstieg</p>
+          <h2>Wie viel Notvorrat brauchen Sie?</h2>
+          <p class="muted">Tragen Sie Ihren Haushalt ein. Sie erhalten eine fertige Einkaufsliste mit allen Mengen, gleich zum Abhaken und Ausdrucken.</p>
+        </div>
+        <form class="ct__form" action="/rechner/notvorrat-rechner/" method="get">
+          <label>Erwachsene <input type="number" name="a" min="0" max="20" value="2" inputmode="numeric" /></label>
+          <label>Kinder <input type="number" name="k" min="0" max="20" value="0" inputmode="numeric" /></label>
+          <label>Tage <input type="number" name="d" min="1" max="90" value="10" inputmode="numeric" /></label>
+          <label>Level
+            <select name="l"><option value="1">72 Stunden</option><option value="2" selected>Fortgeschritten</option><option value="3">Prepper</option></select>
+          </label>
+          <button class="btn btn--primary btn--lg" type="submit"><Icon name="list-checks" size={18} /> Liste erstellen</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle">
+    <div class="container why">
+      <div>
+        <p class="eyebrow"><Icon name="list-checks" size={16} /> Der Klassiker</p>
+        <h2>Notvorrat nach BBK: 10 Tage, 20 Liter pro Person</h2>
+        <p class="muted">Das BBK rät, sich möglichst zehn Tage selbst versorgen zu können, mindestens aber drei. Für eine Person heißt das: <strong>20 Liter Getränke</strong>, rund <strong>14 kg Lebensmittel</strong> und ein paar Dinge, die man im Ernstfall nicht erst suchen will. Unsere Liste rechnet es für Ihren Haushalt aus.</p>
+        <div class="row"><a class="btn btn--primary" href="/notvorrat/">Notvorrat-Liste ansehen</a> <a class="btn btn--ghost" href="/rechner/notvorrat-rechner/">Zum Notvorrat-Rechner</a></div>
+      </div>
+      <ul class="facts">
+        <li><strong>10 Tage</strong><span>Empfehlung des BBK für Haushalte. Auch ein Vorrat für 3 Tage „hilft schon sehr“.</span></li>
+        <li><strong>20 Liter</strong><span>Getränke pro Person für 10 Tage (2 Liter pro Tag, davon 0,5 Liter zum Kochen).</span></li>
+        <li><strong>≈ 13,8 kg</strong><span>Lebensmittel pro Person für 10 Tage nach der BLE-Vorratstabelle (rund 2.200 kcal am Tag).</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <GuideHub />
+
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-head">
+        <div><p class="eyebrow" style="color:var(--signal-300)"><Icon name="siren" size={16} /> Krisen-Playbooks</p><h2>Was tun, wenn es passiert</h2></div>
+        <a href="/notfall/" class="btn btn--ghost-light">Alle Ratgeber <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="pbgrid">
+        <PlaybookCard pb={top[0]} size="lg" />
+        {top.slice(1).map((p) => <PlaybookCard pb={p} size="sm" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><p class="eyebrow"><Icon name="shield-check" size={16} /> Vorsorge</p><h2>Zwölf Bereiche. Drei Stufen.</h2></div>
+        <a href="/vorsorge/" class="btn btn--ghost">Alle ansehen <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="grid grid--4">{CATEGORIAS.map((c) => <CategoryCard c={c} />)}</div>
+    </div>
+  </section>
+
+  <section class="section section--subtle">
+    <div class="container why">
+      <div>
+        <p class="eyebrow"><Icon name="info" size={16} /> Warum jetzt</p>
+        <h2>Keine Panikmache. Sondern das, was schon passiert ist.</h2>
+        <p class="muted">Vorsorge heißt nicht, einen Bunker zu bauen. Sie sorgt dafür, dass ein Tag ohne Strom eine Anekdote bleibt und kein Problem wird. Und dass Sie wissen, was zu tun ist, wenn das Handy beim Warntag oder im Ernstfall laut Alarm schlägt.</p>
+        <a class="btn btn--primary" href="/warn-apps/">Warn-Apps &amp; Warntag erklärt</a>
+      </div>
+      <ul class="facts">
+        <li><strong>Juli 2021</strong><span>Flutkatastrophe in Rheinland-Pfalz und Nordrhein-Westfalen (Ahrtal): mehr als 180 Todesopfer, ganze Orte ohne Strom, Wasser und Mobilfunk.</span></li>
+        <li><strong>28. April 2025</strong><span>Großer Stromausfall in Spanien und Portugal: Zahlungssysteme, Verkehr und Mobilfunk fielen stundenlang aus.</span></li>
+        <li><strong>September 2025</strong><span>Brandanschlag in Berlin-Johannisthal: rund 50.000 Haushalte und Betriebe etwa 60 Stunden ohne Strom.</span></li>
+        <li><strong>Januar 2026</strong><span>Anschlag auf eine Kabelbrücke in Berlin-Lichterfelde: rund 45.000 Haushalte etwa 100 Stunden ohne Strom, der längste Stromausfall in Berlin seit Kriegsende.</span></li>
+        <li><strong>10. September 2026</strong><span>Sechster Bundesweiter Warntag: erstmals auch die Entwarnung per Cell Broadcast. Nächster Termin: 9. September 2027.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight trust" aria-labelledby="trust-h">
+    <div class="container">
+      <div class="trust__box">
+        <Icon name="shield-check" size={28} />
+        <div>
+          <h2 id="trust-h">Woher unsere Zahlen kommen</h2>
+          <p class="muted">Mengen und Verhaltensregeln stammen aus den amtlichen Ratgebern von <a href="https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Ratgeber-Checkliste/ratgeber-checkliste_node.html">BBK</a>, <a href="https://www.ernaehrungsvorsorge.de/private-vorsorge/notvorrat/vorratskalkulator/">Ernährungsvorsorge des Bundes (BMEL/BLE)</a>, <a href="https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html">Deutschem Wetterdienst</a> und Umweltbundesamt. Jede Seite nennt ihre Quellen und das Datum der letzten Überprüfung. Wie wir arbeiten, wie die Rechner rechnen und wie wir uns finanzieren, steht offen auf einer Seite.</p>
+          <a class="btn btn--ghost" href="/ueber-uns/#methodik">Über uns &amp; Methodik <Icon name="arrow-right" size={16} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container levels">
+      <div class="levels__img"><Photo k="energia2" widths={[500, 900]} sizes="(min-width:900px) 45vw, 100vw" ratio="4/3" /></div>
+      <div>
+        <p class="eyebrow"><Icon name="sparkles" size={16} /> Test in 2 Minuten</p>
+        <h2>Wie gut sind Sie vorbereitet?</h2>
+        <p class="muted">Zehn kurze Fragen zu Wasser, Licht, Essen und Familienplan. Sie erfahren Ihre Stufe und wo es weitergeht, ganz ohne Verkaufsdruck.</p>
+        <a class="btn btn--accent btn--lg" href="/start/dein-level/">Test starten</a>
+        <div class="starts">
+          <a href="/start/basis-set-an-einem-nachmittag/"><Icon name="clock" size={18} /> Basis-Set in einem Nachmittag</a>
+          <a href="/rechner/notvorrat-rechner/"><Icon name="calculator" size={18} /> Notvorrat-Rechner</a>
+          <a href="/downloads/notvorrat-checkliste/"><Icon name="file-down" size={18} /> Notvorrat-Checkliste (PDF)</a>
+          <a href="/notrufnummern/"><Icon name="phone" size={18} /> Notrufnummern</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle">
+    <div class="container">
+      <div class="section-head">
+        <div><p class="eyebrow"><Icon name="star" size={16} /> Ausrüstung</p><h2>Was Sie brauchen (und was Sie wählen sollten)</h2></div>
+        <a href="/ausruestung/" class="btn btn--ghost">Alle <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="grid grid--4 eq">
+        {eq.slice(0, 4).map((e) => (
+          <a class="card" href={`/ausruestung/${e.id}/`}>
+            <Photo k={e.data.photo} widths={[400, 600]} sizes="(min-width:1000px) 25vw, 100vw" ratio="16/10" />
+            <div class="card__body"><h3>{e.data.title}</h3>{e.data.productos.length > 0 && <p class="small muted">{e.data.productos.length} {e.data.productos.length === 1 ? 'Option' : 'Optionen'}</p>}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Newsletter />
+</Base>
+<style>
+  .ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-5) var(--space-8);background:var(--color-accent-soft);border:1px solid var(--color-border);border-left:6px solid var(--color-accent);border-radius:var(--radius-lg);padding:var(--space-6) var(--space-8)}
+  .ph__txt{flex:1 1 28rem;min-width:0}
+  .ph__txt h2{margin:.15em 0 .3em;font-size:var(--size-2xl)}
+  .ph__txt p:last-child{margin:0}
+  .ph__cta{display:flex;flex-wrap:wrap;gap:var(--space-3);flex:none}
+  @media (max-width:640px){.ph{padding:var(--space-5)}.ph__cta{flex-direction:column;width:100%}.ph__cta .btn{width:100%;justify-content:center}}
+  .paths{margin-top:calc(-1*var(--space-12));position:relative;padding-top:0}
+  .path{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-8);border-radius:var(--radius-xl,24px);text-decoration:none;color:var(--color-text);background:var(--color-surface);box-shadow:var(--shadow-lg);border-top:6px solid var(--color-primary);transition:transform var(--motion-base);min-width:0;height:100%;box-sizing:border-box}
+  .path:hover{transform:translateY(-3px)}
+  .path--pb{border-top-color:var(--color-playbook);background:linear-gradient(180deg,var(--color-playbook-bg),var(--color-surface) 70%)}
+  .pillars{display:grid;gap:var(--space-5);grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+  .path--calc{border-top-color:var(--color-accent);background:linear-gradient(180deg,var(--color-secondary-soft),var(--color-surface) 70%)}
+  @media (max-width:1000px){.pillars{grid-template-columns:1fr}}
+  .calcteaser .ct{display:grid;grid-template-columns:1fr 1.4fr;gap:var(--space-8);align-items:center;padding:var(--space-8);border-radius:var(--radius-xl,24px);background:var(--color-surface);border:1px solid var(--color-border)}
+  .ct__form{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-3);align-items:end}
+  .ct__form label{display:flex;flex-direction:column;gap:.3em;font-weight:600;font-size:var(--size-sm)}
+  .ct__form input,.ct__form select{font:inherit;padding:.65em .7em;border:1.5px solid var(--color-border-strong);border-radius:var(--radius-sm);background:var(--color-bg);color:var(--color-text);min-height:44px;width:100%}
+  .ct__form button{grid-column:1/-1}
+  @media (max-width:900px){.calcteaser .ct{grid-template-columns:1fr;padding:var(--space-5)}.ct__form{grid-template-columns:1fr 1fr}}
+  .path h2{margin:0;font-size:var(--size-3xl)}
+  .path p{margin:0;color:var(--color-text-muted)}
+  .path ul{list-style:none;padding:0;margin:var(--space-2) 0;display:grid;gap:var(--space-2);font-size:var(--size-sm)}
+  .path li{display:flex;gap:.6em;align-items:center;min-width:0}
+  .path li > span:not(.badge){min-width:0;flex:1}
+  .path .badge{flex-shrink:0;white-space:nowrap;overflow-wrap:normal}
+  .path__k{font:700 var(--size-xs)/1 var(--font-body);text-transform:uppercase;letter-spacing:.1em;color:var(--color-secondary);display:flex;gap:.4em;align-items:center}
+  .path--pb .path__k{color:var(--color-playbook)}
+  .path__go{margin-top:auto;font-weight:700;color:var(--color-primary);display:flex;gap:.4em;align-items:center}
+  .path--pb .path__go{color:var(--color-playbook-text)}
+  .section--dark{background:var(--pine-900);color:#fff}
+  .section--dark h2{color:#fff}
+  .btn--ghost-light{color:#fff;border:1.5px solid rgba(255,255,255,.35);background:transparent}
+  .btn--ghost-light:hover{background:rgba(255,255,255,.1)}
+  .pbgrid{display:grid;gap:var(--space-4);grid-template-columns:repeat(4,1fr)}
+  .pbgrid > :global(:first-child){grid-column:span 2;grid-row:span 2}
+  @media (max-width:900px){.pbgrid{grid-template-columns:1fr 1fr}.pbgrid > :global(:first-child){grid-column:span 2;grid-row:auto}}
+  .why{display:grid;gap:var(--space-10);grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:center}
+  .facts{list-style:none;padding:0;margin:0;display:grid;gap:var(--space-3)}
+  .facts li{display:grid;grid-template-columns:minmax(110px,150px) 1fr;gap:var(--space-4);padding:var(--space-4) var(--space-5);background:var(--color-surface);border-radius:var(--radius-md);border-left:4px solid var(--color-accent)}
+  .facts strong{font-family:var(--font-heading);color:var(--color-heading)}
+  .facts span{color:var(--color-text-muted);font-size:var(--size-sm)}
+  .levels{display:grid;gap:var(--space-10);grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:center}
+  .levels__img :global(img){border-radius:var(--radius-lg)}
+  .starts{display:grid;gap:var(--space-2);margin-top:var(--space-8)}
+  .starts a{display:flex;gap:.6em;align-items:center;font-weight:600;color:var(--color-primary)}
+  .eq h3{font-size:var(--size-lg);margin:0 0 .2em}
+  /* ===== Landing v2: hero con foto, franja de datos, pasos, calculadora ===== */
+  .hero{position:relative;color:#fff;background:var(--pine-900);isolation:isolate;overflow:hidden}
+  .hero__img{position:relative;aspect-ratio:16/10;max-height:42svh;min-height:200px}
+  .hero__img :global(img){width:100%;height:100%;object-fit:cover;display:block}
+  .hero__img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,28,24,.15) 0%,rgba(9,28,24,0) 40%,var(--pine-900) 100%)}
+  .hero__in{position:relative;padding-block:0 calc(var(--space-12) + var(--space-6));margin-top:-1.75rem}
+  .hero h1{color:#fff;font-size:clamp(2rem,8.4vw,2.6rem);line-height:1.04;max-width:20ch;margin:0 0 .4em}
+  .hero h1 span{color:var(--amber-300)}
+  .hero .lead{color:rgba(250,247,240,.9);max-width:56ch;font-size:1rem;margin:0}
+  .hero .eyebrow{color:var(--amber-300);margin:0 0 .6em}
+  .hero__cta{display:grid;gap:var(--space-3);margin:var(--space-5) 0 var(--space-4)}
+  .hero__cta :global(.btn){width:100%;justify-content:center;min-height:48px}
+  .hero__now{display:flex;gap:var(--space-2);align-items:center;font-size:var(--size-sm);overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .hero__now::-webkit-scrollbar{display:none}
+  .hero__now span{color:rgba(250,247,240,.7);margin-right:var(--space-1);white-space:nowrap}
+  .hero__now a{display:inline-flex;gap:.4em;align-items:center;padding:.4em .8em;border-radius:var(--radius-pill);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;text-decoration:none;white-space:nowrap;flex:none}
+  .hero__now a:hover{background:var(--color-playbook);border-color:var(--color-playbook)}
+  .hero__now .more{background:none;border:none;color:var(--amber-300)}
+  .hero__stats{list-style:none;margin:var(--space-6) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}
+  .hero__stats li{display:flex;flex-direction:column;gap:.15em;padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);min-width:0}
+  .hero__stats strong{font:800 var(--size-2xl)/1 var(--font-heading);color:var(--amber-300)}
+  .hero__stats span{font-size:var(--size-xs);line-height:1.35;color:rgba(250,247,240,.82)}
+  @media (min-width:900px){
+    .hero{display:flex;align-items:center;min-height:min(640px,calc(100svh - 120px))}
+    .hero__img{position:absolute;inset:0;aspect-ratio:auto;max-height:none;min-height:0;z-index:-1}
+    .hero__img :global(img){object-position:70% 50%}
+    .hero__img::after{background:linear-gradient(100deg,rgba(9,28,24,.94) 0%,rgba(9,28,24,.82) 34%,rgba(9,28,24,.28) 66%,rgba(9,28,24,.05) 100%),linear-gradient(0deg,rgba(9,28,24,.6) 0%,rgba(9,28,24,0) 35%)}
+    .hero__in{margin-top:0;padding-block:clamp(2.5rem,5vw,4rem) calc(var(--space-12) + var(--space-8));width:100%}
+    .hero h1{font-size:clamp(2.6rem,4.6vw,3.7rem);max-width:none}
+    .hero .lead{font-size:var(--size-lg);max-width:48ch}
+    .hero__cta{grid-auto-flow:column;grid-auto-columns:max-content;margin:var(--space-6) 0 var(--space-5)}
+    .hero__cta :global(.btn){width:auto}
+    .hero__stats{grid-template-columns:repeat(4,minmax(0,1fr));max-width:56rem;margin-top:var(--space-8)}
+  }
+  .steps__grid{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-4);grid-template-columns:repeat(3,minmax(0,1fr))}
+  .step{position:relative;display:flex;flex-direction:column;gap:var(--space-2);height:100%;box-sizing:border-box;padding:var(--space-6);border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-border);text-decoration:none;color:var(--color-text);transition:transform var(--motion-base),box-shadow var(--motion-base);overflow:hidden}
+  .step:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+  .step__n{position:absolute;right:var(--space-4);top:var(--space-2);font:800 4.5rem/1 var(--font-heading);color:var(--color-secondary-soft);pointer-events:none}
+  .step__ic{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:var(--radius-pill);background:var(--color-primary);color:var(--color-on-primary)}
+  .step h3{margin:var(--space-2) 0 0;font-size:var(--size-xl);position:relative}
+  .step p{margin:0;color:var(--color-text-muted);position:relative}
+  .step__go{margin-top:auto;padding-top:var(--space-2);display:flex;gap:.4em;align-items:center;font-weight:700;color:var(--color-primary)}
+  @media (max-width:800px){.steps__grid{grid-template-columns:1fr}.step{padding:var(--space-5)}.step__n{font-size:3.5rem}}
+  .calcteaser .ct{background:linear-gradient(135deg,var(--pine-900),#1d4a3f);border:0;color:#fff;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+  .calcteaser .ct::before{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(252,211,77,.28),transparent 70%);pointer-events:none}
+  .calcteaser .ct h2{color:#fff}
+  .calcteaser .ct :global(.muted){color:rgba(250,247,240,.82)}
+  .calcteaser .ct .eyebrow{color:var(--amber-300)}
+  .ct__form label{color:#fff}
+  .ct__form button{background:var(--amber-300);color:var(--pine-900);border-color:var(--amber-300)}
+  .eq .card{transition:transform var(--motion-base),box-shadow var(--motion-base)}
+  .eq .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+  @media (max-width:899px){.hero .lead{font-size:.95rem}.hero__img{aspect-ratio:16/9}}
+  @media (min-width:900px){.hero__now{flex-wrap:wrap;overflow:visible}}
+</style>
+<style>.trust__box{display:flex;gap:1rem;align-items:flex-start;padding:1.25rem 1.5rem;border:1px solid var(--line, rgba(0,0,0,.12));border-radius:14px;max-width:62rem;margin:0 auto}.trust__box h2{margin:0 0 .4rem;font-size:1.35rem}.trust__box p{margin:0 0 .8rem}</style>

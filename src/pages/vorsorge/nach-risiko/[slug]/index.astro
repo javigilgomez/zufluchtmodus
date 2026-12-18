@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../../layouts/Base.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import Photo from '../../../../components/Photo.astro';
+import Icon from '../../../../components/Icon.astro';
+import Checklist from '../../../../components/Checklist.astro';
+import CategoryCard from '../../../../components/CategoryCard.astro';
+import Newsletter from '../../../../components/Newsletter.astro';
+import AffiliateNote from '../../../../components/AffiliateNote.astro';
+import Faq from '../../../../components/Faq.astro';
+import Sources from '../../../../components/Sources.astro';
+import { RISIKO_EXTRA, CANONICAL_TO_PLAYBOOK } from '../../../../data/risiko-extra';
+import { catById } from '../../../../data/categorias';
+import { SITE } from '../../../../data/site';
+import { PARA } from '../../../../lib/util';
+export async function getStaticPaths() {
+  return (await getCollection('playbooks')).map((pb) => ({ params: { slug: pb.id }, props: { pb } }));
+}
+const { pb } = Astro.props;
+const d = pb.data;
+const equipo = (await getCollection('equipo')).filter((e) => d.comparativas.includes(e.id));
+const n = PARA[pb.id] ?? d.nombre;
+const title = `Vorsorge für ${n}: Checkliste für Basis und Fortgeschrittene`;
+const extra = RISIKO_EXTRA[pb.id];
+const canonicalPath = CANONICAL_TO_PLAYBOOK.includes(pb.id) ? `/notfall/${pb.id}/` : undefined;
+const pageTitle = extra?.title ?? title;
+const pageDesc = extra?.description ?? `Was Sie vorher bereithalten sollten: Basis-Liste für alle und Fortgeschrittenen-Stufe für ${n}. Mit Link zum Ratgeber „Was tun, wenn es passiert“.`;
+const reviewed = new Date(extra?.updated ?? '2026-12-09');
+const crumbs = [{ name: 'Vorsorge', href: '/vorsorge/' }, { name: `Nach Risiko: ${d.nombre}`, href: `/vorsorge/nach-risiko/${pb.id}/` }];
+---
+<Base title={pageTitle} description={pageDesc} canonicalPath={canonicalPath} crumbs={crumbs} image={`/og/notfall-${pb.id}.png`}
+  schema={[{ '@context': 'https://schema.org', '@type': 'Article', headline: pageTitle, inLanguage: 'de', dateModified: (extra ? reviewed : d.actualizado).toISOString(), mainEntityOfPage: `${SITE.url}${canonicalPath ?? `/vorsorge/nach-risiko/${pb.id}/`}`, author: { '@type': 'Organization', name: SITE.name } }, ...(extra ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: extra.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [])]}>
+  <section class="phero">
+    <div class="phero__img"><Photo k={d.photo} eager sizes="100vw" /></div>
+    <div class="container phero__inner">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow"><Icon name={d.icon} size={16} /> Vorsorge nach Risiko</p>
+      <h1>{pageTitle}</h1>
+      <p class="lead">Das sollten Sie <strong>vorher</strong> haben. Wenn es schon passiert, gehen Sie direkt zum <a href={`/notfall/${pb.id}/`} style="color:var(--amber-300)">Krisen-Playbook: {d.nombre}</a>.</p>
+    </div>
+  </section>
+  <div class="container section--tight">
+    <div class="two">
+      <section class="lvl lvl--b">
+        <span class="badge badge--basic"><Icon name="circle-dot" size={12} /> Basis · für alle</span>
+        <h2>Das Unverzichtbare</h2>
+        <Checklist id={`risiko-${pb.id}-b`} items={d.prepara.basico} recommend />
+      </section>
+      <section class="lvl lvl--a">
+        <span class="badge badge--advanced"><Icon name="layers" size={12} /> Fortgeschritten · für mehr Autonomie</span>
+        <h2>Für mehr Unabhängigkeit</h2>
+        <Checklist id={`risiko-${pb.id}-a`} items={d.prepara.avanzado} recommend />
+      </section>
+    </div>
+    <div class="pbcta">
+      <div><p class="eyebrow" style="color:var(--color-playbook)"><Icon name="siren" size={16} /> Krisen-Playbooks</p><h2>Und wenn es passiert? Plan ausgedruckt bereithalten</h2><p class="muted">Schritt für Schritt für die ersten Minuten, Stunden und Tage. Herunterladen und zum Notfallset legen.</p></div>
+      <div class="pbcta__b"><a href={`/notfall/${pb.id}/`} class="btn btn--playbook btn--lg">Zum Ratgeber</a><a href={`/pdf/notfall-${pb.id}.pdf`} class="btn btn--ghost btn--lg" download><Icon name="file-down" size={18} /> PDF</a></div>
+    </div>
+    {extra && extra.sections.map((sec) => (<section class="prose" style="max-width:var(--measure, 72ch)"><h2>{sec.h2}</h2><Fragment set:html={sec.html} /></section>))}
+    {extra && <Faq items={extra.faq} />}
+    {extra && <Sources items={d.fuentes} updated={reviewed} />}
+    <h2>Vorsorge nach Kategorie</h2>
+    <p class="muted">Jede Kategorie hat ihre Basis-Liste und eine Stufe für Fortgeschrittene.</p>
+    <div class="grid grid--4">{d.categorias.map((c) => <CategoryCard c={catById(c)} />)}</div>
+    {equipo.length > 0 && (<><h2 style="margin-top:3rem">Ausrüstung</h2><div class="chips">{equipo.map((e) => <a class="chip" href={`/ausruestung/${e.id}/`}><Icon name="star" size={16} /> {e.data.title}</a>)}</div></>)}
+  </div>
+  <div class="container container--narrow"><AffiliateNote /></div>
+  <Newsletter />
+</Base>
+<style>
+  .two{display:grid;gap:var(--space-6);grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));margin-top:calc(-1*var(--space-12));position:relative}
+  .lvl{background:var(--color-surface);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--shadow-md);border:1px solid var(--color-border)}
+  .lvl--b{border-top:6px solid var(--color-basic)}
+  .lvl--a{border-top:6px solid var(--color-advanced)}
+  .lvl h2{margin:.5em 0 .6em;font-size:var(--size-2xl)}
+  .pbcta{display:flex;justify-content:space-between;align-items:center;gap:var(--space-6);flex-wrap:wrap;background:var(--color-playbook-bg);border:1px solid var(--signal-200);border-radius:var(--radius-lg);padding:var(--space-8);margin:var(--space-12) 0}
+  .pbcta h2{margin:0 0 .3em;font-size:var(--size-2xl)}
+  .pbcta p{margin:0}
+  .pbcta__b{display:flex;gap:var(--space-3);flex-wrap:wrap}
+  .pbcta .btn--ghost{color:var(--color-playbook-text)}
+  .phero .phero__inner{padding-bottom:calc(var(--space-16) + var(--space-4))}
+</style>

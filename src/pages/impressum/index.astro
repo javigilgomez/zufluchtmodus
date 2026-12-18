@@ -1,0 +1,33 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { OWNER, SITE } from '../../data/site';
+---
+<LegalPage title="Impressum" description="Impressum von Zufluchtmodus (zufluchtmodus.de): Anbieterkennzeichnung nach § 5 DDG, Kontakt, Haftungs- und Urheberrechtshinweise." href="/impressum/">
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <p>
+    {OWNER.nombre}<br />
+    {OWNER.strasse}<br />
+    {OWNER.plz} {OWNER.ort}<br />
+    {OWNER.land}
+  </p>
+  <p>Betrieben als privates, nicht gewerblich organisiertes Informationsangebot mit Affiliate-Einnahmen (Amazon-Partnerprogramm).</p>
+  <h2>Kontakt</h2>
+  <p>E-Mail: <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a><br />Website: {SITE.url}</p>
+  <p class="muted small">Wir antworten auf E-Mails in der Regel innerhalb weniger Werktage.</p>
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <p>{OWNER.nombre}, Anschrift wie oben.</p>
+  <h2>Umsatzsteuer-ID</h2>
+  <p>Eine Umsatzsteuer-Identifikationsnummer nach § 27a UStG liegt derzeit nicht vor bzw. wird nicht ausgewiesen.</p>
+  <h2>Hinweis zu den Inhalten (kein Ersatz für amtliche Anweisungen)</h2>
+  <p>Die Inhalte von Zufluchtmodus dienen der allgemeinen Information und Orientierung. <strong>Sie ersetzen weder die Anweisungen von Behörden, Katastrophenschutz, Feuerwehr, Polizei und Rettungsdienst noch ärztlichen oder fachlichen Rat.</strong> Im Notfall wählen Sie die 112 bzw. die 110 und folgen den amtlichen Anweisungen. Wir orientieren uns an Empfehlungen des Bundesamts für Bevölkerungsschutz und Katastrophenhilfe (BBK) und weiterer Stellen, übernehmen aber keine Gewähr für Vollständigkeit, Richtigkeit und Aktualität. Jede Seite nennt das Datum der letzten Überprüfung.</p>
+  <h2>Haftung für Inhalte</h2>
+  <p>Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden entsprechender Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.</p>
+  <h2>Haftung für Links</h2>
+  <p>Unser Angebot enthält Links zu externen Websites Dritter (Behörden, Hersteller, Online-Shops), auf deren Inhalte wir keinen Einfluss haben. Für diese fremden Inhalte können wir keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar. Bei Bekanntwerden von Rechtsverletzungen entfernen wir derartige Links umgehend.</p>
+  <h2>Werbung und Affiliate-Links</h2>
+  <p>Diese Website enthält Werbung in Form von Affiliate-Links zu Amazon.de, gekennzeichnet als „Werbelink“ bzw. mit einem Sternchen (*). Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Mehr dazu unter <a href="/affiliate-hinweis/">Affiliate-Hinweis</a>.</p>
+  <h2>Urheberrecht</h2>
+  <p>Die durch den Seitenbetreiber erstellten Inhalte, Grafiken, das Logo und die PDFs unterliegen dem deutschen Urheberrecht. Fotos und Ressourcen Dritter werden nach den jeweiligen Lizenzen genutzt (siehe <a href="/ueber-uns/#bildnachweise">Bildnachweise</a>). Die PDFs dürfen Sie für den privaten, nicht kommerziellen Gebrauch ausdrucken und weitergeben, sofern die Quelle genannt wird. Beiträge Dritter sind als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.</p>
+  <h2>Verbraucherstreitbeilegung</h2>
+  <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. Verträge mit Verbrauchern schließen wir über diese Website nicht; Käufe erfolgen bei den jeweiligen Händlern (z. B. Amazon).</p>
+</LegalPage>

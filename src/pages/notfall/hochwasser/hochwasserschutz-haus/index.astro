@@ -1,0 +1,155 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import Icon from '../../../../components/Icon.astro';
+import Callout from '../../../../components/Callout.astro';
+import Faq from '../../../../components/Faq.astro';
+import Sources from '../../../../components/Sources.astro';
+import ProductBox from '../../../../components/ProductBox.astro';
+import AffiliateNote from '../../../../components/AffiliateNote.astro';
+import { SITE } from '../../../../data/site';
+import KitFotos from '../../../../components/KitFotos.astro';
+const URL_ = `${SITE.url}/notfall/hochwasser/hochwasserschutz-haus/`;
+const crumbs = [{ name: 'Notfall', href: '/notfall/' }, { name: 'Hochwasser', href: '/notfall/hochwasser/' }, { name: 'Hochwasserschutz fürs Haus', href: '/notfall/hochwasser/hochwasserschutz-haus/' }];
+const title = 'Hochwasserschutz fürs Haus: Sandsäcke, Barrieren, Rückstau und Tauchpumpe im Vergleich';
+const desc = 'Was schützt Keller und Erdgeschoss wirklich vor Hochwasser und Starkregen? Sandsäcke, sandlose Barrieren, Dammbalken, Rückstauverschluss, Wassermelder und Tauchpumpe im Vergleich, mit Mengenrechnung, Checkliste und geprüften Produkten.';
+const vergleich = [
+  ['Sandsäcke (gefüllt)', 'bis ca. 60 cm, darüber nur mit Fachwissen', 'Türen, Kellerfenster, Lichtschächte, Gartentore', 'Günstig, überall bewährt, Säcke leer lagerbar', 'Schwer, Sand nötig, Aufbau dauert, nach Kontakt mit Flutwasser Sondermüll'],
+  ['Sandlose Barrieren (wasseraktiviert)', 'ca. 5 bis 10 cm je Lage', 'Türschwellen, Garagentor, Rinnsale bei Starkregen', 'Leicht, schnell, allein verlegbar', 'Geringe Höhe, nur mit Süßwasser, begrenzt wiederverwendbar'],
+  ['Dammbalken / Schottsystem', 'je nach System 30 cm bis über 1 m', 'Haustür, Kellertür, Garage', 'Hoher, dichter Schutz, schnell eingesetzt', 'Maßanfertigung, Montage am Bauwerk, teurer'],
+  ['Rückstauverschluss', 'schützt gegen Wasser aus dem Kanal', 'Bodenablauf, Keller-WC, Waschmaschine unterhalb der Rückstauebene', 'Wirkt automatisch, oft von der Entwässerungssatzung gefordert', 'Einbau und Wartung durch Fachbetrieb'],
+  ['Tauchpumpe', 'entfernt eingedrungenes Wasser', 'Keller, Lichtschacht, Souterrain', 'Begrenzt den Schaden, Schwimmer schaltet automatisch', 'Braucht Strom, pumpt nicht gegen steigendes Außenwasser an'],
+];
+const menge = [
+  ['Kellertür 1 m breit', '30 cm', 'ca. 10 bis 15'],
+  ['Garagentor 2,5 m breit', '30 cm', 'ca. 25 bis 35'],
+  ['Kellerfenster / Lichtschacht 1 m', '50 cm', 'ca. 20 bis 25'],
+  ['Terrassentür 2 m breit', '20 cm', 'ca. 12 bis 18'],
+];
+const faq = [
+  { q: 'Was hilft am besten gegen Hochwasser im Keller?', a: 'Die Kombination aus drei Dingen: ein funktionierender <strong>Rückstauverschluss</strong> gegen Wasser aus dem Kanal, eine <strong>Barriere</strong> vor Türen, Fenstern und Lichtschächten gegen Oberflächenwasser und eine <strong>Tauchpumpe</strong> für das, was trotzdem hereinkommt. Ein Wassermelder sorgt dafür, dass Sie es früh bemerken.' },
+  { q: 'Wie viele Sandsäcke brauche ich für eine Tür?', a: 'Für eine 1 m breite Tür und rund 30 cm Schutzhöhe rechnen Sie grob mit 10 bis 15 Säcken. Säcke nur zu etwa zwei Dritteln füllen, versetzt wie Mauerwerk legen, festtreten und unten eine Folie einbauen. Die Tabelle im Artikel zeigt weitere Beispiele.' },
+  { q: 'Wo bekomme ich im Notfall Sandsäcke und Sand?', a: 'Bei akuter Gefahr geben viele Gemeinden, Bauhöfe und Feuerwehren gefüllte oder leere Sandsäcke und Sand aus. Darauf sollten Sie sich aber nicht verlassen: Wenn viele gleichzeitig betroffen sind, wird es knapp. Leere Säcke kosten wenig und brauchen kaum Platz, Sand gibt es im Baustoffhandel.' },
+  { q: 'Sind sandlose Sandsäcke eine echte Alternative?', a: 'Für niedrige Höhen ja. Wasseraktivierte Barrieren und Beutel sind leicht und schnell verlegt und eignen sich gut gegen abfließendes Starkregenwasser vor Türschwellen und Garagentoren. Gegen hohes Flusshochwasser reichen sie allein nicht. Sie funktionieren nur mit Süßwasser.' },
+  { q: 'Wer bezahlt Schäden durch Hochwasser und Starkregen?', a: 'Die normale Wohngebäude- und Hausratversicherung deckt Überschwemmung und Rückstau in der Regel nicht ab. Dafür brauchen Sie den Zusatz <strong>Elementarschadenversicherung</strong>. Viele Versicherer verlangen, dass ein vorgeschriebener Rückstauverschluss eingebaut und gewartet ist. Prüfen Sie Ihre Police jetzt, nicht erst bei Warnung.' },
+  { q: 'Darf ich in den überfluteten Keller gehen?', a: 'Nein, solange der Strom nicht sicher abgeschaltet ist. Wasser und Elektrik sind lebensgefährlich. Schalten Sie die Sicherungen nur aus, wenn Sie dabei trocken stehen, sonst Netzbetreiber oder Feuerwehr rufen. Bei steigendem Wasser verlassen Sie den Keller sofort: Türen können durch den Wasserdruck nicht mehr zu öffnen sein.' },
+  { q: 'Funktioniert die Tauchpumpe bei Stromausfall?', a: 'Nur mit Notstrom. Eine Schmutzwasserpumpe mit rund 280 W läuft an einer Powerstation mit ausreichend Dauerleistung und Kapazität, das Kabel muss aber im Trockenen eingesteckt werden. Planen Sie außerdem einen Ablauf für das Wasser: Pumpen gegen steigendes Hochwasser draußen ist sinnlos.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, datePublished: '2026-12-16', dateModified: '2026-12-16', inLanguage: 'de-DE', author: { '@type': 'Organization', name: SITE.name }, publisher: { '@type': 'Organization', name: SITE.name }, mainEntityOfPage: URL_ },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) },
+];
+---
+<Base type="article" title="Hochwasserschutz fürs Haus: Sandsäcke, Barrieren, Pumpe" description={desc} crumbs={crumbs} schema={schema} image="/og/notfall-hochwasser.png">
+  <section class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="waves" size={16} /> Hochwasser · Starkregen · Kaufberatung</p>
+    <h1>Hochwasserschutz fürs Haus: Sandsäcke, Barrieren, Rückstau und Tauchpumpe</h1>
+    <p class="lead">Wasser kommt auf drei Wegen ins Haus: über die Oberfläche durch Türen und Lichtschächte, von unten aus dem Kanal und durch Wände und Boden. Jeder Weg braucht einen anderen Schutz. Dieser Ratgeber zeigt, was im Privathaushalt wirklich hilft, wie viel Sie davon brauchen und was Sie <strong>vor</strong> der nächsten Warnung erledigen sollten.</p>
+    <Callout tone="danger" title="Bei akuter Gefahr gilt: Menschen vor Sachwerten">
+      <ul>
+        <li>Folgen Sie den Anweisungen von Behörden und Feuerwehr. Bei Evakuierung sofort gehen, siehe <a href="/notfall/evakuierung/">Evakuierung</a>.</li>
+        <li>Nicht in überflutete Keller und Tiefgaragen gehen. Lebensgefahr durch Strom und durch Türen, die sich gegen den Wasserdruck nicht mehr öffnen lassen.</li>
+        <li>Nie durch überflutete Straßen oder Unterführungen fahren oder gehen. 30 cm fließendes Wasser können ein Auto wegschwemmen.</li>
+        <li>Notruf 112.</li>
+      </ul>
+    </Callout>
+    <div class="prose">
+      <h2 id="drei-wege">Die drei Wege, auf denen Wasser ins Haus kommt</h2>
+      <p>Beim Weihnachtshochwasser 2023/24 in Niedersachsen, bei den Überschwemmungen in Bayern und Baden-Württemberg im Juni 2024 und im Ahrtal 2021 zeigte sich dasselbe Muster: Viele Schäden entstehen nicht durch die große Flutwelle, sondern durch Wasser, das an unerwarteter Stelle eindringt. Bevor Sie etwas kaufen, klären Sie deshalb, welcher Weg bei Ihnen das Problem ist.</p>
+      <ul>
+        <li><strong>Oberflächenwasser:</strong> Bei Starkregen läuft Wasser über Straße, Hof und Garten und sucht den tiefsten Punkt, also Kellertreppe, Lichtschacht, Garagenrampe oder ebenerdige Terrassentür. Das kann jedes Haus treffen, auch weit weg von Flüssen. Hier helfen <strong>Barrieren</strong>.</li>
+        <li><strong>Rückstau aus dem Kanal:</strong> Ist die Kanalisation voll, drückt das Abwasser durch Bodenabläufe, Keller-WC, Dusche oder Waschmaschinenanschluss zurück ins Haus. Alles, was unterhalb der <strong>Rückstauebene</strong> liegt (meist die Straßenoberkante), ist gefährdet. Hier hilft nur ein <strong>Rückstauverschluss</strong> oder eine Hebeanlage.</li>
+        <li><strong>Grundwasser und Sickerwasser:</strong> Bei lang anhaltendem Hochwasser steigt das Grundwasser und drückt durch Wände und Bodenplatte. Dagegen helfen bauliche Abdichtung und im Ernstfall eine <strong>Tauchpumpe</strong>.</li>
+      </ul>
+      <p>Ob Ihr Grundstück in einem Überschwemmungsgebiet liegt, zeigen die Hochwassergefahrenkarten Ihres Bundeslandes, die Sie über die <a href="https://www.hochwasserzentralen.de/" rel="noopener" target="_blank">Hochwasserzentralen der Länder</a> finden. Viele Städte veröffentlichen außerdem Starkregengefahrenkarten. Einen strukturierten Selbstcheck für Ihr Gebäude bietet der <strong>Hochwasserpass</strong> des HochwasserKompetenzCentrums (HKC).</p>
+
+      <h2 id="vergleich">Schutzmaßnahmen im Vergleich</h2>
+      <table>
+        <thead><tr><th>Maßnahme</th><th>Schutzhöhe / Wirkung</th><th>Geeignet für</th><th>Vorteil</th><th>Nachteil</th></tr></thead>
+        <tbody>{vergleich.map(([a, b, c, d, e]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>)}</tbody>
+      </table>
+      <p>Für die meisten Haushalte ist die sinnvolle Reihenfolge: <strong>1.</strong> Rückstausicherung prüfen lassen, <strong>2.</strong> Wassermelder in den Keller, <strong>3.</strong> Barrieren für die tiefsten Öffnungen bereitlegen, <strong>4.</strong> Tauchpumpe mit Schlauch. Wer direkt an einem Fluss wohnt, sollte zusätzlich über fest angepasste Dammbalken und eine Beratung durch einen Fachbetrieb nachdenken.</p>
+
+      <h2 id="rueckstau">Rückstauverschluss: der unterschätzte Schutz</h2>
+      <p>Wasser aus dem Kanal ist die häufigste Ursache für nasse Keller bei Starkregen und zugleich die am einfachsten vermeidbare. Die Entwässerungssatzungen vieler Gemeinden verpflichten Eigentümer, Abläufe unterhalb der Rückstauebene gegen Rückstau zu sichern. Ohne diesen Schutz zahlt die Kommune bei Rückstauschäden in der Regel nicht, und auch Versicherer können die Leistung kürzen.</p>
+      <ul>
+        <li><strong>Prüfen:</strong> Gibt es im Keller Bodenabläufe, Toiletten, Duschen oder Waschmaschinenabflüsse? Dann fragen Sie, ob ein Rückstauverschluss eingebaut ist und wo er sitzt.</li>
+        <li><strong>Warten:</strong> Rückstauverschlüsse müssen regelmäßig gewartet werden, die Herstellerangaben und die Norm sehen das je nach Typ halbjährlich bis jährlich vor. Eine verdreckte Klappe schließt nicht.</li>
+        <li><strong>Fachbetrieb:</strong> Einbau und Auswahl (fäkalienfrei oder fäkalienhaltig, Hebeanlage) gehören in die Hand eines Sanitärfachbetriebs. Das ist kein Produkt zum Selbsteinbau aus dem Onlinehandel.</li>
+        <li><strong>Bei Warnung:</strong> Verfügt Ihr Verschluss über einen Handverschluss, schließen Sie ihn. Benutzen Sie im Keller dann kein Wasser.</li>
+      </ul>
+
+      <h2 id="sandsaecke">Sandsäcke richtig einsetzen</h2>
+      <p>Sandsäcke sind der Klassiker, weil sie überall funktionieren und die Säcke leer fast nichts kosten. Entscheidend ist die richtige Technik, nicht die Menge:</p>
+      <ol>
+        <li><strong>Nur zu zwei Dritteln füllen</strong> und den Sack nicht zubinden, sondern das offene Ende umschlagen und unter den Sack legen. So passt er sich dem Untergrund an.</li>
+        <li><strong>Folie zuerst:</strong> Eine kräftige Baufolie auf der Wasserseite unter die erste Lage legen und mit hochziehen. Das dichtet deutlich besser ab als Säcke allein.</li>
+        <li><strong>Versetzt legen</strong> wie Mauerwerk, die Fugen überlappen. Jede Lage festtreten.</li>
+        <li><strong>Pyramide statt Turm:</strong> Ab etwa 30 cm Höhe die Basis breiter machen. Eine einreihige Wand über drei Lagen kippt.</li>
+        <li><strong>Lichtschächte</strong> mit Folie abdecken und die Ränder mit Säcken beschweren, oder den Schacht mit Säcken auffüllen.</li>
+      </ol>
+      <p>Grobe Mengen für gängige Öffnungen (Säcke mit ca. 12 bis 15 kg Füllung, Werte als Orientierung):</p>
+      <table>
+        <thead><tr><th>Öffnung</th><th>Schutzhöhe</th><th>Sandsäcke</th></tr></thead>
+        <tbody>{menge.map(([a, b, c]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>)}</tbody>
+      </table>
+      <p>Pro Sack brauchen Sie rund 12 bis 15 kg Sand, für 20 Säcke also etwa 250 bis 300 kg. Lassen Sie Sand nicht monatelang offen im Garten liegen, sondern lagern Sie lieber leere Säcke und klären Sie, wo Sie im Ernstfall Sand bekommen. Mit Flutwasser in Kontakt gekommene Säcke gelten oft als verunreinigt: Fragen Sie Ihre Gemeinde nach der Entsorgung.</p>
+      <AffiliateNote />
+      <ProductBox id="sandsaecke-20x-25x100" />
+
+      <h2 id="sandlos">Sandlose Barrieren: schnell, leicht, aber niedrig</h2>
+      <p>Wasseraktivierte Barrieren enthalten ein Granulat, das Wasser aufnimmt und zu einem Gel aufquillt. Trocken wiegen sie wenige hundert Gramm und passen in jedes Regal, nach einigen Minuten im Wasser sind sie schwer und formstabil. Ihr Platz ist der schnelle Schutz gegen Starkregenwasser, das über Hof und Rampe auf Türschwellen zuläuft, und die erste Reihe vor dem Garagentor, bis Sandsäcke da sind.</p>
+      <p>Seien Sie realistisch: Eine einzelne Barriere bringt nur wenige Zentimeter Höhe. Gegen ein Flusshochwasser, das langsam am Haus steigt, ersetzen sie keinen Sandsackwall und keine Dammbalken. Sie funktionieren nur mit Süßwasser, und ihre Wirkung lässt nach Wochen nach.</p>
+      <ProductBox id="quick-dam-qd610" />
+
+      <h2 id="wassermelder">Wassermelder: früh merken statt knöcheltief stehen</h2>
+      <p>Der günstigste Baustein ist zugleich einer der wirksamsten: Ein Wassermelder am tiefsten Punkt des Kellers, neben Bodenablauf, Heizung oder Waschmaschine, schlägt Alarm, sobald Wasser den Boden erreicht. Das gibt Ihnen Zeit, Sicherungen auszuschalten, Wertvolles nach oben zu bringen und die Pumpe zu starten. Ein batteriebetriebenes Modell ohne WLAN funktioniert auch, wenn Strom und Internet ausgefallen sind.</p>
+      <ProductBox id="abus-hswm10000" />
+
+      <h2 id="tauchpumpe">Tauchpumpe: Wasser wieder hinausbringen</h2>
+      <p>Wenn Wasser im Keller steht, entscheidet die Zeit über die Schadenshöhe. Für Hochwasser und Starkregen brauchen Sie eine <strong>Schmutzwasserpumpe</strong>, keine Klarwasserpumpe, denn das Wasser bringt Laub, Sand und Schlamm mit. Achten Sie auf:</p>
+      <ul>
+        <li><strong>Korngröße:</strong> mindestens 20 mm für Schmutzwasser mit Partikeln.</li>
+        <li><strong>Schwimmerschalter:</strong> Die Pumpe schaltet sich selbst ein und aus und läuft nicht trocken.</li>
+        <li><strong>Fördermenge und -höhe:</strong> Die Herstellerangabe gilt ohne Höhenunterschied. Muss das Wasser aus dem Keller 3 m nach oben, sinkt die Leistung spürbar.</li>
+        <li><strong>Schlauch:</strong> Ein ausreichend langer Schlauch (meist 1 Zoll oder größer) muss bereitliegen, sonst ist die beste Pumpe nutzlos. Leiten Sie das Wasser so ab, dass es nicht zurückläuft.</li>
+        <li><strong>Strom:</strong> Stecker und Verlängerung gehören ins Trockene, abgesichert über einen FI-Schutzschalter. Bei Stromausfall hilft nur eine Notstromquelle, siehe <a href="/notfall/stromausfall/powerstation-stromausfall-kaufberatung/">Powerstation-Kaufberatung</a>.</li>
+      </ul>
+      <p>Wichtig: Pumpen Sie einen Keller bei hohem Grundwasser oder anhaltendem Hochwasser draußen nicht vollständig leer, solange das Wasser außen höher steht. Der Druck von außen kann Wände und Bodenplatte beschädigen. Im Zweifel fragen Sie die Feuerwehr oder einen Statiker.</p>
+      <ProductBox id="kaercher-sp9500-dirt" />
+
+      <h2 id="vor-der-warnung">Was Sie jetzt erledigen sollten, nicht erst bei der Warnung</h2>
+      <ul>
+        <li><strong>Versicherung:</strong> Prüfen Sie, ob Wohngebäude- und Hausratversicherung den Zusatz Elementarschäden enthalten. Nur ein Teil der Gebäude in Deutschland ist dagegen versichert.</li>
+        <li><strong>Dokumente:</strong> Fotografieren Sie Keller und Inventar für den Schadensnachweis. Wichtige Papiere gehören wasserdicht und nach oben, siehe <a href="/vorsorge/dokumente-bargeld/">Dokumente und Bargeld</a>.</li>
+        <li><strong>Nichts Wertvolles in den Keller:</strong> Elektronik, Akten und Erinnerungsstücke in Regale ab 50 cm oder gleich nach oben.</li>
+        <li><strong>Heizöltank sichern:</strong> Tanks im Überschwemmungsgebiet müssen gegen Auftrieb gesichert sein. Auslaufendes Heizöl macht aus einem Wasserschaden oft einen Totalschaden.</li>
+        <li><strong>Warn-Apps:</strong> NINA oder KATWARN mit Ihrem Wohnort einrichten, dazu die Pegelstände Ihres Flusses beobachten. Mehr unter <a href="/warn-apps/">Warn-Apps</a>.</li>
+        <li><strong>Notfallgepäck und Vorrat:</strong> Hochwasser bedeutet oft Stromausfall und verunreinigtes Leitungswasser. Halten Sie Trinkwasser, Lebensmittel und einen gepackten <a href="/vorsorge/notfallrucksack/">Notfallrucksack</a> bereit.</li>
+      </ul>
+
+      <h2 id="checkliste">Checkliste Hochwasserschutz für Haus und Wohnung</h2>
+      <ul>
+        <li>Rückstauverschluss vorhanden, gewartet, Handverschluss bekannt</li>
+        <li>Wassermelder am tiefsten Punkt im Keller, Batterie geprüft</li>
+        <li>Leere Sandsäcke (je Tür 10 bis 15), Baufolie, Schaufel, Arbeitshandschuhe</li>
+        <li>Sandlose Barriere für Garagentor oder Kellertür</li>
+        <li>Schmutzwasser-Tauchpumpe mit Schlauch und FI-geschützter Verlängerung</li>
+        <li>Gummistiefel, Stirnlampe, Eimer, Wischer</li>
+        <li>Wichtige Dokumente wasserdicht und oben gelagert</li>
+        <li>Elementarschadenversicherung geprüft</li>
+        <li>Plan, wo es im Ernstfall Sand gibt (Gemeinde, Bauhof, Baustoffhandel)</li>
+      </ul>
+      <p>Wie Sie sich während eines Hochwassers verhalten und was nach der Flut zu tun ist, lesen Sie im Ratgeber <a href="/notfall/hochwasser/">Hochwasser: Was tun?</a>. Zu Sturm und Starkregen allgemein gibt es den Ratgeber <a href="/notfall/sturm-unwetter/">Sturm und Unwetter</a>.</p>
+    </div>
+    <KitFotos />
+    <Faq items={faq} />
+    <Sources items={[
+      { nombre: 'BBK: Vorsorge und Handeln bei Hochwasser', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Mit-Naturgefahren-umgehen/Hochwasser/hochwasser_node.html' },
+      { nombre: 'Hochwasserzentralen der Länder (Warnungen, Gefahrenkarten)', url: 'https://www.hochwasserzentralen.de/' },
+      { nombre: 'Umweltbundesamt: Hochwasser', url: 'https://www.umweltbundesamt.de/themen/wasser/extremereignisse/hochwasser' },
+      { nombre: 'Kärcher: Technische Daten SP 9.500 Dirt', url: 'https://www.kaercher.com/de/home-garden/pumpen/tauchpumpen/sp-9-500-dirt-16458000.html' },
+    ]} updated={new Date('2026-12-16')} />
+  </section>
+</Base>

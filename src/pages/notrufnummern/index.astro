@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { TELEFONOS } from '../../data/emergencias';
+const crumbs = [{ name: 'Notrufnummern', href: '/notrufnummern/' }];
+const faq = [
+  { q: 'Welche Nummer rufe ich bei einem Notfall in Deutschland an?', a: 'Bei Feuer, medizinischen Notfällen und Unfällen mit Verletzten die <strong>112</strong> (Feuerwehr und Rettungsdienst), bei Straftaten und akuter Gefahr die <strong>110</strong> (Polizei). Beide sind kostenlos und rund um die Uhr erreichbar. Im Zweifel: 112, die Leitstelle verbindet weiter.' },
+  { q: 'Funktioniert der Notruf ohne SIM-Karte oder ohne eigenes Netz?', a: 'Die 112 kann in Deutschland auch ohne SIM-Karte gewählt werden. Fehlt das Netz Ihres Anbieters, kann sich das Handy bei einem anderen verfügbaren Netz einbuchen (Notruf-Roaming). Bei einem flächendeckenden Ausfall kann es aber zu Einschränkungen kommen.' },
+  { q: 'Was ist die 116 117?', a: 'Die 116 117 ist die Nummer des ärztlichen Bereitschaftsdienstes für nicht lebensbedrohliche Beschwerden außerhalb der Sprechzeiten. Bei Lebensgefahr (Herzinfarkt, Schlaganfall, starke Blutung, Bewusstlosigkeit) gilt immer die 112.' },
+  { q: 'Gibt es in Deutschland die Notrufnummer 113?', a: 'Nein. In Deutschland ist die 113 keine Notrufnummer. Im Notfall gelten die <strong>112</strong> (Feuerwehr und Rettungsdienst) und die <strong>110</strong> (Polizei). Die 113 ist in anderen Ländern vergeben, etwa in Italien (Polizei) und in Norwegen (medizinischer Notruf). Im Urlaub in der EU erreichen Sie über die 112 immer eine Notrufzentrale.' },
+  { q: 'Welche Notrufnummern sind in Deutschland rund um die Uhr erreichbar?', a: 'Die 112 und die 110 sind kostenlos und 24 Stunden am Tag erreichbar, auch ohne Guthaben. Rund um die Uhr erreichbar sind außerdem der ärztliche Bereitschaftsdienst 116 117, die Telefonseelsorge 0800 111 0 111 und 0800 111 0 222, das Hilfetelefon Gewalt gegen Frauen 116 016 und der Sperr-Notruf 116 116 für Bank- und Kreditkarten.' },
+  { q: 'Wie rufen gehörlose oder sprachbehinderte Menschen den Notruf?', a: 'Über die Notruf-App <strong>nora</strong> (offizielle Notruf-App der Bundesländer), die auch Standortdaten übermittelt, sowie über das Notruf-Fax. Richten Sie nora vorab ein.' },
+  { q: 'Funktioniert der Notruf bei einem Stromausfall?', a: 'Das Festnetz fällt bei Stromausfall meist aus, weil Router und VoIP-Anschlüsse Strom brauchen. Das Handy funktioniert, solange Mobilfunkmasten Notstrom haben. Bei längeren Ausfällen richten viele Kommunen Notfall-Infopunkte ein, etwa an Feuerwehrhäusern, wo Sie Hilfe rufen können.' },
+];
+---
+<Base title="Notrufnummern Deutschland: 112, 110, 116 117 und alle wichtigen Nummern (Liste)" description="Alle wichtigen Notrufnummern in Deutschland zum Ausdrucken: 112, 110, 116 117, Giftnotruf, Telefonseelsorge, Sperr-Notruf, dazu Österreich und Schweiz. Die fünf W-Fragen beim Notruf und wie Cell-Broadcast-Warnungen funktionieren." crumbs={crumbs}
+  schema={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) }]}>
+  <section class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="phone" size={16} /> Wichtige Nummern</p>
+    <h1>Notrufnummern in Deutschland</h1>
+    <p class="lead">Schreiben Sie sie auf einen Zettel und legen Sie ihn zu Ihrem Notfallset. Fällt Ihr Mobilfunknetz aus, kann die 112 über ein anderes verfügbares Netz funktionieren.</p>
+    <div class="big"><a href="tel:112"><strong>112</strong><span>Europäischer Notruf für Feuerwehr und Rettungsdienst, in ganz Deutschland und der EU. Kostenlos, rund um die Uhr.</span></a></div>
+    <div class="big"><a href="tel:110"><strong>110</strong><span>Polizei-Notruf in Deutschland. Kostenlos, rund um die Uhr.</span></a></div>
+    <div class="tels">
+      {TELEFONOS.map((t) => (
+        <div class="tel"><span class="flag" aria-hidden="true">{t.flag}</span><div><h2>{t.pais}</h2><p class="num">{t.principal}</p><p class="muted small">{t.otros}</p></div></div>
+      ))}
+    </div>
+    <div class="prose">
+      <h2>112 oder 110: Welche Nummer wann?</h2>
+      <p>Die <strong>112</strong> erreicht die Integrierte Leitstelle von Feuerwehr und Rettungsdienst: bei Brand, Rauch, Unfall mit Verletzten, Herz-Kreislauf-Notfällen, Bewusstlosigkeit, Vergiftung, Hochwasser und Eingeschlossenen. Die <strong>110</strong> erreicht die Polizei: bei Straftaten, Gewalt, Einbruch und akuter Gefahr durch Dritte. Die Leitstellen leiten bei Bedarf untereinander weiter. Rufen Sie im Zweifel lieber an.</p>
+      <h2>Weitere wichtige Nummern in Deutschland</h2>
+      <p>Nicht jeder Notfall ist ein Fall für die 112. Diese Nummern sollten ebenfalls auf Ihrem Notfallzettel stehen:</p>
+      <ul>
+        <li><strong>116 117</strong>: ärztlicher Bereitschaftsdienst, wenn die Praxis geschlossen ist und es nicht lebensbedrohlich ist.</li>
+        <li><strong>Giftnotruf</strong>: Die Giftinformationszentren sind nach Bundesländern organisiert und haben eigene Nummern. Suchen Sie die Nummer für Ihr Bundesland heraus und notieren Sie sie vorab.</li>
+        <li><strong>0800 111 0 111</strong> und <strong>0800 111 0 222</strong>: Telefonseelsorge, kostenlos und anonym.</li>
+        <li><strong>116 016</strong>: Hilfetelefon Gewalt gegen Frauen.</li>
+        <li><strong>116 111</strong>: Nummer gegen Kummer für Kinder und Jugendliche.</li>
+        <li><strong>116 116</strong>: Sperr-Notruf für verlorene oder gestohlene Bank- und Kreditkarten.</li>
+        <li><strong>115</strong>: Behördennummer für Fragen an die Verwaltung, kein Notruf.</li>
+      </ul>
+      <p>Bei einem großen Schadensereignis richten Behörden oft eigene Bürgertelefone ein. Die Nummern erfahren Sie über <a href="/warn-apps/">Warn-Apps</a> und das Radio. Tragen Sie die Nummern auch in Ihren <a href="/vorsorge/dokumente-bargeld/">Notfallordner</a> ein, falls das Handy leer ist.</p>
+      <h2>Die fünf W-Fragen beim Notruf</h2>
+      <ol>
+        <li><strong>Wo</strong> ist der Notfall? Ort, Straße, Hausnummer, Etage oder Kilometerangabe.</li>
+        <li><strong>Was</strong> ist passiert? Brand, Unfall, Bewusstlosigkeit …</li>
+        <li><strong>Wie viele</strong> Betroffene oder Verletzte gibt es?</li>
+        <li><strong>Welche Art</strong> von Verletzung oder Gefahr liegt vor?</li>
+        <li><strong>Warten</strong> auf Rückfragen: Legen Sie erst auf, wenn die Leitstelle es sagt.</li>
+      </ol>
+      <h2>Warnungen auf dem Handy: Cell Broadcast und Warn-Apps</h2>
+      <p>Seit 2023 gibt es in Deutschland <strong>Cell Broadcast</strong>: Warnmeldungen werden ohne App und ohne Anmeldung an alle eingeschalteten, kompatiblen Handys in einer betroffenen Funkzelle gesendet. Sie erscheinen mit lautem Signal auch im Lautlos-Modus. Geräte im Flugmodus oder ausgeschaltete Geräte erhalten die Meldung nicht. Wenn Sie eine Warnung erhalten: <strong>lesen und den Anweisungen folgen</strong>. Prüfen Sie in den Systemeinstellungen, dass Notfall- bzw. Extremwarnungen aktiviert sind. Ergänzend sollten Sie eine Warn-App wie NINA oder KATWARN nutzen, mehr dazu auf der Seite <a href="/warn-apps/">Warn-Apps &amp; Warntag</a>.</p>
+      <h2>Notruf bei Stromausfall oder Netzausfall</h2>
+      <p>Bei einem großflächigen Stromausfall funktioniert das Festnetztelefon meist nicht mehr, weil Router und moderne Anschlüsse (VoIP) Strom brauchen. Mobilfunkmasten haben teilweise Notstrom, der aber oft nur für eine begrenzte Zeit reicht. Wählen Sie die 112 trotzdem mehrfach: Ihr Handy versucht, sich in jedes erreichbare Netz einzubuchen. Halten Sie das Telefon geladen und eine <a href="/ausruestung/powerbank/">Powerbank</a> bereit.</p>
+      <p>Fällt die Kommunikation ganz aus, richten viele Städte und Gemeinden <strong>Notfall-Infopunkte</strong> oder Katastrophenschutz-Leuchttürme ein, oft an Feuerwehrhäusern, Rathäusern oder Schulen. Dort können Sie Notrufe absetzen, Informationen erhalten und Hilfe anfordern. Erkundigen Sie sich jetzt bei Ihrer Kommune, wo der nächste Anlaufpunkt liegt, und notieren Sie die Adresse auf Ihrem Notfallzettel. Mehr zur Vorbereitung finden Sie im Ratgeber <a href="/notfall/stromausfall/">Stromausfall</a>.</p>
+      <h2>Ihr Notfallzettel: was draufgehört</h2>
+      <p>Im Ernstfall sind Sie aufgeregt, und das Handy mit allen Kontakten ist vielleicht leer. Ein ausgedruckter Zettel am Kühlschrank und eine Kopie im <a href="/vorsorge/notfallrucksack/">Notfallrucksack</a> helfen allen im Haushalt, auch Kindern und Babysittern:</p>
+      <ul>
+        <li>Ihre vollständige Adresse mit Etage und Klingelname, denn genau das fragt die Leitstelle zuerst.</li>
+        <li>112, 110, 116 117 und die Nummer des Giftnotrufs Ihres Bundeslandes.</li>
+        <li>Hausarzt, Kinderarzt, nächstgelegene Notaufnahme und Apotheke.</li>
+        <li>Hausverwaltung oder Hausmeister, Installateur-Notdienst und die Störungsnummern von Strom- und Gasnetzbetreiber. Gerade bei einem <a href="/notfall/kaelte/rohrbruch-eingefrorene-wasserleitung/">Wasserrohrbruch</a> oder Gasgeruch spart das wertvolle Minuten.</li>
+        <li>Schadenhotline und Versicherungsnummer von Hausrat- und Wohngebäudeversicherung.</li>
+        <li>Zwei Kontaktpersonen außerhalb des Haushalts, davon eine in einer anderen Stadt.</li>
+        <li>Vorerkrankungen, Allergien und Medikamente aller Familienmitglieder.</li>
+      </ul>
+      <h2>Notruf im Ausland und im Auto</h2>
+      <p>Die 112 funktioniert kostenlos in allen Ländern der Europäischen Union und in vielen weiteren Staaten. Im Urlaub müssen Sie sich also keine fremde Nummer merken. Neuere Autos haben zudem das automatische Notrufsystem <strong>eCall</strong>: Seit 2018 ist es in der EU für neue Fahrzeugtypen vorgeschrieben. Bei einem schweren Unfall wählt es selbstständig die 112 und übermittelt Standort und Fahrtrichtung. Über die SOS-Taste im Dachhimmel können Sie den Notruf auch selbst auslösen, etwa wenn Sie einen Unfall beobachten. Was sonst ins Auto gehört, steht unter <a href="/vorsorge/notfallrucksack/auto-notfallausruestung/">Auto-Notfallausrüstung</a>.</p>
+      <h2>Wann Sie nicht die 112 wählen sollten</h2>
+      <p>Die Leitungen der Leitstellen sind bei Großlagen wie Sturm oder Hochwasser schnell überlastet. Wählen Sie die 112 nur bei Gefahr für Leben, Gesundheit oder bedeutende Sachwerte, nicht für Fragen zur Lage, zu Stromausfällen oder zum Wetter. Dafür gibt es Bürgertelefone, die 115 und das Radio. Der Missbrauch von Notrufen ist nach § 145 StGB strafbar. Haben Sie aus Versehen gewählt, legen Sie nicht einfach auf, sondern sagen Sie kurz, dass kein Notfall vorliegt. Sonst muss die Leitstelle zurückrufen oder im Zweifel jemanden schicken.</p>
+      <p>Bei einem Brand in der Wohnung zählt jede Minute: Verlassen Sie zuerst die Wohnung und rufen Sie die 112 von draußen. Was Sie in den ersten Sekunden tun sollten, erklärt der Ratgeber <a href="/vorsorge/sicherheit-zuhause/brandschutz-wohnung/">Wohnungsbrand: Was tun?</a></p>
+      <p class="muted small">Nummern können sich ändern. Prüfen Sie im Zweifel die Angaben der Behörden. Fehler gefunden? <a href="/ueber-uns/#kontakt">Schreiben Sie uns</a>.</p>
+    </div>
+    <Faq items={faq} />
+    <Sources items={[
+      { nombre: 'BBK: Notruf und Notrufnummern', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/vorsorge_node.html' },
+      { nombre: 'EU-Kommission: Die europäische Notrufnummer 112', url: 'https://digital-strategy.ec.europa.eu/de/policies/112' },
+      { nombre: 'Notruf-App nora', url: 'https://www.nora-notruf.de/' },
+    ]} updated={new Date('2026-12-17')} />
+  </section>
+</Base>
+<style>
+  .big a{display:flex;gap:var(--space-5);align-items:center;background:var(--color-playbook);color:#fff;border-radius:var(--radius-lg);padding:var(--space-6);text-decoration:none;margin:var(--space-6) 0}
+  .big strong{font:800 clamp(3rem,8vw,4.5rem)/1 var(--font-heading)}
+  .tels{display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:var(--space-10)}
+  .tel{display:flex;gap:var(--space-4);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-5)}
+  .flag{font-size:2rem;line-height:1}
+  .tel h2{font-size:var(--size-lg);margin:0}
+  .num{font:700 var(--size-2xl)/1.2 var(--font-heading);color:var(--color-playbook-text);margin:.1em 0}
+  .tel p{margin:0}
+</style>

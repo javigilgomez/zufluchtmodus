@@ -1,0 +1,206 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Icon from '../../../components/Icon.astro';
+import Callout from '../../../components/Callout.astro';
+import Faq from '../../../components/Faq.astro';
+import Sources from '../../../components/Sources.astro';
+import CalcCta from '../../../components/CalcCta.astro';
+import ProductBox from '../../../components/ProductBox.astro';
+import AffiliateNote from '../../../components/AffiliateNote.astro';
+import { SITE } from '../../../data/site';
+const URL_ = `${SITE.url}/notvorrat/haltbare-lebensmittel-ohne-kuehlung/`;
+const crumbs = [{ name: 'Notvorrat', href: '/notvorrat/' }, { name: 'Ohne Kühlung', href: '/notvorrat/haltbare-lebensmittel-ohne-kuehlung/' }];
+const title = 'Haltbare Lebensmittel ohne Kühlung: Liste für Notvorrat und Stromausfall';
+const desc = 'Welche Lebensmittel halten ohne Kühlschrank? Liste mit über 40 haltbaren Lebensmitteln ohne Kühlung, was davon ohne Kochen essbar ist, was nach dem Öffnen gilt, 3-Tage-Speiseplan und 10-Tage-Einkaufsliste nach BBK.';
+
+const liste = [
+  ['Knäckebrot, Zwieback, Pumpernickel (Dose oder vakuumiert)', 'ja', '6–12 Monate, Dosenbrot 1–2 Jahre', 'Knäckebrot und Zwieback trocken und luftdicht: Wochen'],
+  ['Haferflocken, Müsli ohne Joghurtstücke, Cornflakes', 'ja (mit H-Milch, Saft oder Wasser)', 'ca. 1 Jahr', 'Wochen, gut verschlossen'],
+  ['Kartoffelpüree-Flocken, Couscous, Instant-Nudeln', 'mit heißem Wasser', '1–2 Jahre', 'Wochen'],
+  ['Reis, Nudeln, Linsen (trocken)', 'nein, kochen', 'mehrere Jahre', 'gekocht: nicht ungekühlt aufheben'],
+  ['Thunfisch, Makrele, Sardinen, Hering (Dose)', 'ja', '3–5 Jahre', 'Reste am selben Tag essen'],
+  ['Fleisch und Wurst in der Dose oder im Glas', 'ja', '2–4 Jahre', 'Reste am selben Tag essen'],
+  ['Kichererbsen, Bohnen, Linsen (Dose)', 'ja, abspülen', '3–4 Jahre', 'Reste am selben Tag essen'],
+  ['Hartwurst am Stück (Salami, Landjäger, Kabanos)', 'ja', 'mehrere Wochen bis Monate, MHD beachten', 'kühl und luftig, Anschnitt zügig essen'],
+  ['Hartkäse am Stück (Parmesan, Bergkäse)', 'ja', 'Wochen, vakuumiert länger', 'in Wachspapier oder Tuch, bei Zimmerwärme in 1–2 Wochen essen'],
+  ['Erdnussbutter, Nussmus', 'ja', '1–2 Jahre', 'Wochen bis Monate'],
+  ['Nüsse, Mandeln, Sonnenblumenkerne', 'ja', '6–12 Monate', 'Wochen, luftdicht'],
+  ['H-Milch, H-Sahne, Pflanzendrink', 'ja', '3–6 Monate (Pflanzendrink oft länger)', 'nur wenige Stunden: kleine Packungen kaufen'],
+  ['Milchpulver, Kondensmilch (Tube oder Dose)', 'ja (Pulver anrühren)', '1–2 Jahre', 'Pulver: Wochen, trocken; Kondensmilch: 1–2 Tage'],
+  ['Gemüsekonserven (Mais, Erbsen, Möhren, Rote Bete im Glas)', 'ja', '2–3 Jahre', 'Reste am selben Tag essen'],
+  ['Sauerkraut, Gewürzgurken, eingelegtes Gemüse', 'ja', '1–2 Jahre', 'im Sud 1–3 Tage, Gurken länger'],
+  ['Tomatenkonserven, passierte Tomaten', 'kalt als Soße möglich', '12–18 Monate', 'Reste am selben Tag essen'],
+  ['Obstkonserven, Apfelmus', 'ja', '1–2 Jahre', 'Reste am selben Tag essen'],
+  ['Trockenobst (Aprikosen, Rosinen, Datteln, Pflaumen)', 'ja', '6–12 Monate', 'Wochen'],
+  ['Kartoffeln, Zwiebeln, Möhren, Weißkohl, Äpfel (frisch)', 'Möhren, Kohl, Äpfel ja', 'Wochen bis Monate (dunkel, kühl, frostfrei)', 'entfällt'],
+  ['Speiseöl, Olivenöl, Butterschmalz, Kokosfett', 'ja', '12–24 Monate', 'Monate, dunkel'],
+  ['Honig, Zucker, Marmelade, Schokolade', 'ja', 'Jahre (Schokolade ca. 1 Jahr)', 'Marmelade: Wochen, sauber entnehmen'],
+  ['Müsliriegel, Kekse, Notration', 'ja', '6 Monate bis 5 Jahre', 'Tage bis Wochen, trocken'],
+  ['Mineralwasser, Saft im Tetrapak', 'ja', 'Wasser 1–2 Jahre (MHD), Saft ca. 1 Jahr', 'Saft geöffnet: 1–2 Tage'],
+];
+const kalt = [
+  ['Frühstück', 'Haferflocken mit H-Milch oder Apfelmus, eine Handvoll Rosinen', 'Knäckebrot mit Erdnussbutter und Honig, Saft', 'Zwieback mit Marmelade, Milchpulver-Kakao (kalt angerührt)'],
+  ['Mittag', 'Kichererbsen aus der Dose mit Thunfisch, Öl, Salz und Mais', 'Pumpernickel mit Hartwurst und Gewürzgurken, Rote Bete', 'Bohnensalat aus der Dose mit Zwiebel, Essig und Öl, Knäckebrot'],
+  ['Abend', 'Makrele in Tomatensoße mit Knäckebrot, Sauerkraut kalt', 'Linsen aus der Dose mit Möhre (geraspelt), Öl und Essig', 'Sardinen in Öl, Hartkäse, Pumpernickel, Apfel'],
+  ['Zwischendurch', 'Nüsse, Trockenobst', 'Müsliriegel, Schokolade', 'Obstkonserve, Kekse'],
+];
+const einkauf = [
+  ['Getränke', '20 Liter', 'Mineralwasser in PET- oder Glasflaschen, Saft im Tetrapak'],
+  ['Getreide, Brot, Kartoffeln, Nudeln, Reis', '3,5 kg', 'Knäckebrot, Zwieback, Dosenbrot oder Pumpernickel, Haferflocken, Kartoffelflocken; Reis und Nudeln nur, wenn Sie draußen kochen können'],
+  ['Gemüse und Hülsenfrüchte', '4,0 kg', 'Kichererbsen, Bohnen, Linsen, Mais, Erbsen, Rote Bete in Dose oder Glas, Sauerkraut, Gewürzgurken, Kartoffeln und Zwiebeln'],
+  ['Obst und Nüsse', '2,5 kg', 'Obstkonserven, Apfelmus, Trockenobst, Nüsse, Äpfel'],
+  ['Milch und Milchprodukte', '2,6 kg', 'H-Milch in kleinen Packungen, Milchpulver, Hartkäse am Stück'],
+  ['Fisch, Fleisch, Eier', '1,5 kg', 'Thunfisch, Makrele, Sardinen, Fleisch im Glas, Hartwurst; Volleipulver statt frischer Eier'],
+  ['Fette und Öle', '0,36 kg', 'Rapsöl oder Olivenöl, Erdnussbutter als Ergänzung'],
+  ['Sonstiges', 'nach Bedarf', 'Honig, Zucker, Salz, Marmelade, Schokolade, Müsliriegel, Instantkaffee, Tee'],
+];
+const faq = [
+  { q: 'Welche Lebensmittel brauchen keine Kühlung?', a: 'Alle Konserven in Dose und Glas, Trockenwaren wie Knäckebrot, Zwieback, Haferflocken, Reis, Nudeln und Hülsenfrüchte, H-Milch und Milchpulver, Nüsse, Trockenobst, Öl, Honig, Zucker, Hartwurst und Hartkäse am Stück sowie robustes Lagergemüse wie Kartoffeln, Zwiebeln, Möhren und Kohl. Entscheidend ist der Hinweis auf der Packung: Steht dort „nach dem Öffnen gekühlt aufbewahren“, gilt die Kühlpflicht erst ab dem Öffnen.' },
+  { q: 'Was kann man ohne Kühlschrank und ohne Kochen essen?', a: 'Fisch- und Fleischkonserven, Kichererbsen und Bohnen aus der Dose, Gemüsekonserven, Sauerkraut, Obstkonserven, Apfelmus, Knäckebrot, Zwieback, Pumpernickel, Haferflocken mit H-Milch, Erdnussbutter, Nüsse, Trockenobst, Hartwurst, Hartkäse, Müsliriegel und Schokolade. Konserven sind bereits gegart und können kalt gegessen werden.' },
+  { q: 'Wie lange hält H-Milch ohne Kühlung?', a: 'Ungeöffnet je nach MHD drei bis sechs Monate bei Zimmertemperatur. Geöffnet gehört sie in den Kühlschrank und hält dort einige Tage. Ohne Kühlung sollten Sie eine geöffnete Packung innerhalb weniger Stunden aufbrauchen. Kaufen Sie für den Stromausfall deshalb kleine Packungen mit 200 oder 500 ml oder nehmen Sie Milchpulver.' },
+  { q: 'Wie lange halten geöffnete Konserven ohne Kühlschrank?', a: 'Rechnen Sie mit wenigen Stunden, im Sommer noch kürzer. Planen Sie die Portionen so, dass eine Dose in einer Mahlzeit leer wird, und kaufen Sie lieber kleine Dosen. Reste füllen Sie in ein sauberes Gefäß um und essen sie, wenn es draußen kalt ist, spätestens am nächsten Tag. Was sauer riecht, gärt oder schäumt, kommt in den Müll.' },
+  { q: 'Kann ich im Winter den Balkon als Kühlschrank nutzen?', a: 'Bei einem Stromausfall im Winter ja, mit Einschränkungen. Ideal sind 2 bis 7 Grad. Stellen Sie die Lebensmittel in eine geschlossene Kühlbox oder Kiste in den Schatten, damit Sonne, Tiere und Frost sie nicht erreichen, und legen Sie ein Thermometer dazu. Bei Dauerfrost gefrieren H-Milch, Getränke und Gemüse, Glasflaschen können platzen.' },
+  { q: 'Wie lange halten Eier ohne Kühlschrank?', a: 'Eier aus dem Handel sind in Deutschland ungewaschen und haben eine natürliche Schutzschicht. Bei kühler Zimmertemperatur halten sie einige Tage bis etwa zwei Wochen gut, laut Vorgabe sollen sie ab dem 18. Tag nach dem Legen aber gekühlt werden. Für den Notvorrat sind Volleipulver oder Eier in anderen Produkten wie Nudeln die bessere Wahl.' },
+  { q: 'Welche Lebensmittel sollte ich bei Stromausfall zuerst essen?', a: 'Zuerst das, was ohne Kühlung schnell verdirbt: Frischfleisch, Hackfleisch, Fisch, Milch, Joghurt, Feinkostsalate und Reste aus dem Kühlschrank. Danach Brot und frisches Obst und Gemüse, zuletzt die Konserven und Trockenwaren. Halten Sie die Kühlschranktür geschlossen, dann bleibt er rund vier Stunden kalt.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, datePublished: '2026-12-14', dateModified: '2026-12-17', inLanguage: 'de-DE', author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }, mainEntityOfPage: URL_ },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base type="article" title={title} description={desc} crumbs={crumbs} schema={schema} image="/og/notvorrat-haltbare-lebensmittel-ohne-kuehlung.png">
+  <section class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="package" size={16} /> Notvorrat · Anleitung</p>
+    <h1>Haltbare Lebensmittel ohne Kühlung: Was ohne Kühlschrank hält</h1>
+    <p class="lead">Fällt der Strom aus, ist der Kühlschrank nach etwa vier Stunden nur noch ein Schrank. Ein guter Notvorrat besteht deshalb fast vollständig aus Lebensmitteln, die keine Kühlung brauchen und im besten Fall sogar ohne Kochen essbar sind. Hier finden Sie die Liste mit Haltbarkeit, die Regeln für geöffnete Packungen, einen Speiseplan für drei Tage ohne Kühlschrank und Herd und die Einkaufsliste für zehn Tage nach BBK.</p>
+    <Callout tone="info" icon="shield" title="Die Grundregel">
+      <p>Kaufen Sie für den Vorrat nur Lebensmittel, auf denen <strong>nicht</strong> „gekühlt lagern“ steht, und zwar in Portionsgrößen, die Sie in einer Mahlzeit aufessen. Das BBK empfiehlt, möglichst viele Vorräte zu wählen, die <strong>ohne Kühlung lagerfähig</strong> und auch <strong>kalt essbar</strong> sind.</p>
+    </Callout>
+    <nav class="toc" aria-label="Inhalt">
+      <strong>Inhalt</strong>
+      <ol>
+        <li><a href="#liste">Liste: haltbar ohne Kühlung</a></li>
+        <li><a href="#ohne-kochen">Ohne Kochen essbar</a></li>
+        <li><a href="#geoeffnet">Nach dem Öffnen</a></li>
+        <li><a href="#frisch">Frisches ohne Kühlschrank lagern</a></li>
+        <li><a href="#nicht">Was ungekühlt nicht geht</a></li>
+        <li><a href="#speiseplan">3-Tage-Speiseplan</a></li>
+        <li><a href="#einkauf">Einkaufsliste für 10 Tage</a></li>
+        <li><a href="#lagerung">Richtig lagern</a></li>
+        <li><a href="#ausruestung">Ausrüstung</a></li>
+        <li><a href="#faq">Häufige Fragen</a></li>
+      </ol>
+    </nav>
+    <div class="prose">
+      <h2>Das Wichtigste in Kürze</h2>
+      <ul>
+        <li><strong>Ohne Kühlung haltbar</strong> sind Konserven, Trockenwaren, H-Milch, Milchpulver, Nüsse, Trockenobst, Öl, Honig, Hartwurst und Hartkäse am Stück sowie Lagergemüse.</li>
+        <li><strong>Kalt essbar</strong> sind alle Konserven, denn sie sind bereits gegart. Dazu Knäckebrot, Zwieback, Pumpernickel, Haferflocken und Erdnussbutter.</li>
+        <li><strong>Die Schwachstelle ist das Öffnen:</strong> Eine offene Dose, eine angebrochene H-Milch oder ein Glas Würstchen braucht danach Kühlung. Kleine Packungen lösen das Problem.</li>
+        <li><strong>Lagerort:</strong> kühl (ideal 10 bis 20 Grad), dunkel, trocken, frostfrei. Nicht neben die Heizung, nicht auf einen warmen Dachboden.</li>
+        <li><strong>Menge:</strong> Das BBK empfiehlt einen Vorrat für 10 Tage, pro Person rund 20 Liter Getränke und etwa 2.200 kcal am Tag. Den genauen Bedarf für Ihren Haushalt berechnet der <a href="/rechner/notvorrat-rechner/">Notvorrat-Rechner</a>.</li>
+      </ul>
+
+      <h2 id="liste">Liste: Haltbare Lebensmittel ohne Kühlung</h2>
+      <p>Die Haltbarkeitsangaben sind typische Werte für ungeöffnete Ware bei Zimmertemperatur. Maßgeblich ist immer das Mindesthaltbarkeitsdatum (MHD) auf Ihrer Packung. Ausführliche Werte und was nach Ablauf des MHD gilt, finden Sie in der Übersicht <a href="/notvorrat/haltbarkeit/">Notvorrat-Haltbarkeit</a>.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Lebensmittel</th><th>ohne Kochen essbar?</th><th>hält ungeöffnet</th><th>nach dem Öffnen ohne Kühlung</th></tr></thead>
+        <tbody>{liste.map(([a, b, c, d]) => <tr><td><strong>{a}</strong></td><td>{b}</td><td>{c}</td><td>{d}</td></tr>)}</tbody>
+      </table></div>
+      <p>Ein unterschätzter Klassiker ist <strong>Brot in der Dose</strong> oder vakuumierter Pumpernickel: Er hält ungeöffnet ein bis zwei Jahre und ersetzt im Notfall das frische Brot, das nach drei, vier Tagen hart oder schimmelig wird. Auch <strong>Hartwurst am Stück</strong> wie Salami oder Landjäger ist durch Trocknung, Salz und Reifung ohne Kühlschrank lange haltbar, solange sie nicht aufgeschnitten in der Wärme liegt. Fragen Sie im Zweifel beim Metzger, wie lange seine Ware ungekühlt hält, und richten Sie sich nach der Angabe auf der Verpackung.</p>
+
+      <h2 id="ohne-kochen">Ohne Kühlung und ohne Kochen: die Kaltküche</h2>
+      <p>Bei einem längeren Stromausfall fällt nicht nur der Kühlschrank aus, sondern auch der Elektroherd. Ein Gaskocher für den Balkon hilft (siehe <a href="/notfall/stromausfall/gaskocher-notfall-kaufberatung/">Gaskocher für den Notfall</a>), aber Ihr Vorrat sollte auch dann funktionieren, wenn Sie gar nicht kochen können. Diese Kombinationen sind sättigend und brauchen nur einen Dosenöffner, einen Löffel und eine Schüssel:</p>
+      <ul>
+        <li><strong>Eiweiß:</strong> Thunfisch, Makrele, Sardinen, Fleisch im Glas, Kichererbsen und Bohnen aus der Dose (abspülen, mit Öl, Essig und Salz anmachen), Erdnussbutter.</li>
+        <li><strong>Kohlenhydrate:</strong> Knäckebrot, Zwieback, Pumpernickel, Haferflocken, Cornflakes, Mais aus der Dose, Obstkonserven.</li>
+        <li><strong>Fett und Energie:</strong> Nüsse, Öl über Salat und Hülsenfrüchten, Schokolade, Müsliriegel.</li>
+        <li><strong>Vitamine:</strong> Sauerkraut (roh enthält es mehr Vitamin C), Rote Bete, Gewürzgurken, Äpfel, Möhren, Saft.</li>
+      </ul>
+      <p>Haferflocken weichen in kalter H-Milch, angerührtem Milchpulver oder Saft in etwa zehn Minuten zu einem Overnight-Porridge auf. Kartoffelpüree-Flocken und Couscous brauchen dagegen heißes Wasser. Planen Sie sie nur ein, wenn Sie sicher Wasser erhitzen können.</p>
+
+      <h2 id="geoeffnet">Nach dem Öffnen: der Schwachpunkt jedes Vorrats</h2>
+      <p>Konserven sind ungeöffnet keimfrei verschlossen. Sobald die Dose offen ist, gelten dieselben Regeln wie für frisch gekochtes Essen: Bei Zimmertemperatur können sich Keime innerhalb weniger Stunden vermehren. Deshalb:</p>
+      <ul>
+        <li><strong>Kleine Dosen und Gläser kaufen</strong>, die eine Person oder Ihre Familie in einer Mahlzeit leer isst. Eine 400-g-Dose Kichererbsen ist für zwei Personen ideal, für Singles eher die 200-g-Dose.</li>
+        <li><strong>H-Milch in 200- oder 500-ml-Packungen</strong> statt Liter, oder Milchpulver, von dem Sie nur anrühren, was Sie trinken.</li>
+        <li><strong>Reste nicht in der Dose lassen</strong>, sondern in ein sauberes, verschließbares Gefäß füllen und so kühl wie möglich stellen. Im Winter reicht dafür oft ein kalter Raum oder der Balkon.</li>
+        <li><strong>Sauber entnehmen:</strong> Immer einen sauberen Löffel benutzen, dann halten Marmelade, Erdnussbutter und Honig auch angebrochen Wochen.</li>
+      </ul>
+
+      <h2 id="frisch">Frisches ohne Kühlschrank lagern</h2>
+      <p>Lagergemüse hielt schon vor dem Kühlschrank den Winter über. Kartoffeln mögen es dunkel bei 4 bis 8 Grad, getrennt von Äpfeln und Zwiebeln, sonst keimen sie schneller. Zwiebeln und Knoblauch brauchen es trocken und luftig. Möhren, Rote Bete und Kohl halten in einem kühlen Keller oder einer Kiste im Treppenhaus mehrere Wochen, Äpfel ebenfalls. Im Stromausfall im Winter ersetzt ein kalter Raum oder der Balkon den Kühlschrank: Eine geschlossene Kühlbox im Schatten mit Thermometer hält Lebensmittel bei 2 bis 7 Grad, ohne dass Sonne, Vögel oder Frost herankommen. Mehr dazu im Ratgeber <a href="/notfall/stromausfall/kuehlschrank-gefriertruhe/">Kühlschrank und Gefriertruhe bei Stromausfall</a>.</p>
+
+      <h2 id="nicht">Was Sie nicht ungekühlt aufbewahren sollten</h2>
+      <ul>
+        <li><strong>Frisches Fleisch, Hackfleisch, Geflügel, frischer Fisch:</strong> zuerst verbrauchen oder durchgaren und am selben Tag essen.</li>
+        <li><strong>Gekochter Reis und gekochte Nudeln:</strong> Sporen von <em>Bacillus cereus</em> überleben das Kochen und bilden bei Zimmertemperatur Giftstoffe. Nur so viel kochen, wie Sie gleich essen.</li>
+        <li><strong>Frischmilch, Joghurt, Quark, Sahne, Weichkäse, Feinkostsalate</strong> mit Mayonnaise.</li>
+        <li><strong>Halbkonserven:</strong> Manche Fischprodukte, Würstchen im Glas oder Antipasti sind nur „Präserven“ und tragen den Hinweis „gekühlt lagern“. Sie gehören nicht in einen Vorrat ohne Kühlung. Prüfen Sie das Etikett beim Kauf.</li>
+        <li><strong>Selbst eingekochte Bohnen, Fleisch und Fisch</strong> ohne sichere Technik: Bei säurearmen Lebensmitteln besteht Botulismusgefahr. Aufgewölbte Deckel und Dosen gehören ungeöffnet in den Müll.</li>
+      </ul>
+
+      <h2 id="speiseplan">Speiseplan: 3 Tage ohne Kühlschrank und Herd</h2>
+      <p>So sieht ein Speiseplan für einen Erwachsenen aus, der vollständig aus ungekühltem Vorrat besteht und ohne Kochen auskommt. Er liefert rund 2.000 bis 2.400 kcal am Tag. Für Kinder passen Sie die Mengen an.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th></th><th>Tag 1</th><th>Tag 2</th><th>Tag 3</th></tr></thead>
+        <tbody>{kalt.map(([a, b, c, d]) => <tr><td><strong>{a}</strong></td><td>{b}</td><td>{c}</td><td>{d}</td></tr>)}</tbody>
+      </table></div>
+      <p>Trinken Sie dazu mindestens 1,5 Liter, das BBK rechnet für Getränke mit 2 Litern pro Person und Tag. Wasser und Getränke lagern Sie wie im Ratgeber <a href="/ausruestung/wasser-lagern/">Wasser lagern</a> beschrieben.</p>
+
+      <h2 id="einkauf">Einkaufsliste für 10 Tage ohne Kühlung (1 Person)</h2>
+      <p>Die Mengen stammen aus der Checkliste des BBK für einen Vorrat von zehn Tagen. In der rechten Spalte stehen Varianten, die ohne Kühlung auskommen. Für die vollständige Liste zum Abhaken gehen Sie zur <a href="/notvorrat/">Notvorrat-Liste nach BBK</a> oder laden die <a href="/downloads/notvorrat-checkliste/">Notvorrat-Checkliste als PDF</a> herunter.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Warengruppe</th><th>Menge (BBK)</th><th>ohne Kühlung zum Beispiel</th></tr></thead>
+        <tbody>{einkauf.map(([a, b, c]) => <tr><td><strong>{a}</strong></td><td>{b}</td><td>{c}</td></tr>)}</tbody>
+      </table></div>
+      <p>Für mehrere Personen multiplizieren Sie die Mengen. Wer über zehn Tage hinaus plant, findet im <a href="/notvorrat/6-monate-vorrat-konserven/">Vorrat für 6 Monate</a> die Rechnung mit Kalorien und Vitaminen. Spezielle Notrationen mit fünf Jahren Haltbarkeit vergleicht der Ratgeber <a href="/ausruestung/notnahrung/">Notnahrung und Notration</a>.</p>
+
+      <h2 id="lagerung">Richtig lagern: kühl, dunkel, trocken, rotieren</h2>
+      <ul>
+        <li><strong>Temperatur:</strong> 10 bis 20 Grad sind ideal. Wärme verkürzt die Haltbarkeit, Frost lässt Konserven und Getränke platzen.</li>
+        <li><strong>Licht und Feuchtigkeit:</strong> Öl, Nüsse und Haferflocken werden durch Licht und Wärme schneller ranzig. Feuchte Keller lassen Dosen rosten und Kartons schimmeln.</li>
+        <li><strong>Schädlinge:</strong> Mehl, Haferflocken, Reis und Nüsse in dicht schließende Dosen oder Gläser umfüllen, das hält Lebensmittelmotten fern.</li>
+        <li><strong>Rotation:</strong> Neue Ware nach hinten, älteste nach vorn („first in, first out“). Essen Sie den Vorrat im Alltag mit und kaufen Sie nach. Das BBK nennt das einen „lebenden Vorrat“.</li>
+        <li><strong>Prüfen:</strong> Zweimal im Jahr, etwa bei der Zeitumstellung, MHDs kontrollieren und auf eine Einkaufsliste schreiben, was ersetzt werden muss.</li>
+      </ul>
+
+      <h2 id="ausruestung">Ausrüstung: was Sie zusätzlich brauchen</h2>
+      <p>Die Lebensmittel kaufen Sie am günstigsten im Supermarkt. Ohne diese Helfer nützt der beste Vorrat aber wenig. Die Produkte haben wir im Dezember 2026 auf Amazon.de geprüft:</p>
+    </div>
+    <AffiliateNote />
+    <ProductBox id="wmf-dosenoeffner" />
+    <ProductBox id="campingaz-camp-bistro-3-de" />
+    <ProductBox id="storicans-dosenregal" />
+    <div class="prose">
+      <p class="muted small">Gaskocher nur im Freien oder auf dem offenen Balkon betreiben, nie in der Wohnung: Es besteht Lebensgefahr durch Kohlenmonoxid. Mehr im Ratgeber <a href="/notfall/stromausfall/heizen-ohne-strom-winter/">Heizen ohne Strom</a>.</p>
+      <h2>Weiterlesen</h2>
+      <ul>
+        <li><a href="/notvorrat/">Notvorrat-Liste nach BBK (10 Tage)</a></li>
+        <li><a href="/notvorrat/haltbarkeit/">Notvorrat-Haltbarkeit</a>: wie lange Nudeln, Reis, Konserven und Wasser halten</li>
+        <li><a href="/notfall/stromausfall/">Stromausfall: was tun?</a></li>
+        <li><a href="/notfall/stromausfall/kuehlschrank-gefriertruhe/">Kühlschrank und Gefriertruhe bei Stromausfall</a></li>
+        <li><a href="/vorsorge/lebensmittel/">Lebensmittel-Vorsorge</a></li>
+        <li><a href="/start/72-stunden-kit/">72-Stunden-Kit</a>: der erste Schritt</li>
+      </ul>
+    </div>
+    <CalcCta level={1} text="Wie viel brauchen Sie genau? Der Notvorrat-Rechner erstellt eine Einkaufsliste in ganzen Packungen für Ihren Haushalt." />
+    <div id="faq"><Faq items={faq} /></div>
+    <Sources items={[
+      { nombre: 'BBK: Bevorraten – Lebensmittel und Getränke für den Notfall', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/Bevorraten/bevorraten.html' },
+      { nombre: 'BBK: Ratgeber für Notfallvorsorge und richtiges Handeln in Notsituationen', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Ratgeber-Checkliste/ratgeber-checkliste_node.html' },
+      { nombre: 'BLE: Vorratstabelle (Ernährungsvorsorge)', url: 'https://www.ernaehrungsvorsorge.de/private-vorsorge/notvorrat/vorratstabelle/' },
+      { nombre: 'Verbraucherzentrale: Konserven – Haltbarkeit und Lagerung', url: 'https://www.verbraucherzentrale.de/wissen/lebensmittel/auswaehlen-zubereiten-aufbewahren/konserven-alles-zu-haltbarkeit-und-lagerung-58933' },
+      { nombre: 'BfR: Bacillus cereus in Lebensmitteln', url: 'https://www.bfr.bund.de/de/a-z_index/bacillus_cereus-129803.html' },
+      { nombre: 'LAVES Niedersachsen: Finger weg von aufgetriebenen Konserven (Botulismus)', url: 'https://www.laves.niedersachsen.de/startseite/lebensmittel/lebensmittelhygiene/finger-weg-von-aufgetriebenen-konserven-und-aufgegangenen-weckglasern-es-konnte-clostridium-botulinum-dahinter-stecken-164410.html' },
+    ]} updated={new Date('2026-12-17')} />
+  </section>
+</Base>
+<style>
+  .toc{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4) var(--space-5);margin:var(--space-6) 0}
+  .toc ol{margin:.5em 0 0;padding-left:1.25em;columns:2 260px;font-size:var(--size-sm)}
+  .toc li{margin:.15em 0}
+  .table-scroll{overflow-x:auto}
+</style>

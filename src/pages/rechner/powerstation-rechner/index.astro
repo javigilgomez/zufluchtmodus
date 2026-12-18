@@ -1,0 +1,188 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Icon from '../../../components/Icon.astro';
+import Faq from '../../../components/Faq.astro';
+import { prodById } from '../../../data/products';
+import { AFFILIATE, amazonAsinUrl } from '../../../data/site';
+const picks = [
+  { id: 'jackery-explorer-240-v2-de', wh: 256, fuer: 'Bis ca. 250 Wh: Router, Handys, LED-Licht für einen Abend bis einen Tag' },
+  { id: 'ecoflow-river-2-pro-asin-de', wh: 768, fuer: 'Bis ca. 750 Wh: zusätzlich Kühlschrank stundenweise, Laptop, CPAP über Nacht' },
+  { id: 'ecoflow-delta-3-plus-asin-de', wh: 1024, fuer: 'Bis ca. 1.000 Wh: Kühlschrank, Router und Licht über 1–2 Tage' },
+  { id: 'ecoflow-delta-2-max-asin-de', wh: 2048, fuer: 'Ab ca. 1.100 Wh bis 2.000 Wh: Kühlschrank, Router, Licht und Laptop über 2–3 Tage' },
+].map((x) => ({ ...x, p: prodById(x.id) }));
+const crumbs = [{ name: 'Rechner', href: '/rechner/' }, { name: 'Powerstation-Rechner', href: '/rechner/powerstation-rechner/' }];
+const devs = [
+  { id: 'movil', n: 'Handy laden (komplette Ladung)', wh: 15, unit: 'Ladungen' },
+  { id: 'router', n: 'WLAN-Router + Glasfaser-Modem (ONT)', w: 15 },
+  { id: 'led', n: 'LED-Lampe', w: 8 },
+  { id: 'portatil', n: 'Laptop', w: 50 },
+  { id: 'nevera', n: 'Kühlschrank (realer Durchschnitt)', w: 60 },
+  { id: 'cpap', n: 'CPAP-Gerät ohne Befeuchter', w: 40 },
+  { id: 'ventilador', n: 'Ventilator', w: 40 },
+];
+const faq = [
+  { q: 'Wie berechne ich die Laufzeit einer Powerstation?', a: 'Laufzeit in Stunden = Kapazität in Wh × 0,85 ÷ Verbrauch in Watt. Die 0,85 stehen für die Verluste im Wechselrichter, die in der Praxis meist zwischen 10 und 20 Prozent liegen. Beispiel: Eine Powerstation mit 1.024 Wh versorgt einen Router mit 15 W und eine LED-Lampe mit 8 W (zusammen 23 W) rund 38 Stunden lang.' },
+  { q: 'Wie lange hält eine Powerstation mit 2.000 Wh?', a: 'Rund 1.700 Wh sind nutzbar. Damit läuft ein Kühlschrank mit durchschnittlich 60 W etwa 28 Stunden, ein Router mit 15 W gut 110 Stunden und ein Laptop mit 50 W etwa 34 Stunden. Laufen mehrere Geräte gleichzeitig, addieren Sie die Watt und teilen die nutzbare Kapazität durch die Summe.' },
+  { q: 'Reicht eine Powerstation für den Kühlschrank?', a: 'Ja, wenn zwei Werte passen: Die Dauerleistung des Wechselrichters muss über dem Anlaufstrom des Kompressors liegen, der kurz ein Vielfaches des Normalverbrauchs betragen kann. Und die Kapazität bestimmt, wie lange es reicht. Praktisch ist es, den Kühlschrank nur stundenweise zu betreiben und die Tür geschlossen zu halten.' },
+  { q: 'Wie viele Handy-Ladungen schafft eine Powerbank mit 20.000 mAh?', a: 'Eine Powerbank mit 20.000 mAh hat bei 3,7 V rund 74 Wh. Abzüglich der Verluste bleiben etwa 60 Wh. Bei einem Handy-Akku mit rund 15 Wh sind das ungefähr vier volle Ladungen.' },
+  { q: 'Kann ich mit einer Powerstation heizen?', a: 'Nur sehr eingeschränkt. Heizlüfter, Wasserkocher oder Kochplatten brauchen oft 1.000 bis 3.000 W und leeren auch große Akkus in kurzer Zeit. Für Wärme bei Stromausfall sind warme Kleidung, Decken und ein einzelner beheizter Raum sinnvoller.' },
+  { q: 'Wie rechne ich mAh in Wh um?', a: 'Multiplizieren Sie die Kapazität in mAh mit der Nennspannung von 3,7 V und teilen Sie durch 1.000. Beispiel: 10.000 mAh × 3,7 V ÷ 1.000 = 37 Wh. Bei Powerstations steht die Kapazität meist direkt in Wh im Datenblatt.' },
+];
+const schema = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Powerstation-Rechner', url: 'https://zufluchtmodus.de/rechner/powerstation-rechner/', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Alle', inLanguage: 'de', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, description: 'Berechnet die Laufzeit einer Powerstation oder Powerbank bei Stromausfall: Kapazität in Wh × 0,85 ÷ Verbrauch in Watt.' }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title="Powerstation-Rechner: Laufzeit berechnen (Kühlschrank, Router, CPAP)" description="Powerstation-Laufzeit berechnen: Wie viele Stunden versorgt eine Powerstation oder Powerbank bei Stromausfall Kühlschrank, Router, Licht, Laptop oder CPAP? Mit Formel und Beispielen für 1.000 und 2.000 Wh." crumbs={crumbs} schema={schema}>
+  <section class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="battery-charging" size={16} /> Rechner</p>
+    <h1>Wie lange hält mein Akku?</h1>
+    <p class="lead">Wählen Sie die Kapazität und was Sie anschließen wollen. Wir rechnen mit einem realen Wirkungsgrad von 85 % (Wandlerverluste sind normal). Die Verbrauchswerte sind Richtwerte: Prüfen Sie das Typenschild Ihrer Geräte.</p>
+    <form id="bat" class="bat">
+      <label class="cap">Akkukapazität (Wh)
+        <input type="number" name="wh" min="20" max="10000" value="1024" />
+        <small>Eine Powerbank mit 20.000 mAh ≈ 74 Wh. Die Kapazität in Wh steht im Datenblatt des Herstellers.</small>
+      </label>
+      <fieldset>
+        <legend>Gleichzeitig angeschlossene Geräte</legend>
+        {devs.filter((d) => d.w).map((d) => (
+          <label class="dev"><span>{d.n}</span><span class="w"><input type="number" name={`w-${d.id}`} value={d.w} min="0" max="3000" aria-label={`Watt ${d.n}`} /> W</span><span class="qty"><input type="number" name={`q-${d.id}`} value={d.id === 'router' || d.id === 'led' ? 1 : 0} min="0" max="10" aria-label={`Anzahl ${d.n}`} /> Stk.</span></label>
+        ))}
+      </fieldset>
+    </form>
+    <div class="res" aria-live="polite">
+      <div><strong id="h">–</strong><span>Stunden Laufzeit</span></div>
+      <div><strong id="w">–</strong><span>W Gesamtverbrauch</span></div>
+      <div><strong id="m">–</strong><span>Handy-Ladungen (wenn nur Handys laden)</span></div>
+    </div>
+    <section class="pspick" aria-labelledby="pspick-h">
+      <h2 id="pspick-h">Passende Powerstations für Ihr Ergebnis</h2>
+      <p class="small">Die zur eingegebenen Kapazität passende Größe wird markiert. Alle mit LiFePO4-Akku; Daten laut Hersteller.</p>
+      <div class="pspick__grid">
+        {picks.map((x) => (
+          <div class="pspick__card" data-wh={x.wh}>
+            <p class="pspick__cap">ca. {x.wh.toLocaleString('de-DE')} Wh</p>
+            <h3>{x.p.nombre}</h3>
+            <p class="small">{x.fuer}</p>
+            {AFFILIATE.enabled && <a class="btn btn--accent btn--sm" href={amazonAsinUrl(String(x.p.asin))} rel={AFFILIATE.rel} target="_blank" data-product={x.p.nombre}>Bei Amazon ansehen</a>}
+          </div>
+        ))}
+      </div>
+      <p class="small">Mehr Größen, Kühlschrank-Tipps und Vergleich: <a href="/notfall/stromausfall/powerstation-stromausfall-kaufberatung/">Powerstation-Kaufberatung</a> · <a href="/ausruestung/powerstation/">Powerstations im Vergleich</a>. <span class="muted">*Werbelinks</span></p>
+    </section>
+    <p class="muted small">Ein Kühlschrank verbraucht nicht dauerhaft: Der Kompressor schaltet sich ein und aus. Wir nehmen deshalb im Mittel 60 W an, der Anlaufstrom kann aber mehrere Hundert Watt betragen. Prüfen Sie, ob Ihre Powerstation ihn verkraftet.</p>
+    <div class="prose">
+      <h2>So berechnen Sie die Laufzeit einer Powerstation</h2>
+      <p>Die Formel ist einfach: <strong>Kapazität in Wh × 0,85 ÷ Verbrauch in Watt = Laufzeit in Stunden</strong>. Die Kapazität steht im Datenblatt, den Verbrauch Ihrer Geräte finden Sie auf dem Typenschild oder messen ihn mit einem Steckdosen-Messgerät. Der Faktor 0,85 berücksichtigt die Verluste im Wechselrichter.</p>
+      <table>
+        <thead><tr><th>Gerät (Richtwert)</th><th>Verbrauch</th><th>1.000 Wh</th><th>2.000 Wh</th></tr></thead>
+        <tbody>
+          <tr><td>WLAN-Router mit Modem</td><td>15 W</td><td>ca. 57 h</td><td>ca. 113 h</td></tr>
+          <tr><td>LED-Lampe</td><td>8 W</td><td>ca. 106 h</td><td>ca. 213 h</td></tr>
+          <tr><td>Kühlschrank (Mittelwert)</td><td>60 W</td><td>ca. 14 h</td><td>ca. 28 h</td></tr>
+          <tr><td>Laptop</td><td>50 W</td><td>ca. 17 h</td><td>ca. 34 h</td></tr>
+          <tr><td>CPAP-Gerät ohne Befeuchter</td><td>40 W</td><td>ca. 21 h</td><td>ca. 43 h</td></tr>
+        </tbody>
+      </table>
+      <p>Die Werte gelten, wenn nur dieses Gerät läuft. Für ein medizinisches Gerät wie ein CPAP sprechen Sie die Notstromversorgung mit Ihrer Ärztin oder Ihrem Arzt und dem Hersteller ab.</p>
+      <h2>Powerstation für den Kühlschrank: worauf achten?</h2>
+      <p>Ein Kühlschrank zieht beim Anlaufen des Kompressors kurz deutlich mehr Leistung als im Durchschnitt. Achten Sie deshalb auf ausreichend Dauer- und Spitzenleistung des Wechselrichters und auf eine reine Sinuswelle. Um Strom zu sparen, lassen Sie die Tür zu und betreiben den Kühlschrank im Wechsel mit anderen Geräten. Wie lange Kühlschrank und Gefriertruhe ohne Strom kalt bleiben, steht im Ratgeber <a href="/notfall/stromausfall/kuehlschrank-gefriertruhe/">Kühlschrank bei Stromausfall</a>. Mehr dazu im <a href="/notfall/stromausfall/">Stromausfall-Ratgeber</a> und in der <a href="/vorsorge/strom-licht/">Checkliste Strom und Licht</a>.</p>
+
+      <h2>Vom Typenschild zur Wattzahl: Verbrauch richtig ermitteln</h2>
+      <p>Die Laufzeit steht und fällt mit dem Verbrauch, den Sie eintragen. Viele Geräte nennen auf dem Typenschild oder Netzteil die <strong>maximale Leistungsaufnahme</strong>, nicht den Durchschnitt im Betrieb. Ein Laptop-Netzteil mit 65 W lädt zum Beispiel nur zeitweise mit voller Leistung. Umgekehrt gibt es Geräte, die im Datenblatt sparsam wirken, beim Start aber kurz viel Strom ziehen.</p>
+      <ul>
+        <li><strong>Typenschild:</strong> Steht dort eine Angabe in Volt und Ampere, multiplizieren Sie beide Werte. 12 V × 2 A ergeben 24 W.</li>
+        <li><strong>Steckdosen-Messgerät:</strong> Am genauesten ist eine Messung über einige Stunden, besonders bei Kühlschrank, Router und Ladegeräten.</li>
+        <li><strong>Jahresverbrauch:</strong> Bei Kühl- und Gefriergeräten steht der Jahresverbrauch in kWh auf dem Energielabel. Teilen Sie den Wert durch 365 und durch 24, dann erhalten Sie den mittleren Verbrauch in kW, mal 1.000 in Watt. Ein Gerät mit 350 kWh im Jahr braucht im Mittel etwa 40 W.</li>
+        <li><strong>mAh und Wh:</strong> Powerbanks werden oft in mAh angegeben. Wh = mAh × 3,7 V ÷ 1.000. Eine Powerbank mit 20.000 mAh hat also rund 74 Wh.</li>
+      </ul>
+
+      <h2>Beispielhaushalte: So planen Sie Ihren Bedarf</h2>
+      <p>Die folgenden Beispiele zeigen, wie sich der Verbrauch summiert. Sie sind Rechenbeispiele mit den Richtwerten des Rechners, keine Messwerte. Die Laufzeit ergibt sich jeweils aus Kapazität × 0,85 ÷ Gesamtverbrauch.</p>
+      <table>
+        <thead><tr><th>Szenario</th><th>Geräte</th><th>Verbrauch gesamt</th><th>500 Wh</th><th>1.000 Wh</th><th>2.000 Wh</th></tr></thead>
+        <tbody>
+          <tr><td>Erreichbar bleiben</td><td>Router mit Modem (15 W), eine LED-Lampe (8 W)</td><td>23 W</td><td>ca. 18 h</td><td>ca. 37 h</td><td>ca. 74 h</td></tr>
+          <tr><td>Homeoffice am Abend</td><td>Router (15 W), LED (8 W), Laptop (50 W)</td><td>73 W</td><td>ca. 6 h</td><td>ca. 12 h</td><td>ca. 23 h</td></tr>
+          <tr><td>Lebensmittel schützen</td><td>Kühlschrank im Mittel (60 W)</td><td>60 W</td><td>ca. 7 h</td><td>ca. 14 h</td><td>ca. 28 h</td></tr>
+          <tr><td>Nacht mit Atemtherapie</td><td>CPAP ohne Befeuchter (40 W), LED (8 W)</td><td>48 W</td><td>ca. 9 h</td><td>ca. 18 h</td><td>ca. 35 h</td></tr>
+          <tr><td>Familie im Winter</td><td>Router (15 W), zwei LED (16 W), Kühlschrank zeitweise, Laptop (50 W)</td><td>ca. 140 W</td><td>ca. 3 h</td><td>ca. 6 h</td><td>ca. 12 h</td></tr>
+        </tbody>
+      </table>
+      <p>In der Praxis laufen nicht alle Geräte rund um die Uhr. Wer den Kühlschrank nur zeitweise anschließt, Lampen nur bei Bedarf einschaltet und Handys gezielt lädt, kommt mit derselben Kapazität deutlich länger aus.</p>
+
+      <h2>Prioritäten bei Stromausfall: Was zuerst versorgen?</h2>
+      <p>Das BBK rät, sich auf einen Stromausfall vorzubereiten und wichtige Geräte und Informationsquellen unabhängig vom Netz zu halten. Eine Powerstation ist dabei nur ein Baustein. Legen Sie vorher fest, welche Geräte Vorrang haben:</p>
+      <ol>
+        <li><strong>Medizinische Geräte</strong> wie CPAP, Sauerstoffgeräte oder Ernährungspumpen. Klären Sie die Versorgung vorher mit Arzt, Krankenkasse oder dem Versorger des Geräts.</li>
+        <li><strong>Information und Kommunikation:</strong> Handy laden und, falls möglich, den Router. Ein batteriebetriebenes Radio ist sparsamer und gehört trotzdem dazu. Siehe <a href="/ausruestung/kurbelradio/">Kurbelradio</a>.</li>
+        <li><strong>Licht:</strong> LED-Lampen und Stirnlampen brauchen wenig Strom. Mehr unter <a href="/ausruestung/stirnlampen/">Stirnlampen</a>.</li>
+        <li><strong>Kühlung:</strong> Kühlschrank und Gefriertruhe nur so lange wie nötig. Wie lange Lebensmittel ohne Strom kalt bleiben, lesen Sie unter <a href="/notfall/stromausfall/kuehlschrank-gefriertruhe/">Kühlschrank und Gefriertruhe bei Stromausfall</a>.</li>
+        <li><strong>Alles andere</strong> wie Fernseher, Spielekonsole oder Kaffeemaschine nur, wenn noch Reserve da ist.</li>
+      </ol>
+
+      <h2>Was eine Powerstation nicht leisten kann</h2>
+      <p>Heizgeräte, Wasserkocher, Kochplatten, Haartrockner und Durchlauferhitzer haben oft 1.000 bis 3.000 W Leistung. Sie leeren selbst große Akkus in kurzer Zeit und können die Leistungsgrenze des Wechselrichters überschreiten. Für Wärme im Winter sind Decken, warme Kleidung und ein beheizter Raum sinnvoller. Hinweise dazu gibt der Ratgeber <a href="/notfall/stromausfall/heizen-ohne-strom-winter/">Heizen ohne Strom im Winter</a>. Für eine Versorgung des ganzen Hauses über längere Zeit kommen eher Notstromaggregate in Frage, die aber Benzin brauchen und nur im Freien betrieben werden dürfen. Mehr dazu unter <a href="/notfall/stromausfall/notstromaggregat-zuhause/">Notstromaggregat zu Hause</a>.</p>
+
+      <h2>Powerstation in der Mietwohnung: sicher nutzen und lagern</h2>
+      <ul>
+        <li><strong>Standort:</strong> trocken, gut belüftet, nicht in der prallen Sonne und nicht direkt an der Heizung. Lüftungsschlitze freihalten.</li>
+        <li><strong>Keine Abgase:</strong> Eine Powerstation erzeugt im Gegensatz zu einem Benzinaggregat kein Kohlenmonoxid und kann in der Wohnung stehen. Laden Sie sie aber nicht in Fluchtwegen wie dem Treppenhaus.</li>
+        <li><strong>Laden:</strong> Laden Sie die Powerstation regelmäßig nach, etwa alle drei Monate, und nach jedem Einsatz. Viele Hersteller empfehlen, Akkus nicht dauerhaft ganz leer zu lagern.</li>
+        <li><strong>Kabel:</strong> Nutzen Sie unbeschädigte Kabel und Mehrfachsteckdosen mit passender Belastbarkeit. Keine Kabel unter Teppichen quetschen.</li>
+        <li><strong>Balkonkraftwerk:</strong> Viele Powerstations lassen sich über Solarpanels nachladen. Ob und wie das in Ihrer Mietwohnung erlaubt ist, klären Sie mit dem Vermieter.</li>
+      </ul>
+
+      <h2>Laufzeit verlängern: praktische Tipps</h2>
+      <ul>
+        <li>Schalten Sie den Wechselrichter bzw. die 230-V-Steckdosen ab, wenn Sie nur USB-Geräte laden. Das spart Leerlaufverluste.</li>
+        <li>Nutzen Sie USB-C statt Steckernetzteilen, wo es geht.</li>
+        <li>Laden Sie Powerbanks und Handys tagsüber, wenn Sie Solar nutzen, und sparen Sie die Kapazität für die Nacht.</li>
+        <li>Stellen Sie Kühlgeräte auf eine mittlere Temperatur und öffnen Sie die Tür selten.</li>
+        <li>Kombinieren Sie Powerstation und <a href="/ausruestung/powerbank/">Powerbank</a>: Laden Sie die Powerbank an der Powerstation und nehmen Sie sie mit.</li>
+        <li>Planen Sie mit einem Puffer von etwa 20 Prozent, weil Akkus mit der Zeit an Kapazität verlieren und Kälte die nutzbare Kapazität senkt.</li>
+      </ul>
+      <p>Welche Geräte für welchen Haushalt sinnvoll sind, vergleicht die <a href="/notfall/stromausfall/powerstation-stromausfall-kaufberatung/">Powerstation-Kaufberatung</a>. Eine Grundausstattung für den Stromausfall finden Sie in der <a href="/vorsorge/strom-licht/fortgeschritten/">Checkliste Strom und Licht für Fortgeschrittene</a> und im <a href="/notfall/stromausfall/">Stromausfall-Ratgeber</a>.</p>
+    </div>
+    <Faq items={faq} />
+    <p>Welche Größe zu welchem Haushalt passt, steht in der <a href="/notfall/stromausfall/powerstation-stromausfall-kaufberatung/">Powerstation-Kaufberatung für den Stromausfall</a>.</p>
+    <p><a class="btn btn--primary" href="/ausruestung/powerstation/">Powerstation</a> <a class="btn btn--ghost" href="/ausruestung/powerbank/">Powerbank</a></p>
+  </section>
+</Base>
+<script>
+  const f = document.getElementById('bat') as HTMLFormElement;
+  const g = (n: string) => Math.max(0, Number((f.elements.namedItem(n) as HTMLInputElement)?.value) || 0);
+  function run() {
+    const wh = g('wh') * 0.85;
+    let w = 0;
+    f.querySelectorAll<HTMLInputElement>('input[name^="w-"]').forEach((i) => { w += g(i.name) * g('q-' + i.name.slice(2)); });
+    document.getElementById('w')!.textContent = String(Math.round(w));
+    document.getElementById('h')!.textContent = w ? (wh / w).toLocaleString('de-DE', { maximumFractionDigits: 1 }) : '—';
+    document.getElementById('m')!.textContent = String(Math.floor(wh / 15));
+  }
+  f.addEventListener('input', run); run();
+  // Empfehlung passend zur Kapazität markieren
+  const psCards = Array.from(document.querySelectorAll<HTMLElement>('.pspick__card[data-wh]'));
+  function psPick() {
+    const inp = f.querySelector<HTMLInputElement>('input[name="wh"]');
+    const v = parseFloat(inp ? inp.value : '0') || 0;
+    const best = psCards.find((c) => Number(c.dataset.wh) >= v * 0.9) || psCards[psCards.length - 1];
+    psCards.forEach((c) => c.classList.toggle('is-match', c === best));
+  }
+  if (psCards.length) { f.addEventListener('input', psPick); psPick(); }
+</script>
+<style>
+  .bat{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-6);margin-top:var(--space-6);display:grid;gap:var(--space-5)}
+  .cap{display:flex;flex-direction:column;gap:.35em;font-weight:600}
+  .cap small{font-weight:400;color:var(--color-text-muted)}
+  input[type=number]{font:inherit;padding:.5em .7em;border-radius:var(--radius-sm);border:1.5px solid var(--color-border-strong);background:var(--color-bg);color:var(--color-text);width:100%;max-width:9em}
+  fieldset{border:0;padding:0;margin:0;display:grid;gap:var(--space-2)}
+  legend{font-weight:700;margin-bottom:var(--space-2)}
+  .dev{display:grid;grid-template-columns:1fr auto auto;gap:var(--space-3);align-items:center;font-size:var(--size-sm);padding:.4em 0;border-bottom:1px solid var(--color-border)}
+  .dev input{width:5em}
+  .w,.qty{display:flex;gap:.3em;align-items:center;color:var(--color-text-muted)}
+  .res{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);margin:var(--space-6) 0}
+  .res div{display:flex;flex-direction:column;align-items:center;text-align:center;padding:var(--space-5);border-radius:var(--radius-lg);background:var(--color-primary);color:var(--color-on-primary)}
+  .res strong{font:700 var(--size-3xl)/1.1 var(--font-heading)}
+  .res span{font-size:var(--size-xs);opacity:.85}
+  @media (max-width:640px){.res{grid-template-columns:1fr}.dev{grid-template-columns:1fr auto}.dev .w{display:none}}
+</style>

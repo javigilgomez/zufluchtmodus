@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+interface Props { level?: 1 | 2 | 3; variant?: 'box' | 'banner'; text?: string }
+const { level = 2, variant = 'banner', text } = Astro.props;
+const href = `/rechner/notvorrat-rechner/?l=${level}`;
+const lvName = level === 1 ? '72 Stunden' : level === 3 ? 'Prepper' : 'Fortgeschritten';
+---
+{variant === 'box' ? (
+  <div class="aside-box calccta calccta--box">
+    <Icon name="calculator" size={28} />
+    <h3>Berechnen Sie Ihre Liste</h3>
+    <p class="small">{text ?? 'Wie viel Wasser, Essen und Ausrüstung braucht Ihr Haushalt? Der Notvorrat-Rechner erstellt die Einkaufsliste.'}</p>
+    <a class="btn btn--primary btn--block" href={href}>Zum Notvorrat-Rechner <Icon name="arrow-right" size={16} /></a>
+  </div>
+) : (
+  <aside class="calccta calccta--banner" aria-label="Notvorrat-Rechner">
+    <Icon name="calculator" size={36} />
+    <div>
+      <strong>Berechnen Sie Ihre Liste</strong>
+      <p>{text ?? `Wie viel brauchen Sie wirklich? Tragen Sie Ihren Haushalt ein und erhalten Sie eine fertige Einkaufsliste mit Mengen (Level „${lvName}“), zum Abhaken und Ausdrucken.`}</p>
+    </div>
+    <a class="btn btn--accent" href={href}>Zum Notvorrat-Rechner <Icon name="arrow-right" size={16} /></a>
+  </aside>
+)}
+<style>
+  .calccta--box{background:var(--color-primary);color:var(--color-on-primary);border-color:transparent}
+  .calccta--box h3{color:var(--color-on-primary);margin:.3em 0}
+  .calccta--box :global(.icon){color:var(--color-accent)}
+  .calccta--box .btn{background:var(--color-bg);color:var(--color-primary)}
+  .calccta--banner{display:flex;gap:var(--space-5);align-items:center;flex-wrap:wrap;margin:var(--space-8) 0;padding:var(--space-5) var(--space-6);border-radius:var(--radius-lg);background:var(--color-primary);color:var(--color-on-primary)}
+  .calccta--banner :global(.icon){color:var(--color-accent)}
+  .calccta--banner div{flex:1;min-width:240px}
+  .calccta--banner strong{font:700 var(--size-xl)/1.2 var(--font-heading);color:var(--color-on-primary)}
+  .calccta--banner p{margin:.2em 0 0;font-size:var(--size-sm);opacity:.9}
+</style>

@@ -1,0 +1,86 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { CATEGORIAS } from '../../data/categorias';
+const pbs = (await getCollection('playbooks')).sort((a, b) => a.data.orden - b.data.orden);
+const crumbs = [{ name: 'Downloads', href: '/downloads/' }];
+---
+<Base title="Krisenvorsorge-Liste als PDF: Checklisten und Prepper-Listen zum Ausdrucken" description="Krisenvorsorge-Listen und Prepper-Checklisten kostenlos als A4-PDF: Notvorrat, Evakuierung, Dokumente und alle Krisen-Playbooks zum Ausdrucken und für den Offline-Gebrauch." crumbs={crumbs}>
+  <section class="container section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="printer" size={16} /> Downloads</p>
+    <h1>Krisenvorsorge-Listen &amp; Notfall-PDFs zum Ausdrucken</h1>
+    <p class="lead">Wenn Strom oder Internet fehlen, funktioniert Papier weiter. Alle PDFs sind im Format DIN A4 angelegt, kostenlos, ohne Anmeldung herunterladbar und enthalten einen QR-Code zur jeweils aktuellen Online-Version.</p>
+    <div class="feat">
+      <a class="fcard fcard--pb" href="/pdf/notfall-ratgeber-komplett.pdf" download><Icon name="book-open" size={32} /><div><strong>Alle Krisen-Playbooks</strong><span>Alle {pbs.length} Ratgeber in einem PDF</span></div><Icon name="download" size={22} /></a>
+      <a class="fcard fcard--lm" href="/pdf/stromausfall-basis-set.pdf" download><Icon name="zap-off" size={32} /><div><strong>Basis-Set für den Stromausfall</strong><span>1 Seite · für den Kühlschrank</span></div><Icon name="download" size={22} /></a>
+      <a class="fcard fcard--lm" href="/downloads/notvorrat-checkliste/"><Icon name="list-checks" size={32} /><div><strong>Notvorrat-Checkliste (10 Tage)</strong><span>Mengen pro Person nach BBK/BLE</span></div><Icon name="download" size={22} /></a>
+    </div>
+    <div class="grid grid--2 lists">
+      <section>
+        <h2><Icon name="siren" size={22} /> Krisen-Playbooks · Was tun, wenn es passiert</h2>
+        <ul class="dl">
+          {pbs.map((p) => (
+            <li class="dl__row">
+              <a class="dl__pdf" href={`/pdf/notfall-${p.id}.pdf`} download><Icon name={p.data.icon} size={18} /> {p.data.nombre}<span>PDF</span></a>
+              <a class="dl__web" href={`/notfall/${p.id}/`} title={`Online-Ratgeber: ${p.data.nombre}`}>Ratgeber</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h2><Icon name="shield-check" size={22} /> Checklisten · Vorsorge (Basis, Fortgeschritten, Prepper)</h2>
+        <ul class="dl">
+          {CATEGORIAS.map((c) => (
+            <li class="dl__row">
+              <a class="dl__pdf" href={`/pdf/checkliste-${c.id}.pdf`} download><Icon name={c.icon} size={18} /> {c.nombre}<span>PDF</span></a>
+              <a class="dl__web" href={`/vorsorge/${c.id}/`} title={`Online-Checkliste: ${c.nombre}`}>Ratgeber</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <section class="container container--narrow section--tight">
+    <div class="prose">
+      <h2>Welche Listen Sie zuerst ausdrucken sollten</h2>
+      <p>Sie müssen nicht alle {pbs.length + CATEGORIAS.length} PDFs auf einmal drucken. Für die meisten Haushalte in Deutschland reichen zum Start <strong>vier Ausdrucke in einer Klarsichthülle</strong>:</p>
+      <ol>
+        <li><strong>Notvorrat-Checkliste (10 Tage):</strong> Mengen pro Person für Getränke und Lebensmittel nach BBK — ergänzt um unsere ausführliche <a href="/notvorrat/">Notvorrat-Liste</a>, den <a href="/vorsorge/wasser/">Wasservorrat-Ratgeber</a> und die <a href="/vorsorge/lebensmittel/">3-Tage-Lebensmittelliste</a>.</li>
+        <li><strong>Stromausfall-Playbook &amp; Basis-Set:</strong> Was in den ersten 10 Minuten zu tun ist, wenn Licht, Heizung und Netz ausfallen — ausführlich im <a href="/notfall/stromausfall/">Stromausfall-Ratgeber</a>.</li>
+        <li><strong>Evakuierung &amp; Notfallrucksack:</strong> Packliste und 5-Minuten-Wohnungscheck, falls kurzfristig geräumt werden muss — online unter <a href="/notfall/evakuierung/">Evakuierung</a> und <a href="/vorsorge/notfallrucksack/">Notfallrucksack</a>.</li>
+        <li><strong>Notrufnummern &amp; Warnkanäle:</strong> Wichtige Telefonnummern (112, 110, 116117, Giftnotruf, Sperr-Notruf) und lokale UKW-Frequenzen — siehe <a href="/notrufnummern/">Notrufnummern in Deutschland</a> und <a href="/warn-apps/">Warn-Apps (NINA, KATWARN, Cell Broadcast)</a>.</li>
+      </ol>
+
+      <h2>Wo Sie die ausgedruckten Listen sinnvoll aufbewahren</h2>
+      <ul>
+        <li><strong>An der Kühlschranktür oder Pinnwand:</strong> Das 1-seitige Basis-Set für den Stromausfall und die wichtigsten <a href="/notrufnummern/">Notrufnummern</a>, damit jedes Haushaltsmitglied sie sofort sieht.</li>
+        <li><strong>In der Notfallkiste im Flur:</strong> Das komplette Playbook-PDF sowie die Checklisten für <a href="/notfall/trinkwasserausfall/">Trinkwasserausfall</a>, <a href="/notfall/internet-ausfall/">Internet-Ausfall</a> und <a href="/notfall/chemieunfall/">Chemieunfall</a> — direkt neben Stirnlampe, Radio und Powerbank (Übersicht unter <a href="/ausruestung/">Notfallausrüstung</a>).</li>
+        <li><strong>In der Dokumentenmappe im Notfallrucksack:</strong> Die Evakuierungs-Checkliste und der ausgefüllte Familien-Kontaktplan, wasserdicht verpackt.</li>
+      </ul>
+
+      <h2>Tipp für die halbjährliche Aktualisierung</h2>
+      <p>Prüfen Sie Ihre ausgedruckten Listen zweimal im Jahr bei der Zeitumstellung im März und Oktober. Haken Sie Ihren Vorrat mit dem <a href="/rechner/notvorrat-rechner/">Notvorrat-Rechner</a> ab und ergänzen Sie geänderte Telefonnummern, Medikamentenpläne oder neue Treffpunkte für die Familie.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .feat{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin:var(--space-8) 0}
+  .fcard{display:flex;gap:var(--space-4);align-items:center;padding:var(--space-6);border-radius:var(--radius-lg);text-decoration:none;color:#fff;box-shadow:var(--shadow-md)}
+  .fcard div{flex:1;display:flex;flex-direction:column}
+  .fcard strong{font:700 var(--size-xl)/1.2 var(--font-heading)}
+  .fcard span{opacity:.85;font-size:var(--size-sm)}
+  .fcard--pb{background:var(--color-playbook)}
+  .fcard--lm{background:var(--color-primary)}
+  .lists h2{font-size:var(--size-xl);display:flex;gap:.4em;align-items:center}
+  .dl{list-style:none;padding:0;margin:0;display:grid;gap:var(--space-2)}
+  .dl__row{display:flex;gap:var(--space-2);align-items:stretch}
+  .dl__pdf{flex:1;display:flex;gap:.6em;align-items:center;padding:.75em 1em;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-sm);text-decoration:none;color:var(--color-text);font-weight:600}
+  .dl__pdf:hover{border-color:var(--color-primary)}
+  .dl__pdf span{margin-left:auto;font-size:var(--size-xs);color:var(--color-text-muted);font-weight:700}
+  .dl__web{display:flex;align-items:center;padding:.75em .85em;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-sm);text-decoration:none;color:var(--color-primary);font-size:var(--size-xs);font-weight:700;white-space:nowrap}
+  .dl__web:hover{border-color:var(--color-primary);background:var(--color-subtle, var(--color-surface))}
+</style>

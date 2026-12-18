@@ -1,0 +1,109 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Icon from '../../../components/Icon.astro';
+import Photo from '../../../components/Photo.astro';
+import Checklist from '../../../components/Checklist.astro';
+import Faq from '../../../components/Faq.astro';
+import Sources from '../../../components/Sources.astro';
+import Newsletter from '../../../components/Newsletter.astro';
+import AffiliateNote from '../../../components/AffiliateNote.astro';
+const crumbs = [{ name: 'Einstieg', href: '/start/' }, { name: '72-Stunden-Kit', href: '/start/72-stunden-kit/' }];
+const grupos = [
+  { t: 'Wasser und Essen', icon: 'droplets', cat: 'wasser', items: [{ item: 'Trinkwasser', cantidad: '2 L × Person × Tag', rec: 'mineralwasser' }, { item: 'Lebensmittel ohne Kühlung und ohne Kochen', cantidad: '3 Tage', nota: 'Konserven mit Aufreißdeckel, Hülsenfrüchte, Thunfisch, Nüsse, Riegel, Knäckebrot und Zwieback.', rec: 'dosenessen' }, { item: 'Manueller Dosenöffner, Besteck und Becher', rec: 'dosenoeffner' }, { item: 'Futter und Wasser für Haustiere', rec: 'tierfutter' }] },
+  { t: 'Licht, Energie und Radio', icon: 'zap', cat: 'strom-licht', items: [{ item: 'LED-Lampe (am besten Stirnlampe) für jede Person', rec: 'stirnlampe' }, { item: 'Ersatzbatterien', nota: 'In genau der Größe Ihrer Geräte.', rec: 'batterien' }, { item: 'Batterie-, Kurbel- oder Solarradio', nota: 'Bei einem großen Stromausfall sind Radio und Warn-Apps die Kanäle für amtliche Informationen.', rec: 'kurbelradio' }, { item: 'Geladene Powerbank und Kabel', rec: 'powerbank' }, { item: 'Feuerzeug oder Streichhölzer', rec: 'streichhoelzer' }] },
+  { t: 'Gesundheit und Hygiene', icon: 'heart-pulse', cat: 'gesundheit', items: [{ item: 'Verbandkasten', rec: 'verbandkasten' }, { item: 'Dauermedikamente', nota: 'Mit Kopie des Medikationsplans.' }, { item: 'Desinfektionsgel, Feuchttücher und Toilettenpapier', rec: ['desinfektionsgel', 'toilettenpapier'] }, { item: 'Stabile Müllsäcke', rec: 'muellbeutel' }, { item: 'Hygieneartikel und Windeln bei Bedarf', rec: 'windeln' }] },
+  { t: 'Dokumente und Bargeld', icon: 'file-lock-2', cat: 'dokumente-bargeld', items: [{ item: 'Kopien von Personalausweis/Reisepass, Versicherungskarte, Policen', nota: 'In wasserdichter Hülle.', rec: 'dokumententasche' }, { item: 'Bargeld in kleinen Scheinen', nota: 'Fällt das Netz aus, funktionieren Kartenterminals nicht.' }, { item: 'Telefonnummern auf Papier' }, { item: 'Ersatzschlüssel für Wohnung und Auto' }] },
+  { t: 'Kleidung und Werkzeug', icon: 'house', cat: 'wohnung-hitze-kaelte', items: [{ item: 'Warme Kleidung und bequeme Schuhe' }, { item: 'Decken oder Schlafsack, Rettungsdecken', rec: ['decke', 'rettungsdecke'] }, { item: 'Taschenmesser oder Multitool', rec: 'taschenmesser' }, { item: 'Gewebeband', rec: 'panzerband' }, { item: 'Signalpfeife', rec: 'pfeife' }] },
+];
+const faq = [
+  { q: 'Warum 72 Stunden und nicht 10 Tage wie beim BBK?', a: 'Die EU-Kommission nennt in ihrer Strategie für eine Union der Krisenvorsorge (März 2025) mindestens 72 Stunden als Ziel für die Selbsthilfe der Bevölkerung. Das BBK empfiehlt in Deutschland, sich möglichst 10 Tage selbst versorgen zu können, räumt aber ein, dass schon ein Vorrat für 3 Tage „sehr“ hilft. Starten Sie mit 72 Stunden und bauen Sie schrittweise auf 10 Tage aus (siehe <a href="/notvorrat/">Notvorrat-Liste</a>).' },
+  { q: 'Muss ich alles neu kaufen?', a: 'Nein. Das meiste haben Sie schon zu Hause. Wichtig ist, alles an einem Ort zu sammeln, den alle kennen, und zu prüfen, dass es funktioniert.' },
+  { q: 'Wie viel Wasser gehört in ein 72-Stunden-Kit?', a: 'Rechnen Sie mit 2 Litern Trinkwasser pro Person und Tag, für 72 Stunden also 6 Liter pro Person. Dazu kommt Wasser für Hygiene und einfaches Kochen. Bei Hitze, für Stillende und Kranke planen Sie mehr ein. Abgefülltes Mineralwasser ist am einfachsten, weil es lange haltbar ist und sich im Alltag rotieren lässt.' },
+  { q: 'Wo bewahre ich das 72-Stunden-Kit am besten auf?', a: 'An einem festen, trockenen und kühlen Ort, den alle im Haushalt kennen und der auch im Dunkeln erreichbar ist, zum Beispiel eine Kiste im Flur oder ein Regal im Keller. Lagern Sie es nicht dort, wo es bei Hochwasser zuerst nass wird. Den Notfallrucksack stellen Sie in die Nähe der Wohnungstür.' },
+  { q: 'Was kostet ein 72-Stunden-Kit?', a: 'Weniger als viele denken, weil das meiste schon im Haushalt vorhanden ist. Wasser, Konserven und Batterien kosten für eine Person meist nur einen niedrigen zweistelligen Betrag. Teurer werden nur Zusatzgeräte wie ein Kurbelradio, eine gute Stirnlampe oder eine Powerbank, die Sie aber jahrelang nutzen.' },
+  { q: 'Kit für zu Hause oder Rucksack?', a: 'Beides. Das Set zu Hause brauchen Sie, wenn Sie bleiben (Stromausfall, Kälte). Den Rucksack brauchen Sie, wenn Sie in wenigen Minuten gehen müssen (Hochwasser, Brand, Evakuierung). Siehe Kategorie <a href="/vorsorge/notfallrucksack/">Notfallrucksack &amp; Notgepäck</a>.' },
+];
+---
+<Base title="72-Stunden-Kit: die Liste der EU und was das BBK empfiehlt" description="Was ein Notfallset für 72 Stunden enthalten sollte: Wasser, Essen, Licht, Radio, Erste Hilfe, Dokumente und Bargeld, nach den Empfehlungen der EU-Kommission und des BBK." crumbs={crumbs} type="article"
+  schema={[{ '@context': 'https://schema.org', '@type': 'FAQPage', dateModified: '2026-12-17', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) }]}>
+  <section class="phero">
+    <div class="phero__img"><Photo k="mochila" eager sizes="100vw" /></div>
+    <div class="container phero__inner">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow"><Icon name="backpack" size={16} /> Stufe Basis</p>
+      <h1>Das 72-Stunden-Kit</h1>
+      <p class="lead">Im März 2025 hat die EU-Kommission alle Haushalte aufgerufen, sich mindestens 72 Stunden selbst helfen zu können. Das ist die praxisnahe Liste dazu, abgestimmt auf die Empfehlungen des BBK.</p>
+    </div>
+  </section>
+  <div class="container container--narrow section--tight">
+    <div class="grid grid--2 k72">
+      {grupos.map((g, i) => (
+        <section class="card k72__g">
+          <h2><Icon name={g.icon} size={22} /> {g.t}</h2>
+          <Checklist id={`k72-${i}`} items={g.items} />
+          <a class="small" href={`/vorsorge/${g.cat}/`}>Mehr unter „Vorsorge“ →</a>
+        </section>
+      ))}
+      <section class="card k72__g k72__cta">
+        <h2><Icon name="calculator" size={22} /> Wie viel für Ihren Haushalt?</h2>
+        <p class="muted">Berechnen Sie Liter und Rationen je nach Personenzahl, Haustiere inklusive.</p>
+        <a class="btn btn--accent" href="/rechner/notvorrat-rechner/">Rechner öffnen</a>
+      </section>
+    </div>
+    <div class="callout callout--warning"><Icon name="triangle-alert" size={22} /><div>Passen Sie das Set an Ihr Zuhause an: Babys, ältere Menschen, kühlpflichtige Medikamente oder elektrische Medizingeräte brauchen einen eigenen Plan. Siehe <a href="/vorsorge/familie/">Kinder, Senioren &amp; Pflegebedürftige</a>.</div></div>
+    <div class="prose">
+      <h2 id="warum-72">Warum gerade 72 Stunden?</h2>
+      <p>Die ersten drei Tage nach einem großen Schadensereignis sind die Zeit, in der Feuerwehr, THW und Rettungsdienst sich um Verletzte, Eingeschlossene und kritische Einrichtungen kümmern. Für normale Haushalte bleibt dann oft wenig Hilfe übrig. Deshalb empfiehlt die EU-Kommission, dass sich jeder Haushalt mindestens 72 Stunden selbst versorgen kann. Das BBK geht für Deutschland weiter und rät zu einem Vorrat für zehn Tage. Das 72-Stunden-Kit ist der realistische erste Schritt: klein genug, um es an einem Wochenende zusammenzustellen, und groß genug, um einen Stromausfall, ein Unwetter oder eine Trinkwasserstörung entspannt zu überstehen.</p>
+      <p>Wichtig ist der Unterschied zwischen zwei Situationen. Beim <strong>Bleiben zu Hause</strong> (Stromausfall, Kälte, Hitze, Ausgangsbeschränkung) brauchen Sie Vorräte, Licht, Wärme und Informationen. Beim <strong>Verlassen der Wohnung</strong> (Hochwasser, Brand, Evakuierung) brauchen Sie in wenigen Minuten einen gepackten Rucksack. Das Kit auf dieser Seite deckt vor allem den ersten Fall ab. Für den zweiten gibt es das <a href="/vorsorge/notfallrucksack/">Notgepäck</a>.</p>
+
+      <h2 id="mengen">Mengen für 72 Stunden auf einen Blick</h2>
+      <table>
+        <thead><tr><th>Was</th><th>1 Person</th><th>2 Personen</th><th>4 Personen</th></tr></thead>
+        <tbody>
+          <tr><td>Trinkwasser (2 l pro Tag)</td><td>6 l</td><td>12 l</td><td>24 l</td></tr>
+          <tr><td>Zusätzliches Wasser für Hygiene und Kochen</td><td>3 l</td><td>6 l</td><td>12 l</td></tr>
+          <tr><td>Essen ohne Kochen (Konserven, Riegel, Knäckebrot)</td><td>3 Tage, ca. 6.000 kcal</td><td>ca. 12.000 kcal</td><td>ca. 24.000 kcal</td></tr>
+          <tr><td>LED-Lampen</td><td>1</td><td>2</td><td>4</td></tr>
+          <tr><td>Batterien (Größe Ihrer Geräte)</td><td>1 Satz Ersatz pro Gerät</td><td>1 Satz pro Gerät</td><td>1 Satz pro Gerät</td></tr>
+          <tr><td>Bargeld in kleinen Scheinen</td><td>ca. 100 €</td><td>ca. 150 €</td><td>ca. 200 €</td></tr>
+          <tr><td>Müllsäcke, Toilettenpapier, Feuchttücher</td><td>1 Pack je</td><td>1 Pack je</td><td>2 Packs je</td></tr>
+        </tbody>
+      </table>
+      <p>Die Werte sind Orientierung. Bei Hitze, für Stillende, Kranke und körperlich Arbeitende brauchen Sie mehr Wasser. Haustiere rechnen Sie extra. Ihre genauen Mengen ermittelt der <a href="/rechner/notvorrat-rechner/">Notvorrat-Rechner</a>.</p>
+
+      <h2 id="zusammenstellen">So stellen Sie das Kit in drei Schritten zusammen</h2>
+      <ol>
+        <li><strong>Erst schauen, dann kaufen.</strong> Gehen Sie mit der Liste durch Küche, Keller und Bad. Vieles ist da: Taschenlampe, Kerzen, Konserven, Medikamente, ein altes Radio. Prüfen Sie Batterien und Haltbarkeiten.</li>
+        <li><strong>Lücken gezielt füllen.</strong> Meist fehlen Trinkwasser in ausreichender Menge, ein Radio, das ohne Steckdose läuft, eine zweite Lichtquelle und Bargeld. Ein Wocheneinkauf beim Discounter und ein Gang zum Baumarkt reichen in der Regel. Wie das an einem Nachmittag klappt, zeigt <a href="/start/basis-set-an-einem-nachmittag/">Basis-Set an einem Nachmittag</a>.</li>
+        <li><strong>Einen festen Ort bestimmen.</strong> Eine Kiste im Flur, ein Regalfach im Keller oder ein Schrank: Hauptsache, alle im Haushalt wissen, wo das Kit steht, und es ist auch im Dunkeln erreichbar.</li>
+      </ol>
+
+      <h2 id="fehler">Typische Fehler beim 72-Stunden-Kit</h2>
+      <ul>
+        <li><strong>Nur Essen, das gekocht werden muss.</strong> Nudeln und Reis sind toll für den 10-Tage-Vorrat, aber ohne Strom und Kocher wertlos. Für die ersten drei Tage zählt Essen, das kalt schmeckt. Welche Lebensmittel sich eignen, steht in <a href="/notvorrat/haltbare-lebensmittel-ohne-kuehlung/">Haltbare Lebensmittel ohne Kühlung</a>.</li>
+        <li><strong>Kerzen als Hauptlicht.</strong> Bei Stromausfällen steigt die Zahl der Wohnungsbrände. LED-Stirnlampen sind sicherer und lassen beide Hände frei, siehe <a href="/ausruestung/stirnlampen/">Stirnlampen</a>.</li>
+        <li><strong>Das Handy als einzige Informationsquelle.</strong> Mobilfunkmasten haben oft nur für wenige Stunden Notstrom. Ein Kurbel- oder Batterieradio empfängt die Durchsagen der Behörden auch dann, siehe <a href="/ausruestung/kurbelradio/">Kurbelradio</a>.</li>
+        <li><strong>Leere Powerbanks.</strong> Laden Sie Powerbanks alle drei Monate nach und legen Sie die passenden Kabel dazu.</li>
+        <li><strong>Vergessene Medikamente.</strong> Dauermedikamente und Brillen, Hörgerätebatterien oder Babynahrung sind im Ernstfall nicht schnell zu ersetzen.</li>
+        <li><strong>Einmal gepackt, nie geprüft.</strong> Wasser, Batterien und Lebensmittel haben ein Ablaufdatum. Rotieren Sie den Vorrat, indem Sie ältere Konserven im Alltag verbrauchen und neue nachkaufen.</li>
+      </ul>
+
+      <h2 id="pruefen">Prüfrhythmus</h2>
+      <p>Legen Sie zwei feste Termine im Jahr fest, etwa die Zeitumstellung im März und Oktober oder den bundesweiten Warntag. Dann kontrollieren Sie Haltbarkeitsdaten, laden Powerbanks und testen Lampen und Radio. Bei der Gelegenheit passen Sie das Kit an: Ist ein Baby dazugekommen, ein Haustier, hat sich eine Medikation geändert? So wächst das Kit Schritt für Schritt zum <a href="/notvorrat/">Notvorrat für zehn Tage</a>, den das BBK empfiehlt.</p>
+    </div>
+    <Faq items={faq} />
+    <Sources items={[
+      { nombre: 'EU-Kommission: Strategie für eine Union der Krisenvorsorge (26.03.2025)', url: 'https://ec.europa.eu/commission/presscorner/detail/de/ip_25_856' },
+      { nombre: 'BBK: Ratgeber „Vorsorgen für Krisen und Katastrophen“', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Ratgeber-Checkliste/ratgeber-checkliste_node.html' },
+    ]} updated={new Date('2026-12-17')} />
+    <AffiliateNote />
+  </div>
+  <Newsletter />
+</Base>
+<style>
+  .k72{margin-bottom:var(--space-8)}
+  .k72__g{padding:var(--space-6)}
+  .k72__g h2{font-size:var(--size-xl);display:flex;gap:.4em;align-items:center;margin:0 0 var(--space-3)}
+  .k72__cta{background:var(--color-secondary-soft)}
+</style>

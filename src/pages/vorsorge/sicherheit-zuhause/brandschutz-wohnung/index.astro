@@ -1,0 +1,167 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import Icon from '../../../../components/Icon.astro';
+import Callout from '../../../../components/Callout.astro';
+import Faq from '../../../../components/Faq.astro';
+import Sources from '../../../../components/Sources.astro';
+import ProductBox from '../../../../components/ProductBox.astro';
+import AffiliateNote from '../../../../components/AffiliateNote.astro';
+import KitFotos from '../../../../components/KitFotos.astro';
+import { SITE } from '../../../../data/site';
+const URL_ = `${SITE.url}/vorsorge/sicherheit-zuhause/brandschutz-wohnung/`;
+const crumbs = [{ name: 'Vorsorge', href: '/vorsorge/' }, { name: 'Sicherheit zu Hause', href: '/vorsorge/sicherheit-zuhause/' }, { name: 'Brandschutz in der Wohnung', href: '/vorsorge/sicherheit-zuhause/brandschutz-wohnung/' }];
+const title = 'Wohnungsbrand: Was tun? Brandschutz zu Hause mit Rauchmelder, Feuerlöscher und Fluchtplan';
+const desc = 'Was tun, wenn es in der Wohnung brennt? Die ersten 60 Sekunden, die ersten 10 Minuten und die Stunden danach als Checkliste. Dazu Rauchmelderpflicht, der richtige Feuerlöscher (Brandklassen A, B, F), Löschdecke, Fettbrand, Akku-Brände und Fluchtplan, nach BBK und Feuerwehr.';
+const brandklassen = [
+  ['A', 'Feste Stoffe, die Glut bilden', 'Holz, Papier, Textilien, Polstermöbel, Weihnachtsbaum', 'Schaum, Wasser, Pulver, Löschspray A'],
+  ['B', 'Flüssige oder flüssig werdende Stoffe', 'Benzin, Lacke, Lösungsmittel, Kerzenwachs', 'Schaum, Pulver, CO2'],
+  ['C', 'Gase', 'Propan, Butan, Erdgas', 'Pulver; vor allem Gaszufuhr schließen'],
+  ['F', 'Speiseöle und -fette', 'Fritteuse, Pfanne, Fondue', 'Fettbrandlöscher (F), Löschdecke, Deckel. Niemals Wasser'],
+];
+const faq = [
+  { q: 'Was mache ich als Erstes, wenn es in der Wohnung brennt?', a: 'Nur wenn das Feuer noch klein ist und Sie sich nicht gefährden, löschen Sie sofort: Deckel oder Löschdecke auf den Topf, Feuerlöscher auf den Entstehungsbrand. Gelingt das nicht in wenigen Sekunden, verlassen Sie den Raum, schließen die Tür hinter sich, warnen alle in der Wohnung, verlassen die Wohnung und rufen von draußen die <strong>112</strong>.' },
+  { q: 'Darf ich bei verrauchtem Treppenhaus die Wohnung verlassen?', a: 'Nein. Schon wenige Atemzüge Brandrauch können tödlich sein. Bleiben Sie in der Wohnung, schließen Sie die Wohnungstür, dichten Sie Ritzen mit nassen Tüchern ab, gehen Sie in einen Raum mit Fenster zur Straße, rufen Sie die 112 und machen Sie sich am Fenster bemerkbar. Eine geschlossene Wohnungstür hält Rauch und Feuer meist lange genug ab, bis die Feuerwehr da ist.' },
+  { q: 'Ist ein Rauchmelder in jeder Wohnung Pflicht?', a: 'Ja, in allen 16 Bundesländern gilt eine Rauchwarnmelderpflicht. Mindestens Schlafzimmer, Kinderzimmer und Flure, die als Rettungsweg dienen, brauchen einen Melder, in Berlin und Brandenburg auch weitere Aufenthaltsräume. Wer einbaut und wer wartet (Mieter oder Vermieter), regelt jede Landesbauordnung etwas anders.' },
+  { q: 'Welcher Feuerlöscher ist für die Wohnung am besten?', a: 'Für Wohnräume ein <strong>Schaumlöscher</strong> mit rund 6 Löschmitteleinheiten (LE). Er löscht Brandklasse A und B und hinterlässt deutlich weniger Schaden als ein Pulverlöscher. Für die Küche zusätzlich ein Fettbrandlöscher der Klasse F oder eine Löschdecke. Pulverlöscher gehören eher in Garage, Werkstatt und Auto.' },
+  { q: 'Warum darf man einen Fettbrand nie mit Wasser löschen?', a: 'Wasser sinkt in das über 300 Grad heiße Fett, verdampft schlagartig und reißt brennendes Fett als Feuerball mit nach oben. Aus einem Liter Wasser entstehen rund 1.700 Liter Dampf. Richtig: Herd aus, Deckel oder Löschdecke drauf, liegen lassen, oder einen Feuerlöscher der Brandklasse F verwenden.' },
+  { q: 'Wie oft muss ich Rauchmelder und Feuerlöscher prüfen?', a: 'Rauchwarnmelder nach DIN 14676 einmal jährlich: Testknopf drücken, Raucheintrittsöffnungen frei, Melder unbeschädigt. Melder mit 10-Jahres-Batterie nach Ablauf komplett ersetzen. Feuerlöscher sollten etwa alle zwei Jahre von einem Sachkundigen geprüft werden. Löschspray und Löschdecke sind wartungsfrei, haben aber ein Ablaufdatum.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, datePublished: '2026-12-17', dateModified: '2026-12-17', inLanguage: 'de-DE', author: { '@type': 'Organization', name: SITE.name }, publisher: { '@type': 'Organization', name: SITE.name }, mainEntityOfPage: URL_ },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) },
+];
+---
+<Base type="article" title="Wohnungsbrand: Was tun? Brandschutz zu Hause" description={desc} crumbs={crumbs} schema={schema} image="/og/vorsorge-sicherheit-zuhause.png">
+  <section class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="flame" size={16} /> Brandschutz · Notfall-Checkliste · Kaufberatung</p>
+    <h1>Wohnungsbrand: Was tun? Brandschutz zu Hause mit Rauchmelder, Feuerlöscher und Fluchtplan</h1>
+    <p class="lead">Ein Wohnungsbrand ist der Notfall, der Sie am wahrscheinlichsten selbst trifft, viel wahrscheinlicher als ein großflächiger Blackout. Und er lässt Ihnen am wenigsten Zeit: Ein Zimmer kann in drei bis vier Minuten vollständig verraucht sein. Dieser Ratgeber zeigt, was Sie in den ersten Sekunden, Minuten und Stunden tun, und welche Ausrüstung in jede Wohnung gehört.</p>
+    <Callout tone="danger" title="Es brennt? Das gilt jetzt">
+      <ul>
+        <li>Kleines Feuer und keine Gefahr für Sie: sofort löschen. Sonst: <strong>raus, Tür zu, 112</strong>.</li>
+        <li>Brennendes Fett oder Öl <strong>niemals mit Wasser</strong> löschen. Herd aus, Deckel oder Löschdecke drauf.</li>
+        <li>Nie durch verrauchte Räume oder Treppenhäuser flüchten. Wohnungstür schließen, am Fenster bemerkbar machen.</li>
+        <li>Kein Aufzug. Türen schließen, aber nicht abschließen.</li>
+      </ul>
+    </Callout>
+    <div class="prose">
+      <h2 id="warum">Warum Rauch gefährlicher ist als Flammen</h2>
+      <p>Die meisten Brandopfer in Deutschland sterben nicht an Verbrennungen, sondern an einer Rauchvergiftung, sehr oft nachts im Schlaf. Brandrauch enthält Kohlenmonoxid, Blausäure und weitere giftige Gase. Im Schlaf riecht der Mensch nichts: Wer keinen Rauchmelder hat, wacht oft nicht mehr auf. Das Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (BBK) warnt deshalb ausdrücklich, dass schon wenige Atemzüge Brandrauch lebensgefährlich sind.</p>
+      <p>Moderne Wohnungen brennen außerdem schneller als früher. Polstermöbel, Matratzen, Kunststoffe und Elektronik setzen viel Energie und dichten, schwarzen Rauch frei. Feuerwehren rechnen damit, dass ein Raum nach wenigen Minuten zum sogenannten Flashover kommen kann: Alles im Raum entzündet sich gleichzeitig. Ihr Zeitfenster für eine sichere Flucht ist also kurz. Genau deshalb sind Rauchmelder und ein eingeübter Fluchtweg wichtiger als jeder Feuerlöscher.</p>
+      <p>Besonders gefährlich ist die Zeit zwischen Advent und Neujahr. Adventskränze, Weihnachtsbäume, Kerzen, Lichterketten und Silvesterraketen sorgen jedes Jahr für eine Häufung von Wohnungsbränden. Dazu kommen das ganze Jahr über die typischen Brandursachen: unbeaufsichtigtes Kochen, defekte Elektrogeräte, überlastete Mehrfachsteckdosen, Akkus von E-Bikes und E-Scootern sowie Zigaretten.</p>
+
+      <h2 id="ablauf">Ablauf im Brandfall: Minute für Minute</h2>
+      <h3>Die ersten 60 Sekunden: entdecken, entscheiden</h3>
+      <ul>
+        <li><strong>Rauchmelder piept oder Sie riechen Rauch:</strong> Sofort aufstehen, nicht erst nachsehen, ob es „wirklich“ brennt. Fühlen Sie mit dem Handrücken an der Tür. Ist sie heiß, öffnen Sie sie nicht.</li>
+        <li><strong>Entstehungsbrand, den Sie sicher erreichen:</strong> Löschen Sie. Topf mit Fett: Herd aus, Deckel oder Löschdecke darüber. Papierkorb, Kerze, Adventskranz: Feuerlöscher oder Löschspray, von unten nach oben und von vorn nach hinten, wie es das BBK empfiehlt. Elektrogerät: wenn möglich zuerst Stecker oder Sicherung.</li>
+        <li><strong>Entscheidungsregel:</strong> Ist das Feuer nach etwa 10 bis 15 Sekunden nicht aus, größer als ein Papierkorb oder steigt Rauch bis zur Decke, hören Sie auf. Ihr Leben ist mehr wert als die Wohnung.</li>
+      </ul>
+      <h3>Minute 1 bis 3: Raum verlassen, warnen, raus</h3>
+      <ul>
+        <li><strong>Tür des Brandraums schließen.</strong> Eine geschlossene Tür nimmt dem Feuer Sauerstoff und hält den Rauch minutenlang vom Flur fern.</li>
+        <li><strong>Alle warnen:</strong> laut rufen, Kinder und hilfsbedürftige Personen mitnehmen, Haustiere nur, wenn es keine Zeit kostet.</li>
+        <li><strong>Wohnung verlassen:</strong> Schlüssel und Handy mitnehmen, wenn sie in Reichweite liegen. Das gepackte <a href="/vorsorge/notfallrucksack/">Notgepäck</a> nur, wenn es direkt an der Tür steht. Nichts suchen, nichts retten.</li>
+        <li><strong>Im Rauch:</strong> tief gebückt oder auf allen vieren bewegen. Am Boden ist die Luft am längsten atembar.</li>
+        <li><strong>Treppenhaus verraucht?</strong> Dann nicht hinaus. Wohnungstür zu, Ritzen mit nassen Handtüchern abdichten, in einen Raum mit Fenster zur Straße, Fenster öffnen und sich bemerkbar machen.</li>
+      </ul>
+      <h3>Minute 3 bis 10: Notruf und Feuerwehr einweisen</h3>
+      <ul>
+        <li><strong>Notruf 112</strong> von draußen oder vom sicheren Raum aus. Nennen Sie Adresse, Etage, was brennt und ob noch Menschen im Gebäude sind. Die fünf W-Fragen finden Sie auf unserer Seite <a href="/notrufnummern/">Notrufnummern</a>.</li>
+        <li><strong>Nachbarn warnen:</strong> klingeln, klopfen, rufen. Im Mehrfamilienhaus gibt es in Deutschland meist keine Hausalarmanlage.</li>
+        <li><strong>Sammeln:</strong> an einem vorher vereinbarten Treffpunkt auf der Straße. So weiß die Feuerwehr schnell, ob noch jemand fehlt.</li>
+        <li><strong>Einweisen:</strong> Gehen Sie der Feuerwehr entgegen und sagen Sie, wo es brennt und wer noch drinnen sein könnte. Nicht wieder ins Gebäude gehen.</li>
+      </ul>
+      <h3>Die Stunden danach: versorgen, sichern, dokumentieren</h3>
+      <ul>
+        <li><strong>Gesundheit:</strong> Wer Rauch eingeatmet hat, Husten, Kopfschmerzen oder Übelkeit spürt, lässt sich vom Rettungsdienst untersuchen. Rauchgasvergiftungen zeigen sich manchmal erst Stunden später.</li>
+        <li><strong>Wohnung erst betreten, wenn die Feuerwehr sie freigibt.</strong> Ruß ist gesundheitsschädlich, Elektrik und Gas müssen geprüft werden.</li>
+        <li><strong>Versicherung sofort informieren:</strong> Hausrat (Ihre Sachen) und Wohngebäude (das Haus, bei Mietwohnungen über den Vermieter). Fotos machen, nichts wegwerfen, bevor der Schaden aufgenommen ist.</li>
+        <li><strong>Unterkunft:</strong> Ist die Wohnung unbewohnbar, helfen Kommune, Vermieter und Versicherung (Hotelkosten sind in vielen Hausratpolicen enthalten). Ein Ordner mit Kopien wichtiger Papiere außer Haus, siehe <a href="/vorsorge/dokumente-bargeld/">Dokumente und Bargeld</a>, spart jetzt viel Ärger.</li>
+      </ul>
+
+      <h2 id="rauchmelder">Rauchmelder: Pflicht, Platzierung, Wartung</h2>
+      <p>In allen 16 Bundesländern gilt eine Rauchwarnmelderpflicht. Vorgeschrieben sind Melder mindestens in Schlafräumen, Kinderzimmern und in Fluren, über die Rettungswege führen; Berlin und Brandenburg verlangen sie auch in weiteren Aufenthaltsräumen. Ob Mieter oder Vermieter für Einbau und Wartung verantwortlich ist, regelt die jeweilige Landesbauordnung unterschiedlich. Achten Sie beim Kauf auf die Produktnorm <strong>EN 14604</strong>. Planung, Einbau und Instandhaltung beschreibt die <strong>DIN 14676</strong>.</p>
+      <ul>
+        <li><strong>Montage:</strong> an der Decke, möglichst in der Raummitte, mindestens 50 cm von Wänden, Balken und Lampen entfernt. Nicht direkt in Küche oder Bad, wo Dampf Fehlalarme auslöst.</li>
+        <li><strong>Mehr Sicherheit:</strong> Auch Wohnzimmer, Arbeitszimmer und ein Melder pro Etage im Haus sind sinnvoll, obwohl sie nicht überall Pflicht sind.</li>
+        <li><strong>Wartung:</strong> einmal jährlich Testknopf drücken und prüfen, ob die Öffnungen frei sind. Melder mit fest eingebauter 10-Jahres-Batterie ersparen den Batteriewechsel und werden nach Ablauf komplett ersetzt.</li>
+        <li><strong>Vernetzung:</strong> Im Einfamilienhaus oder in einer großen Wohnung sind funkvernetzte Melder sinnvoll: Brennt es im Keller, piept es auch im Schlafzimmer.</li>
+        <li><strong>Ergänzung:</strong> Rauchmelder erkennen kein Kohlenmonoxid. Wer mit Gas, Holz oder Öl heizt oder bei Stromausfall einen Gaskocher nutzt, braucht zusätzlich einen <a href="/ausruestung/co-melder/">CO-Melder</a>.</li>
+      </ul>
+      <AffiliateNote />
+      <ProductBox id="ei-electronics-ei650" />
+      <ProductBox id="hekatron-genius-plus" />
+
+      <h2 id="feuerloescher">Der richtige Feuerlöscher für zu Hause</h2>
+      <p>Ein Feuerlöscher ist für Privathaushalte in Deutschland nicht vorgeschrieben, wird von Feuerwehren aber dringend empfohlen. Entscheidend ist die Brandklasse nach EN 2. Auf jedem Löscher steht, wofür er zugelassen ist:</p>
+      <table>
+        <thead><tr><th>Brandklasse</th><th>Was brennt</th><th>Typisch zu Hause</th><th>Geeignetes Löschmittel</th></tr></thead>
+        <tbody>{brandklassen.map(([a, b, c, d]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>)}</tbody>
+      </table>
+      <p>Für Wohnräume ist ein <strong>Schaumlöscher mit etwa 6 Löschmitteleinheiten (LE)</strong> die beste Wahl, idealerweise einer pro Etage, griffbereit im Flur oder neben der Wohnungstür, nicht im Brandraum selbst. Pulverlöscher löschen zwar fast alles, verteilen aber feinen, ätzenden Staub in der ganzen Wohnung, der Elektronik zerstören kann und schwer zu entfernen ist. Sie passen besser in Garage, Werkstatt und Auto.</p>
+      <p>Lassen Sie Ihren Feuerlöscher etwa alle zwei Jahre von einem Sachkundigen prüfen. Das ist für Privatleute nicht Pflicht, sorgt aber dafür, dass Druck und Löschmittel stimmen, wenn Sie das Gerät brauchen. Üben Sie die Handhabung einmal: Sicherungsstift ziehen, Schlauch auf den Brandherd richten, stoßweise löschen. Viele Feuerwehren bieten Löschübungen am Tag der offenen Tür an.</p>
+      <ProductBox id="jockel-s6jx-green-e" />
+
+      <h2 id="kueche">Küche und Fettbrand: der häufigste Brandherd</h2>
+      <p>Brennendes Öl oder Fett ist einer der gefährlichsten Haushaltsbrände. Wasser verdampft im über 300 Grad heißen Fett schlagartig, aus einem Liter Wasser entstehen rund 1.700 Liter Dampf, der das brennende Fett als Feuerball bis zur Decke reißt. Das BBK nennt deshalb nur drei sichere Wege: Energiequelle abschalten, Deckel oder Löschdecke auflegen, oder einen Feuerlöscher der <strong>Brandklasse F</strong> verwenden.</p>
+      <ul>
+        <li>Nie Öl in Topf oder Pfanne unbeaufsichtigt erhitzen, auch nicht „nur kurz“.</li>
+        <li>Passender Deckel liegt beim Frittieren immer neben dem Herd.</li>
+        <li>Die Löschdecke hängt gut erreichbar an der Küchentür oder seitlich, nicht über dem Herd, wo Sie im Brandfall durch die Flammen greifen müssten.</li>
+        <li>Nach dem Ablöschen Deckel oder Decke mindestens 15 bis 30 Minuten liegen lassen. Wird zu früh Sauerstoff zugeführt, entzündet sich das Fett erneut.</li>
+      </ul>
+      <ProductBox id="gloria-fda-2-2" />
+      <ProductBox id="brandengel-loeschdecke-xl" />
+      <ProductBox id="prymos-loeschspray-700" />
+
+      <h2 id="akkus">Akkus, Steckdosen, Kerzen: Brände verhindern</h2>
+      <p>Lithium-Ionen-Akkus von E-Bikes, E-Scootern, Werkzeug und Powerbanks verursachen zunehmend Wohnungsbrände. Ein beschädigter oder überhitzter Akku kann sich in einer Kettenreaktion entzünden („Thermal Runaway“). Solche Brände lassen sich mit einem normalen Feuerlöscher kaum löschen, der Akku entzündet sich immer wieder.</p>
+      <ul>
+        <li>Akkus nur mit Originalladegerät laden, auf nicht brennbarem Untergrund, nicht über Nacht und nicht unbeaufsichtigt.</li>
+        <li>Nie im Flur oder Treppenhaus laden oder lagern: Das ist Ihr Fluchtweg.</li>
+        <li>Aufgeblähte, heiße oder nach Sturz beschädigte Akkus sofort außer Betrieb nehmen und beim Wertstoffhof abgeben.</li>
+        <li>Das gilt auch für Ihre Notstrom-Ausrüstung: <a href="/ausruestung/powerstation/">Powerstations</a> und <a href="/ausruestung/powerbank/">Powerbanks</a> trocken, kühl und auf festem Untergrund lagern.</li>
+        <li>Mehrfachsteckdosen nicht hintereinanderstecken, keine Heizlüfter oder Wasserkocher an billige Verlängerungen. Elektrogeräte nach VDE-Regeln nur von Fachleuten reparieren lassen.</li>
+        <li>Kerzen und Adventskränze nie unbeaufsichtigt, immer auf nicht brennbarer Unterlage, Abstand zu Vorhängen. Ausgetrocknete Kränze und Bäume brennen wie Zunder.</li>
+        <li>Bei Stromausfall erhöht sich das Brandrisiko durch Kerzen und improvisierte Heizquellen. Lesen Sie dazu <a href="/notfall/stromausfall/heizen-ohne-strom-winter/">Heizen ohne Strom</a> und nutzen Sie lieber LED-Lampen, siehe <a href="/ausruestung/stirnlampen/">Stirnlampen</a>.</li>
+      </ul>
+
+      <h2 id="fluchtplan">Fluchtplan für Wohnung und Haus</h2>
+      <p>Ein Fluchtplan klingt nach Bürogebäude, ist aber für Familien besonders wertvoll. Nehmen Sie sich zehn Minuten und klären Sie gemeinsam:</p>
+      <ol>
+        <li><strong>Zwei Wege aus jedem Raum:</strong> Tür und Fenster, Balkon, zweiter Ausgang. Wo führt die Feuerwehr mit der Drehleiter hin?</li>
+        <li><strong>Treffpunkt draußen:</strong> etwa die Laterne gegenüber oder der Briefkasten an der Ecke.</li>
+        <li><strong>Wer hilft wem?</strong> Kleinkinder, ältere oder bewegungseingeschränkte Angehörige brauchen eine feste Bezugsperson.</li>
+        <li><strong>Schlüssel:</strong> Wohnungsschlüssel immer am gleichen Platz an der Tür, damit Sie nachts nicht suchen.</li>
+        <li><strong>Üben:</strong> einmal im Jahr bei Tag, einmal mit verbundenen Augen den Weg zur Tür ertasten. Wie das spielerisch mit Kindern klappt, steht in unserem Ratgeber <a href="/notfall/evakuierung/evakuierungsuebung/">Evakuierungsübung</a>.</li>
+      </ol>
+      <p>Halten Sie Flure und Treppenhäuser frei von Kinderwagen, Schuhregalen und Kartons. Im Brandfall ist es dunkel und verraucht. Was dann im Weg steht, wird zur Stolperfalle. Wie Sie das Haus bei einer behördlichen Räumung verlassen, beschreibt der Ratgeber <a href="/notfall/evakuierung/">Evakuierung</a>.</p>
+
+      <h2 id="checkliste">Checkliste Brandschutz zu Hause</h2>
+      <ul>
+        <li>Rauchwarnmelder (EN 14604) in Schlafzimmern, Kinderzimmern, Fluren, jährlich getestet</li>
+        <li>CO-Melder bei Gasheizung, Kamin, Ofen oder Gaskocher</li>
+        <li>Schaumlöscher (rund 6 LE) pro Etage, Prüfung etwa alle zwei Jahre</li>
+        <li>Löschdecke (DIN EN 1869) und Fettbrandlöscher oder Löschspray in der Küche</li>
+        <li>Fluchtplan mit zwei Wegen und Treffpunkt, mit allen im Haushalt besprochen</li>
+        <li>Flur und Treppenhaus frei, Schlüssel an festem Platz</li>
+        <li>Akkus nicht über Nacht und nie im Fluchtweg laden</li>
+        <li><a href="/ausruestung/erste-hilfe-set/">Verbandkasten</a> mit Brandwunden-Kompressen griffbereit</li>
+        <li>Kopien wichtiger Dokumente außer Haus oder digital gesichert</li>
+        <li>Hausratversicherung geprüft: Neuwert, Hotelkosten, Fahrlässigkeit eingeschlossen</li>
+      </ul>
+      <p>Mehr zur Absicherung von Wohnung und Haus gegen Einbruch, Gas und Stromausfall finden Sie im Bereich <a href="/vorsorge/sicherheit-zuhause/">Sicherheit zu Hause</a>.</p>
+    </div>
+    <KitFotos />
+    <Faq items={faq} />
+    <Sources items={[
+      { nombre: 'BBK: Brandschutz – Was tun, wenn es brennt?', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Brandschutz/_documents/feuer-verhalten_dossier2.html' },
+      { nombre: 'BBK: Feuer als technische Gefahr', url: 'https://www.bbk.bund.de/DE/Themen/Risikomanagement/Baulicher-Bevoelkerungsschutz/Schutz-vor-technischen-Gefahren/Feuer/feuer.html' },
+      { nombre: 'Stiftung Warentest: Rauchmelderpflicht in den Bundesländern', url: 'https://www.test.de/Rauchmelderpflicht-Welche-Vorschriften-in-Ihrem-Bundesland-gelten-4485955-0/' },
+      { nombre: 'Deutscher Feuerwehrverband', url: 'https://www.feuerwehrverband.de/' },
+    ]} updated={new Date('2026-12-17')} />
+  </section>
+</Base>

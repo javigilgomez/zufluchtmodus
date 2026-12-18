@@ -1,0 +1,121 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Icon from '../../../components/Icon.astro';
+import Photo from '../../../components/Photo.astro';
+import Checklist from '../../../components/Checklist.astro';
+import ProductBox from '../../../components/ProductBox.astro';
+import AffiliateNote from '../../../components/AffiliateNote.astro';
+import Newsletter from '../../../components/Newsletter.astro';
+import Sources from '../../../components/Sources.astro';
+import Faq from '../../../components/Faq.astro';
+import { SITE } from '../../../data/site';
+const crumbs = [{ name: 'Einstieg', href: '/start/' }, { name: 'Basis-Set an einem Nachmittag', href: '/start/basis-set-an-einem-nachmittag/' }];
+const bloques = [
+  { t: 'Bestandsaufnahme: Was ist schon da?', min: 30, icon: 'search', items: ['Taschenlampen und Batterien prüfen: Funktionieren sie? Welche Größe?', 'Wasser und Lebensmittel zählen, die ohne Kühlschrank und ohne Kochen auskommen', 'Verbandkasten und Haltbarkeit der Medikamente kontrollieren', 'Absperrhahn für Wasser, Sicherungskasten und Gas-Hauptabsperrung finden', 'Fehlendes notieren (nutzen Sie dafür die Liste auf der Seite „Notvorrat“)'] },
+  { t: 'Das Fehlende einkaufen', min: 90, icon: 'shopping-cart', items: ['Supermarkt/Discounter: Wasser (2 Liter pro Person und Tag × 3 Tage), Konserven mit Aufreißdeckel, Nüsse, Knäckebrot, Batterien in der Größe Ihrer Lampen', 'Licht: eine LED-Lampe pro Person (am besten Stirnlampe). Kerzen meiden: Sie sind eine häufige Brandursache bei Stromausfällen', 'Apotheke: Verbandkasten auffüllen und Dauermedikamente für mindestens eine Woche (mit der Ärztin oder dem Arzt besprechen)', 'Baumarkt: Stirnlampe, Batterie- oder Kurbelradio, Feuerzeug, Gewebeband, stabile Müllsäcke', 'Geldautomat: etwas Bargeld in kleinen Scheinen'] },
+  { t: 'Familienplan erstellen', min: 30, icon: 'users', items: ['Einen Treffpunkt in Wohnungsnähe und einen weiteren außerhalb des Viertels festlegen', 'Wichtige Telefonnummern auf Papier notieren (ohne Handy kennen Sie sie nicht auswendig)', 'Klären, wer die Kinder abholt und wen Sie bei älteren oder pflegebedürftigen Angehörigen informieren', 'Eine Kontaktperson außerhalb der Stadt bestimmen, die alle anrufen', 'NINA oder KATWARN installieren, Cell Broadcast am Handy prüfen und den Katastrophenschutz Ihrer Gemeinde ansehen'] },
+  { t: 'Notfallrucksack packen', min: 30, icon: 'backpack', items: ['Wasser und Essen für 1–2 Tage', 'Taschenlampe, Radio, geladene Powerbank und Kabel', 'Kopien der Dokumente in wasserdichter Hülle', 'Warme Kleidung, Regenjacke, Rettungsdecken', 'Kleiner Verbandkasten und Medikamente', 'Bargeld, Ersatzschlüssel und Notizbuch mit Telefonnummern'] },
+  { t: 'Ausdrucken und aufbewahren', min: 15, icon: 'printer', items: ['Die Ratgeber zu Stromausfall, Hochwasser und Trinkwasserausfall ausdrucken', 'Alles zusammen mit dem Notfallset und dem Nummern-Notizbuch lagern', 'Einen Handy-Wecker für die Kontrolle in 6 Monaten stellen'] },
+];
+const faq = [
+  { q: 'Was gehört in ein Notfallset für Zuhause?', a: 'Trinkwasser (2 Liter pro Person und Tag), Lebensmittel, die ohne Kochen und Kühlung auskommen, eine LED-Lampe pro Person mit Ersatzbatterien, ein Batterie- oder Kurbelradio, eine geladene Powerbank, ein Verbandkasten mit Dauermedikamenten, Hygieneartikel, Kopien wichtiger Dokumente und Bargeld in kleinen Scheinen. Das BBK empfiehlt, dieses Basis-Set später auf einen Vorrat für zehn Tage auszubauen.' },
+  { q: 'Wie lange dauert es, ein Notfallset zusammenzustellen?', a: 'Mit dem Plan auf dieser Seite etwa drei Stunden: eine halbe Stunde Bestandsaufnahme, anderthalb Stunden Einkauf und je eine halbe Stunde für Familienplan und Notfallrucksack. Vieles ist bereits im Haushalt vorhanden, sodass der Einkauf oft kürzer ausfällt.' },
+  { q: 'Wie viel kostet ein Basis-Notfallset?', a: 'Für eine Person reichen für Wasser, Konserven, Batterien und Hygieneartikel meist ein niedriger zweistelliger Betrag. Mit Stirnlampe, Kurbelradio und Powerbank kommen einmalige Anschaffungen hinzu, die Sie jahrelang nutzen. Wer Schritt für Schritt kauft, verteilt die Kosten auf mehrere Wochen.' },
+  { q: 'Wo lagere ich das Notfallset?', a: 'An einem festen, kühlen und trockenen Ort, den alle im Haushalt kennen, zum Beispiel in einer beschrifteten Kiste im Flur oder im Keller, solange dieser nicht hochwassergefährdet ist. Den Notfallrucksack stellen Sie griffbereit in die Nähe der Wohnungstür.' },
+  { q: 'Wie oft muss ich das Notfallset kontrollieren?', a: 'Zweimal im Jahr, zum Beispiel bei der Zeitumstellung im März und Oktober. Prüfen Sie Haltbarkeitsdaten von Wasser, Lebensmitteln und Medikamenten, laden Sie Powerbanks nach und testen Sie Lampen und Radio. Verbrauchen Sie ältere Vorräte im Alltag und kaufen Sie neue nach.' },
+];
+const total = bloques.reduce((a, b) => a + b.min, 0);
+const schema = [{ '@context': 'https://schema.org', '@type': 'HowTo', dateModified: '2026-12-17', name: 'So richten Sie ein Basis-Notfallset an einem Nachmittag ein', inLanguage: 'de', totalTime: `PT${Math.floor(total / 60)}H${total % 60}M`, step: bloques.map((b, i) => ({ '@type': 'HowToStep', position: i + 1, name: b.t, text: b.items.join('. '), url: `${SITE.url}/start/basis-set-an-einem-nachmittag/#paso-${i + 1}` })) }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) }];
+---
+<Base title="Notfallset für Zuhause an einem Nachmittag: der Plan Schritt für Schritt" description={`Richten Sie Ihr Basis-Notfallset in etwa ${Math.round(total / 60)} Stunden ein: Bestandsaufnahme, Einkauf, Familienplan und Notfallrucksack. Mit druckbarer Liste.`} crumbs={crumbs} schema={schema} type="article">
+  <section class="phero">
+    <div class="phero__img"><Photo k="energia2" eager sizes="100vw" /></div>
+    <div class="container phero__inner">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow"><Icon name="clock" size={16} /> Etwa {Math.round(total / 60)} Stunden · Stufe Basis</p>
+      <h1>Ihr Basis-Set an einem Nachmittag</h1>
+      <p class="lead">Ein Samstagnachmittag genügt, damit ein Stromausfall oder eine Unwetterwarnung Sie vorbereitet trifft. Fünf Blöcke, der Reihe nach. Haken Sie jede Aufgabe ab: Der Fortschritt wird in Ihrem Browser gespeichert.</p>
+    </div>
+  </section>
+  <div class="container container--narrow section--tight">
+    {bloques.map((b, i) => (
+      <section class="blk" id={`paso-${i + 1}`}>
+        <header><span class="blk__n">{i + 1}</span><h2><Icon name={b.icon} size={22} /> {b.t}</h2><span class="blk__t">{b.min} Min.</span></header>
+        <Checklist id={`nachmittag-${i + 1}`} items={b.items} />
+      </section>
+    ))}
+    <p class="callout callout--info" style="padding:1rem 1.25rem;border-radius:12px"><strong>Danach weiter zum großen Ziel:</strong> Das BBK empfiehlt einen Vorrat für möglichst 10 Tage. Wie Sie dorthin kommen, steht in der <a href="/notvorrat/">Notvorrat-Liste</a>.</p>
+    <h2>Wenn Licht und Radio fehlen</h2>
+    <p class="muted">Die drei Anschaffungen, die bei einem Stromausfall den größten Unterschied machen. Welche Geräte sich lohnen, erklären wir in der <a href="/ausruestung/">Ausrüstungs-Beratung</a>.</p>
+    <div class="grid grid--3">
+      <ProductBox id="petzl-actik-core" compact />
+      <ProductBox id="midland-er300" compact />
+      <ProductBox id="anker-zolo-20000" compact />
+    </div>
+    <div class="prose">
+      <h2 id="vorbereitung">Bevor Sie starten: die richtige Vorbereitung</h2>
+      <p>Der Plan funktioniert am besten, wenn Sie ihn als Familienprojekt sehen. Wählen Sie einen Nachmittag, an dem alle Erwachsenen im Haushalt Zeit haben, und beziehen Sie Kinder ab dem Grundschulalter mit ein: Sie können Taschenlampen testen, Konserven zählen und die Notfallkiste beschriften. Legen Sie vorher Stift, Papier, eine Kiste oder einen großen Rucksack und Ihre Einkaufstasche bereit. Drucken Sie die <a href="/downloads/notvorrat-checkliste/">Notvorrat-Checkliste</a> aus, dann haken Sie auf Papier ab und behalten den Überblick.</p>
+      <p>Das Ziel dieses Nachmittags ist nicht der perfekte Vorrat, sondern ein solides Basis-Set, das Sie durch die ersten drei Tage bringt: Licht, Information, Wasser, Essen ohne Kochen, Erste Hilfe, Dokumente und ein Plan, wer was tut. Alles Weitere bauen Sie in den kommenden Wochen schrittweise aus.</p>
+
+      <h2 id="zeitplan">Zeitplan und Einkaufsliste im Überblick</h2>
+      <table>
+        <thead><tr><th>Block</th><th>Dauer</th><th>Ergebnis</th><th>Typische Einkäufe</th></tr></thead>
+        <tbody>
+          <tr><td>1. Bestandsaufnahme</td><td>30 Min.</td><td>Liste mit Lücken</td><td>keine</td></tr>
+          <tr><td>2. Einkauf</td><td>90 Min.</td><td>Wasser, Essen, Licht, Radio</td><td>Wasser, Konserven, Batterien, Stirnlampe, Radio</td></tr>
+          <tr><td>3. Familienplan</td><td>30 Min.</td><td>Treffpunkte, Nummern auf Papier</td><td>keine</td></tr>
+          <tr><td>4. Notfallrucksack</td><td>30 Min.</td><td>Gepackter Rucksack an der Tür</td><td>ggf. Rettungsdecken, Dokumentenhülle</td></tr>
+          <tr><td>5. Ausdrucken</td><td>15 Min.</td><td>Ratgeber und Liste auf Papier</td><td>keine</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="haushalte">Anpassen an Ihren Haushalt</h2>
+      <ul>
+        <li><strong>Mit Baby oder Kleinkind:</strong> Säuglingsnahrung, Windeln, Feuchttücher und Fieberzäpfchen für mindestens drei Tage, ein Spielzeug oder Buch gegen Langeweile ohne Strom. Mehr unter <a href="/vorsorge/familie/">Familie, Kinder und Senioren</a>.</li>
+        <li><strong>Mit älteren oder pflegebedürftigen Angehörigen:</strong> Medikamentenplan, Ersatzbrille, Hörgerätebatterien, Inkontinenzmaterial und ein Plan für strombetriebene Hilfsmittel wie Pflegebett oder Sauerstoffgerät.</li>
+        <li><strong>Mit Haustieren:</strong> Futter und Wasser für drei Tage, Transportbox, Leine und Impfpass, siehe <a href="/vorsorge/haustiere/">Haustiere</a>.</li>
+        <li><strong>In der Mietwohnung ohne Keller:</strong> Platzsparend lagern, etwa Wasser in Kisten unter dem Bett und Konserven in einem Schrankfach. Ein Sixpack Wasser pro Person und Tag passt in jedes Regal.</li>
+        <li><strong>Im Einfamilienhaus:</strong> Denken Sie zusätzlich an Heizung, Hebeanlage und Gefriertruhe. Was dann hilft, steht in <a href="/notfall/stromausfall/heizen-ohne-strom-winter/">Heizen ohne Strom</a> und <a href="/notfall/stromausfall/notstromaggregat-zuhause/">Notstromaggregat für Zuhause</a>.</li>
+      </ul>
+
+      <h2 id="stolpersteine">Drei Stolpersteine, die viele übersehen</h2>
+      <ul>
+        <li><strong>Der Dosenöffner fehlt.</strong> Konserven ohne Aufreißdeckel sind ohne manuellen Öffner nutzlos. Legen Sie einen direkt zu den Vorräten.</li>
+        <li><strong>Falsche Batteriegröße.</strong> Prüfen Sie vor dem Einkauf, welche Größe Lampen und Radio brauchen (AA, AAA, D), und fotografieren Sie die Fächer zur Not mit dem Handy.</li>
+        <li><strong>Nur ein Schlüssel.</strong> Ein Ersatzschlüssel bei Nachbarn oder Verwandten und ein zweiter im Notfallrucksack ersparen im Ernstfall den Schlüsseldienst, der dann ohnehin kaum erreichbar ist.</li>
+      </ul>
+
+      <h2 id="danach">Nach dem Nachmittag: so geht es weiter</h2>
+      <p>Wenn das Basis-Set steht, sind Sie besser vorbereitet als die meisten Haushalte in Deutschland. Die nächsten Schritte können Sie über mehrere Wochen verteilen, jeweils mit einem kleinen Zusatzeinkauf:</p>
+      <ol>
+        <li><strong>Woche 1:</strong> Wasservorrat auf zehn Tage ausbauen, nach BBK 20 Liter pro Person. Wie Sie Wasser lagern, steht in <a href="/ausruestung/wasser-lagern/">Wasser lagern</a>.</li>
+        <li><strong>Woche 2:</strong> Lebensmittelvorrat für zehn Tage aufbauen, am einfachsten mit jedem Wocheneinkauf ein paar haltbare Produkte mehr.</li>
+        <li><strong>Woche 3:</strong> Kochen ohne Strom ermöglichen, etwa mit einem <a href="/ausruestung/campingkocher/">Campingkocher</a> für den Balkon oder draußen.</li>
+        <li><strong>Woche 4:</strong> Dokumentenmappe vervollständigen und digitale Kopien verschlüsselt sichern, siehe <a href="/vorsorge/dokumente-bargeld/">Dokumente und Bargeld</a>.</li>
+      </ol>
+      <p>Stellen Sie sich im Kalender eine Erinnerung für die halbjährliche Kontrolle ein: Haltbarkeiten prüfen, Powerbank laden, Batterien testen, Familienplan kurz durchsprechen. Zehn Minuten zweimal im Jahr reichen, damit Ihr Set im Ernstfall funktioniert.</p>
+    </div>
+    <Faq items={faq} />
+    <div class="next">
+      <a class="btn btn--primary btn--lg" href="/start/72-stunden-kit/">Nächster Schritt: Das 72-Stunden-Kit der EU</a>
+      <a class="btn btn--ghost btn--lg" href="/pdf/stromausfall-basis-set.pdf" download><Icon name="file-down" size={18} /> Checkliste als PDF</a>
+    </div>
+    <Sources items={[
+      { nombre: 'BBK: Ratgeber „Vorsorgen für Krisen und Katastrophen“', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Ratgeber-Checkliste/ratgeber-checkliste_node.html' },
+      { nombre: 'BBK: Essen und Trinken bevorraten', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/Bevorraten/bevorraten.html' },
+      { nombre: 'EU-Kommission: Strategie für eine Union der Krisenvorsorge (2025)', url: 'https://ec.europa.eu/commission/presscorner/detail/de/ip_25_856' },
+    ]} updated={new Date('2026-12-17')} />
+    <AffiliateNote />
+  </div>
+  <Newsletter />
+</Base>
+<style>
+  .blk{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-6);margin-bottom:var(--space-4);min-width:0;max-width:100%;box-sizing:border-box}
+  .blk header{display:flex;gap:var(--space-3);align-items:center;flex-wrap:wrap;margin-bottom:var(--space-3);min-width:0}
+  .blk h2{font-size:var(--size-xl);margin:0;display:flex;gap:.4em;align-items:center;flex:1;min-width:0;overflow-wrap:anywhere}
+  .blk__n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--color-basic);color:#fff;font-weight:800;flex:none}
+  .blk__t{font-size:var(--size-xs);font-weight:700;background:var(--color-basic-bg);color:var(--color-basic-text);padding:.35em .7em;border-radius:var(--radius-pill);white-space:nowrap;flex:none}
+  @media (max-width:520px){.blk{padding:var(--space-4)}}
+  .next{display:flex;gap:var(--space-3);flex-wrap:wrap;margin:var(--space-10) 0}
+</style>

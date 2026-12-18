@@ -1,0 +1,9 @@
+---
+interface Props { items: { nombre: string; url: string }[]; updated?: Date }
+const { items, updated } = Astro.props;
+const fmt = (d: Date) => d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<section class="sources">
+  {items.length > 0 && (<><h3>Quellen und weiterführende Informationen</h3><ul>{items.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.nombre}</a></li>)}</ul></>)}
+  {updated && <p>Zuletzt überprüft: <time datetime={updated.toISOString().slice(0, 10)}>{fmt(updated)}</time>. Ist etwas nicht mehr aktuell? <a href="/ueber-uns/#kontakt">Schreiben Sie uns</a>.</p>}
+</section>

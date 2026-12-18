@@ -1,0 +1,188 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import Callout from '../../components/Callout.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { SITE } from '../../data/site';
+const crumbs = [{ name: 'Warn-Apps & Warntag', href: '/warn-apps/' }];
+const faq = [
+  { q: 'Welche Alarm-App brauche ich für den Probealarm am Warntag?', a: 'Für Cell Broadcast brauchen Sie keine App: Die Probewarnung kommt auf kompatiblen Handys automatisch, auch im Lautlos-Modus. Zusätzlich senden NINA und KATWARN die Probewarnung, wenn Benachrichtigungen erlaubt sind und ein Ort abonniert ist. Wer am Warntag keine Meldung bekommt, prüft die Einstellungen aus der Fehlersuche weiter unten.' },
+  { q: 'Wie funktioniert das Warnsystem in Deutschland?', a: 'Behörden geben Warnungen über das Modulare Warnsystem des Bundes (MoWaS) ein. Von dort laufen sie gleichzeitig an Warn-Apps wie NINA und KATWARN, an Cell Broadcast, an Radio und Fernsehen, an digitale Stadtinformationstafeln und, wo vorhanden, an Sirenen. Deshalb gilt: mehrere Wege nutzen, nicht nur einen.' },
+  { q: 'Welche Warn-App ist die beste: NINA oder KATWARN?', a: 'Beide sind kostenlos und erhalten Warnungen über das Modulare Warnsystem des Bundes (MoWaS). NINA ist die Warn-App des Bundes (BBK) und bündelt zusätzlich Wetterwarnungen des DWD, Hochwasserinformationen der Länder und seit Juli 2025 Polizeimeldungen. KATWARN wird von Kommunen und Landkreisen genutzt, die oft zusätzlich regionale Warnungen einstellen. Wer es sicher haben will, installiert NINA und prüft, ob die eigene Kommune KATWARN oder BIWAPP verwendet.' },
+  { q: 'Was ist Cell Broadcast und muss ich etwas einstellen?', a: 'Cell Broadcast sendet Warnungen an alle eingeschalteten, kompatiblen Handys in einer Funkzelle: ohne App, ohne Anmeldung, ohne Telefonnummer. In Deutschland ist es seit Februar 2023 im Einsatz. Prüfen Sie in den Systemeinstellungen, dass Notfall- bzw. Behördenwarnungen eingeschaltet sind und Ihr Gerät auf dem aktuellen Betriebssystemstand ist. Im Flugmodus oder bei ausgeschaltetem Gerät erhalten Sie nichts.' },
+  { q: 'Wann ist der nächste Bundesweite Warntag?', a: 'Der Bundesweite Warntag findet in der Regel am zweiten Donnerstag im September statt. Der letzte war am 10. September 2026 (Probewarnung gegen 11 Uhr, Entwarnung gegen 11:45 Uhr). Der nächste ist für den 9. September 2027 vorgesehen.' },
+  { q: 'Was bedeuten die Sirenensignale in Deutschland?', a: 'Ein auf- und abschwellender Heulton von etwa einer Minute bedeutet „Warnung“: Radio, Warn-App und Internet einschalten und auf Durchsagen achten. Ein gleichbleibender Dauerton von etwa einer Minute bedeutet „Entwarnung“. Regional gibt es zusätzliche Signale für den Feuerwehralarm. Fragen Sie bei Ihrer Kommune nach den örtlichen Regeln.' },
+  { q: 'Was tun bei einer Warnung auf dem Handy?', a: 'Warnmeldung vollständig lesen, Anweisungen befolgen (etwa Fenster schließen, Gebäude aufsuchen, Gebiet verlassen), Radio einschalten und weitere Informationen über NINA oder warnung.bund.de abrufen. Informieren Sie Nachbarn, besonders ältere Menschen. Rufen Sie die 112 nur bei akuter Gefahr oder Verletzten an, nicht für Informationen.' },
+  { q: 'Funktionieren Warn-Apps bei Stromausfall?', a: 'Nur solange Mobilfunknetz und Internet funktionieren. Bei einem längeren Stromausfall fallen Mobilfunkmasten nach einiger Zeit aus. Ein batteriebetriebenes oder Kurbelradio bleibt deshalb Pflicht. Sirenen, Lautsprecherwagen und Radiodurchsagen ergänzen das Netz.' },
+  { q: 'Kann ich eine Warnung für mehrere Orte erhalten?', a: 'Ja. In NINA können Sie mehrere Orte abonnieren, etwa Wohnort, Arbeitsplatz, Schule, Eltern. Auf Wunsch warnt NINA auch für den aktuellen Standort. Ohne abonnierte Orte erhalten Sie keine Warnung.' },
+  { q: 'Warum kommt die Warnung nicht auf meinem Handy an?', a: 'Häufige Gründe: Benachrichtigungen für die App deaktiviert, Energiesparmodus oder „Nicht stören“ blockiert Push, Hintergrundaktivität eingeschränkt, kein Ort abonniert, Notfallwarnungen im System ausgeschaltet oder Flugmodus. Das BBK stellt für iOS und Android Schritt-für-Schritt-Anleitungen bereit.' },
+];
+const warntage = [
+  ['10. September 2020', 'Erster bundesweiter Warntag. Technische Probleme bei der Auslösung zeigten Schwächen auf.'],
+  ['8. Dezember 2022', 'Erster Warntag mit Test von Cell Broadcast.'],
+  ['14. Dezember 2023', 'Warntag mit Cell Broadcast in allen Netzen, Sirenen und Apps.'],
+  ['12. September 2024', 'Warntag im September (seitdem fester Termin: zweiter Donnerstag im September).'],
+  ['11. September 2025', 'Probewarnung gegen 11 Uhr, Entwarnung gegen 11:45 Uhr.'],
+  ['10. September 2026', 'Sechster Warntag. Das BBK zog eine positive Bilanz.'],
+  ['9. September 2027', 'Nächster Termin.'],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Warn-Apps und Warntag: NINA, KATWARN, Cell Broadcast und Sirenen erklärt', description: 'So werden Sie in Deutschland gewarnt: NINA, KATWARN, Cell Broadcast, Sirenensignale und der Bundesweite Warntag am 9. September 2027.', datePublished: '2026-11-24', dateModified: '2026-12-09', inLanguage: 'de-DE', author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }, mainEntityOfPage: `${SITE.url}/warn-apps/` },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title="Warn-App Deutschland: NINA, KATWARN, Cell Broadcast – welche Alarm-App ist die beste?" description="Welche Warn-App ist die beste? NINA, KATWARN und BIWAPP im Vergleich, dazu Cell Broadcast, Sirenensignale und der Bundesweite Warntag (nächster Termin: 9. September 2027). Mit Einstellungs-Checkliste." image="/og/warn-apps.png" crumbs={crumbs} schema={schema}>
+  <article class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="siren" size={16} /> Warnung · Stand 24. November 2026</p>
+    <h1>Warn-Apps &amp; Warntag: So werden Sie im Ernstfall gewarnt</h1>
+    <p class="lead">Die wichtigste Vorsorge kostet nichts: Installieren Sie die Warn-App <strong>NINA</strong>, abonnieren Sie Ihre Orte und prüfen Sie, ob <strong>Cell Broadcast</strong> auf Ihrem Handy aktiv ist. Dazu ein Radio für den Fall, dass das Netz ausfällt. In 10 Minuten erledigt.</p>
+
+    <Callout tone="success" title="Ihre 10-Minuten-Checkliste">
+      <ol>
+        <li>NINA aus dem App Store oder bei Google Play installieren und <strong>Wohnort, Arbeitsplatz und Angehörige</strong> abonnieren.</li>
+        <li>In den Handy-Einstellungen <strong>Notfall- bzw. Behördenwarnungen</strong> einschalten und <strong>Benachrichtigungen</strong> für NINA erlauben.</li>
+        <li><strong>Energiesparmodus</strong> darf NINA nicht blockieren (Akku-Optimierung für NINA ausschalten).</li>
+        <li>Prüfen, ob Ihre Kommune zusätzlich <strong>KATWARN</strong> oder <strong>BIWAPP</strong> nutzt, und ggf. installieren.</li>
+        <li><strong>Batterieradio oder Kurbelradio</strong> bereitlegen: <a href="/ausruestung/kurbelradio/">Ratgeber Kurbelradio</a>.</li>
+        <li>Sirenensignale und Warntag-Termin im Kalender eintragen: <a href="#warntag">Warntag</a>.</li>
+      </ol>
+    </Callout>
+
+    <div class="prose">
+      <h2 id="beste-warn-app">Welche Warn-App ist die beste? NINA, KATWARN und BIWAPP im Vergleich</h2>
+      <p>Alle drei sind kostenlos. Für die meisten Menschen ist <strong>NINA</strong> die beste Grundlage, weil sie vom Bund (BBK) betrieben wird und neben amtlichen Warnungen auch DWD-Wetterwarnungen und Hochwasserinformationen bündelt. <strong>KATWARN</strong> und <strong>BIWAPP</strong> sind sinnvolle Ergänzungen, wenn Ihre Kommune dort besonders viele Meldungen einspeist.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>App</th><th>Betreiber</th><th>Warnt für</th><th>Besonders gut für</th></tr></thead>
+          <tbody>
+            <tr><td><strong>NINA</strong></td><td>BBK (Bund)</td><td>Abonnierte Orte, auch Standort</td><td>Bundesweit: Bevölkerungsschutz, DWD-Wetter, Hochwasser, Polizeimeldungen</td></tr>
+            <tr><td><strong>KATWARN</strong></td><td>Fraunhofer FOKUS</td><td>Postleitzahl oder Standort</td><td>Regionen, deren Landkreis oder Stadt angeschlossen ist</td></tr>
+            <tr><td><strong>BIWAPP</strong></td><td>Kommunen und Leitstellen</td><td>Abonnierte Orte</td><td>Kommunale Meldungen, wo BIWAPP genutzt wird</td></tr>
+            <tr><td><strong>Cell Broadcast</strong></td><td>Bund und Länder</td><td>Alle Handys in der Funkzelle</td><td>Warnung ohne App und ohne Anmeldung</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Die Empfehlung: <strong>NINA installieren und Orte abonnieren</strong> (<a href="#nina">so geht es</a>), Cell Broadcast in den Systemeinstellungen aktiv lassen und ein batteriebetriebenes Radio bereithalten. Eine Warn-App ersetzt keine Vorsorge: Bei Stromausfall fallen Netz und App aus. Mehr dazu: <a href="/notfall/stromausfall/">Stromausfall: Was tun?</a> und <a href="/ausruestung/kurbelradio/">Kurbelradio</a>.</p>
+
+      <h2 id="warnmix">Der Warnmix: Warum es mehrere Wege gibt</h2>
+      <p>In Deutschland gibt es nicht <em>den einen</em> Warnkanal. Das BBK setzt auf einen <a href="https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warnung-in-Deutschland/So-werden-Sie-gewarnt/so-werden-sie-gewarnt_node.html" rel="noopener" target="_blank">Warnmix</a>: Radio, Fernsehen, Internet, Warn-Apps, Cell Broadcast, Sirenen, Lautsprecherwagen und digitale Stadtinformationstafeln. Fällt ein Kanal aus oder erreicht Sie nicht, bleibt ein anderer. Alle amtlichen Warnungen werden über das <strong>Modulare Warnsystem (MoWaS)</strong> an die Kanäle verteilt.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kanal</th><th>Stärke</th><th>Schwäche</th><th>Was Sie tun können</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Cell Broadcast</strong></td><td>Ohne App, laut, erreicht alle Handys in der Funkzelle</td><td>Braucht Mobilfunk und Strom; Gerät muss kompatibel und eingeschaltet sein</td><td>Notfallwarnungen aktivieren, System aktualisieren</td></tr>
+            <tr><td><strong>Warn-App (NINA, KATWARN, BIWAPP)</strong></td><td>Ausführliche Hinweise und Handlungsempfehlungen, ortsbezogen</td><td>Braucht Internet und eine eingerichtete App</td><td>Installieren, Orte abonnieren, Push erlauben</td></tr>
+            <tr><td><strong>Radio (UKW/DAB+)</strong></td><td>Funktioniert ohne Mobilfunk und mit Batterie oder Kurbel</td><td>Sie müssen es einschalten</td><td>Batterie- oder Kurbelradio besitzen</td></tr>
+            <tr><td><strong>Sirenen</strong></td><td>Sehr laut, weckt auch nachts</td><td>Nur wenige Signale, wenig Information; nicht überall vorhanden</td><td>Signale kennen, danach Radio oder App prüfen</td></tr>
+            <tr><td><strong>Fernsehen und Internet</strong></td><td>Eilmeldungen, warnung.bund.de, DWD</td><td>Brauchen Strom und Netz</td><td>Mobil: <a href="https://warnung.bund.de" rel="noopener" target="_blank">warnung.bund.de</a></td></tr>
+            <tr><td><strong>Lautsprecherwagen, Stadtinformationstafeln</strong></td><td>Lokal und konkret</td><td>Zeitverzug</td><td>Nachbarn informieren</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="nina">NINA: Die Warn-App des Bundes</h2>
+      <p><a href="https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warn-App-NINA/warn-app-nina_node.html" rel="noopener" target="_blank">NINA</a> (Notfall-Informations- und Nachrichten-App) vom Bundesamt für Bevölkerungsschutz und Katastrophenhilfe ist kostenlos für Android und iOS. Sie liefert:</p>
+      <ul>
+        <li>Warnmeldungen des Bevölkerungsschutzes (Großbrand, Gefahrstoffe, Entschärfung von Bomben, Evakuierungen),</li>
+        <li><strong>Wetterwarnungen des Deutschen Wetterdienstes</strong> und Hochwasserinformationen der Länder,</li>
+        <li>seit Juli 2025 Meldungen der Polizei zu besonderen Lagen (zum Beispiel Bombendrohung oder öffentliche Fahndung),</li>
+        <li>Notfalltipps und Checklisten.</li>
+      </ul>
+      <h3>So richten Sie NINA richtig ein</h3>
+      <ol>
+        <li>App installieren und starten, Datenschutz- und Standort-Abfragen lesen und nach Wunsch bestätigen.</li>
+        <li><strong>Orte hinzufügen:</strong> Wohnort, Arbeitsplatz oder Schule, Wohnort der Eltern. Möglich sind Landkreise, Gemeinden oder Umkreise von 1 oder 9 km² um einen frei gewählten Punkt. Ohne abonnierte Orte erhalten Sie <strong>keine</strong> Warnung.</li>
+        <li><strong>Themen</strong> auswählen (Bevölkerungsschutz, Wetter, Hochwasser, Polizei).</li>
+        <li><strong>Systemeinstellungen:</strong> Benachrichtigungen erlauben, auch bei „Nicht stören“. Beim Akku-Sparmodus NINA ausnehmen. Auf manchen Android-Geräten (Xiaomi, Huawei, Samsung, OnePlus) muss der Autostart oder „Hintergrundaktivität“ für die App erlaubt werden.</li>
+        <li><strong>Testen:</strong> Am Warntag (nächster Termin 9. September 2027) sehen Sie, ob die Probewarnung ankommt.</li>
+      </ol>
+      <p>Das BBK bietet Anleitungen je Gerätehersteller und einen Helpdesk (0800 664 711 9, Mo–Do 8:00–16:30, Fr 8:00–15:00 Uhr).</p>
+
+      <h2 id="katwarn">KATWARN, BIWAPP und regionale Dienste</h2>
+      <p>Neben NINA gibt es weitere Warndienste, die Kommunen anbinden. Welche in Ihrer Region genutzt wird, erfahren Sie bei Rathaus, Landkreis oder Feuerwehr.</p>
+      <ul>
+        <li><a href="https://www.katwarn.de/" rel="noopener" target="_blank"><strong>KATWARN</strong></a> (Fraunhofer FOKUS, öffentliche Versicherer): Warnung nach Postleitzahl oder Standort, viele Landkreise und Städte sind angeschlossen.</li>
+        <li><a href="https://www.biwapp.de/" rel="noopener" target="_blank"><strong>BIWAPP</strong></a>: Bürger-Info- und Warn-App, vor allem von Kommunen und Leitstellen genutzt.</li>
+        <li><strong>DWD WarnWetter-App</strong>: Wetterwarnungen auf Gemeindeebene (Sturm, Starkregen, Hitze, Frost, Schnee).</li>
+        <li><a href="https://www.hochwasserzentralen.de/" rel="noopener" target="_blank"><strong>hochwasserzentralen.de</strong></a> und <a href="https://www.pegelonline.wsv.de/" rel="noopener" target="_blank">Pegelonline</a>: aktuelle Pegelstände.</li>
+        <li><strong><a href="https://warnung.bund.de" rel="noopener" target="_blank">warnung.bund.de</a></strong>: alle aktuellen amtlichen Warnungen im Browser, ohne App.</li>
+      </ul>
+      <p>Mehrere Apps parallel zu nutzen ist unkritisch, solange Sie sich merken, dass jede nur die für sie abonnierten Orte meldet.</p>
+
+      <h2 id="cell-broadcast">Cell Broadcast: Die Warnung ohne App</h2>
+      <p>Seit Februar 2023 nutzt Deutschland zusätzlich <strong>Cell Broadcast</strong>. Eine Nachricht wird an alle Handys gesendet, die in einer bestimmten Funkzelle eingebucht sind. Sie brauchen dafür <strong>keine App, keine Anmeldung und keine Telefonnummer</strong>; es werden keine persönlichen Daten erhoben. Die Warnung erscheint mit lautem Signal und Vibration, auch im Lautlos-Modus.</p>
+      <h3>Voraussetzungen</h3>
+      <ul>
+        <li>Handy eingeschaltet, Funkempfang und <strong>kein Flugmodus</strong>.</li>
+        <li>Aktuelles Betriebssystem. Ältere Geräte können Cell Broadcast nicht oder nur eingeschränkt empfangen.</li>
+        <li>In den Systemeinstellungen sind <strong>Notfall- beziehungsweise Behördenwarnungen</strong> aktiviert. Die Bezeichnung variiert je nach Hersteller (zum Beispiel „Notfallbenachrichtigungen“, „Notfallwarnungen“, „Extreme Gefahr“).</li>
+        <li>Bei Prepaid- und Zweit-SIMs: Das Handy muss ein deutsches Netz nutzen.</li>
+      </ul>
+      <Callout tone="warning" title="Ergänzung nötig"><p>Auch Cell Broadcast ist kein Allheilmittel: Fällt der Mobilfunk aus, erreicht Sie die Warnung nicht. Deshalb gehört ein <a href="/ausruestung/kurbelradio/">Radio</a> in den Notvorrat und sind <a href="/notfall/stromausfall/">Stromausfall-Tipps</a> wichtig.</p></Callout>
+
+      <h2 id="sirenen">Sirenen: Was bedeuten die Signale?</h2>
+      <p>Deutschland baut das nach dem Kalten Krieg weitgehend abgebaute Sirenennetz wieder aus. Nicht überall gibt es Sirenen, und die Zuständigkeit liegt bei den Kommunen. Die bundesweit einheitlichen Warnsignale:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Signal</th><th>Bedeutung</th><th>Was tun?</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Auf- und abschwellender Heulton</strong> (1 Minute)</td><td>Warnung der Bevölkerung: Gefahr</td><td>Gebäude aufsuchen, Fenster und Türen schließen, Radio oder Warn-App einschalten und auf Durchsagen achten, Nachbarn informieren.</td></tr>
+            <tr><td><strong>Gleichbleibender Dauerton</strong> (1 Minute)</td><td>Entwarnung: Gefahr vorüber</td><td>Informationen über Radio und App prüfen und Anweisungen beachten.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Regional gibt es weitere Signale zur Alarmierung der Feuerwehr. Fragen Sie Ihre Kommune nach den örtlichen Regeln. Eine Sirene sagt Ihnen <em>dass</em>, nicht <em>wovor</em> gewarnt wird: Das erfahren Sie über Radio, NINA oder warnung.bund.de.</p>
+
+      <h2 id="warntag">Der Bundesweite Warntag</h2>
+      <p>Der Bundesweite Warntag ist ein gemeinsamer Aktionstag von Bund, Ländern und Kommunen. Er findet in der Regel <strong>am zweiten Donnerstag im September</strong> statt. <strong>Der letzte Warntag war der 10. September 2026</strong>: Gegen 11 Uhr wurde eine Probewarnung verschickt, gegen 11:45 Uhr folgte die Entwarnung. <strong>Der nächste Bundesweite Warntag ist am 9. September 2027.</strong></p>
+      <h3>Ablauf</h3>
+      <ol>
+        <li>Ab 11:00 Uhr wird die Probewarnung über das Modulare Warnsystem (MoWaS) an Rundfunksender, App-Server und weitere Multiplikatoren geschickt.</li>
+        <li>Diese versenden sie zeitversetzt an Radios, Fernseher, Smartphones, Stadtinformationstafeln und andere Kanäle.</li>
+        <li>Parallel können Kommunen <strong>Sirenen</strong> und Lautsprecherwagen auslösen (die Teilnahme der Kommunen ist freiwillig).</li>
+        <li>Gegen 11:45 Uhr erfolgt die <strong>Entwarnung</strong> über dieselben Kanäle.</li>
+      </ol>
+      <h3>Was Sie am Warntag tun sollten</h3>
+      <ul>
+        <li><strong>Prüfen Sie, ob die Warnung bei Ihnen ankam:</strong> auf dem Handy (Cell Broadcast und NINA), im Radio, im Fernsehen.</li>
+        <li>Kam nichts an? Gehen Sie die Einstellungen aus der <a href="#faq">Fehlersuche</a> durch und melden Sie das Ergebnis über die Seite des BBK.</li>
+        <li><strong>Sprechen Sie mit Kindern</strong> und älteren Menschen über die Probewarnung, damit laute Signale keine Angst auslösen.</li>
+        <li>Kein Notruf wegen der Probewarnung: Die 112 ist für echte Notfälle.</li>
+      </ul>
+      <h3>Alle Warntage im Überblick</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Datum</th><th>Anmerkung</th></tr></thead>
+          <tbody>{warntage.map(([d, t]) => <tr><td><strong>{d}</strong></td><td>{t}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="muted small">Die Angaben zu früheren Warntagen fassen öffentlich bekannte Daten zusammen. Verbindlich sind die Seiten des BBK.</p>
+
+      <h2 id="nach-der-warnung">Was tun, wenn die Warnung echt ist?</h2>
+      <ol>
+        <li><strong>Lesen und verstehen.</strong> Welche Gefahr, welcher Ort, was soll ich tun?</li>
+        <li><strong>Anweisungen befolgen.</strong> Gebäude aufsuchen (Gefahrstoff, Rauch), höhere Stockwerke aufsuchen (Hochwasser), Gebiet verlassen (Evakuierung).</li>
+        <li><strong>Informieren.</strong> Radio einschalten. NINA öffnen. Die Warnung kann aktualisiert werden.</li>
+        <li><strong>Andere warnen.</strong> Nachbarn, besonders ältere Menschen und Familien mit kleinen Kindern.</li>
+        <li><strong>Notruf nur bei akuter Gefahr:</strong> <a href="/notrufnummern/">112 und 110</a>.</li>
+      </ol>
+      <p>Konkrete Handlungsanleitungen finden Sie in den Krisen-Playbooks: <a href="/notfall/stromausfall/">Stromausfall</a>, <a href="/notfall/hochwasser/">Hochwasser</a>, <a href="/notfall/sturm-unwetter/">Sturm &amp; Unwetter</a>, <a href="/notfall/chemieunfall/">Chemieunfall</a>, <a href="/notfall/kerntechnischer-unfall/">kerntechnischer Unfall</a>.</p>
+    </div>
+    <Faq items={faq} />
+    <Sources items={[
+      { nombre: 'BBK: Warn-App NINA', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warn-App-NINA/warn-app-nina_node.html' },
+      { nombre: 'BBK: Bundesweiter Warntag', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Bundesweiter-Warntag/bundesweiter-warntag_node.html' },
+      { nombre: 'BBK: So werden Sie gewarnt (Warnmix, Sirenen, Radio)', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warnung-in-Deutschland/So-werden-Sie-gewarnt/so-werden-sie-gewarnt_node.html' },
+      { nombre: 'BBK: In der Krise informiert sein', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/In-der-Krise-informiert-sein/in-der-krise-informiert-sein_node.html' },
+      { nombre: 'KATWARN', url: 'https://www.katwarn.de/' },
+      { nombre: 'BIWAPP', url: 'https://www.biwapp.de/' },
+      { nombre: 'DWD: Warnungen', url: 'https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html' },
+    ]} updated={new Date('2026-11-24')} />
+  </article>
+</Base>
+<style>
+  .prose ol{padding-left:1.4em}
+</style>

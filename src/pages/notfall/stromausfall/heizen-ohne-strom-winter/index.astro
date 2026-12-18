@@ -1,0 +1,144 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import Icon from '../../../../components/Icon.astro';
+import Callout from '../../../../components/Callout.astro';
+import Faq from '../../../../components/Faq.astro';
+import Sources from '../../../../components/Sources.astro';
+import ProductBox from '../../../../components/ProductBox.astro';
+import AffiliateNote from '../../../../components/AffiliateNote.astro';
+import { SITE } from '../../../../data/site';
+const URL_ = `${SITE.url}/notfall/stromausfall/heizen-ohne-strom-winter/`;
+const crumbs = [{ name: 'Notfall', href: '/notfall/' }, { name: 'Stromausfall', href: '/notfall/stromausfall/' }, { name: 'Heizen ohne Strom im Winter', href: '/notfall/stromausfall/heizen-ohne-strom-winter/' }];
+const title = 'Heizen ohne Strom im Winter: So bleibt es bei Stromausfall sicher warm';
+const desc = 'Stromausfall im Winter: Wie Sie die Wohnung warm halten, was sicher ist und was lebensgefährlich (Kohlenmonoxid). Mit Vergleichstabelle, Schlafsack, Wärmflasche, CO-Melder und Powerstation-Laufzeiten.';
+const quellen = [
+  ['Ein Raum, Tür zu, Fenster und Türritzen abdichten', 'Sehr hoch', 'Kein Risiko', 'Immer als Erstes'],
+  ['Zwiebelprinzip, Mütze, Wollsocken, Decken', 'Hoch', 'Kein Risiko', 'Tag und Nacht'],
+  ['Winterschlafsack, Wärmflasche', 'Sehr hoch für die Nacht', 'Verbrühen bei zu heißem Wasser', 'Schlafen, Kinder (mit Aufsicht)'],
+  ['Rettungsdecke als Zusatzschicht', 'Mittel', 'Kondenswasser, Rascheln', 'Notfall, Auto, Rucksack'],
+  ['Kamin- oder Kaminofen mit Schornstein (geprüft)', 'Sehr hoch', 'CO bei Mängeln, nur mit CO-Melder', 'Haushalte, die schon einen haben'],
+  ['Heizdecke, Heizkissen über Powerstation', 'Hoch', 'Gering, nur Herstellerhinweise beachten', 'Nacht, Sofa'],
+  ['Mobiler Gasheizer mit ODS', 'Hoch', 'CO, Sauerstoffmangel, Brand', 'Nur wenn der Hersteller es für Innenräume erlaubt, mit Lüftung und CO-Melder'],
+  ['Grill, Heizpilz, Generator, Gas-Backofen, Teelichtofen', 'Gering bis hoch', 'Lebensgefahr', 'Niemals in Wohnräumen'],
+];
+const laufzeit = [
+  ['Heizdecke oder Heizkissen', 'ca. 50–100 W', 'ca. 10–20 Std.', 'Funktioniert gut, wärmt direkt am Körper'],
+  ['Router und Handy-Ladegerät', 'ca. 15–30 W', 'ca. 35–65 Std.', 'Kommunikation sichern'],
+  ['Heizungspumpe und Brennersteuerung (Gasheizung)', 'oft grob 50–150 W, Typenschild prüfen', 'ca. 7–20 Std.', 'Nur nach Rücksprache mit dem Heizungsbauer anschließen'],
+  ['Kleiner Heizlüfter', 'ca. 500–2.000 W', 'ca. 30–120 Min.', 'Taugt als Notbehelf, nicht als Dauerlösung'],
+];
+const faq = [
+  { q: 'Wie halte ich die Wohnung bei Stromausfall im Winter warm?', a: 'Konzentrieren Sie sich auf einen einzigen Raum: Tür schließen, Fenster und Türritzen mit Decken oder Handtüchern abdichten, Vorhänge und Rollläden zu, Teppiche auf den Boden. Ziehen Sie mehrere dünne Schichten übereinander an, tragen Sie Mütze und warme Socken und nutzen Sie Decken. Nachts helfen ein Winterschlafsack und eine Wärmflasche.' },
+  { q: 'Wie lange bleibt eine Wohnung ohne Heizung warm?', a: 'Das hängt stark von Dämmung, Außentemperatur und Größe ab. Gut gedämmte Wohnungen kühlen langsam aus, Altbauten und Häuser mit viel Glas deutlich schneller. Planen Sie bei Frost lieber damit, dass es innerhalb von einem Tag spürbar kühl wird, und bereiten Sie den Schlafplatz entsprechend vor.' },
+  { q: 'Darf ich einen Gasgrill oder Holzkohlegrill zum Heizen im Haus benutzen?', a: 'Nein, niemals. Grills, Heizpilze und Stromerzeuger erzeugen Kohlenmonoxid. Das Gas ist farblos und geruchlos, führt zu Bewusstlosigkeit und kann tödlich sein. Auch in Garagen, Kellern und Vorbauten ist das lebensgefährlich. Bei Verdacht auf CO-Vergiftung sofort ins Freie, Notruf 112 wählen.' },
+  { q: 'Sind mobile Gasheizer mit ODS für Innenräume sicher?', a: 'ODS ist eine Sauerstoffmangel-Sicherung. Sie schaltet das Gerät ab, wenn der Sauerstoff im Raum sinkt. Sie schützt aber nicht zuverlässig vor Kohlenmonoxid. Viele mobile Gasheizer sind laut Hersteller nur für Außenbereiche, Werkstätten oder gut belüftete Räume vorgesehen. Lesen Sie die Anleitung, lüften Sie regelmäßig und stellen Sie in jedem Fall einen <a href="/ausruestung/co-melder/">CO-Melder</a> auf. Wenn Sie unsicher sind, verzichten Sie darauf.' },
+  { q: 'Kann ich meine Gasheizung mit einer Powerstation betreiben?', a: 'Eine Gasheizung braucht Strom für Brennersteuerung und Umwälzpumpe, oft einige zehn bis wenige hundert Watt. Eine <a href="/ausruestung/powerstation/">Powerstation</a> kann das stundenweise überbrücken. Der Anschluss muss aber fachgerecht erfolgen. Fragen Sie vorab den Heizungsbauer oder Schornsteinfeger und speisen Sie niemals Strom über einen Stecker ins Hausnetz zurück.' },
+  { q: 'Welche Schlafsäcke sind für den Winter im Haus geeignet?', a: 'Ein Mumienschlafsack mit einer Füllung von rund 300 g/m² oder mehr reicht im ungeheizten Schlafzimmer meist aus. Achten Sie auf die Temperaturangaben mit Komfort- und Grenzwert nach EN 13537. Fehlt die Normangabe, behandeln Sie die Herstellerwerte nur als grobe Orientierung.' },
+  { q: 'Was tun bei Unterkühlung?', a: 'Warnzeichen sind Zittern, Verwirrtheit und Müdigkeit. Bringen Sie die Person in einen warmen Raum, ziehen Sie nasse Kleidung aus und wickeln Sie sie in Decken oder eine Rettungsdecke. Geben Sie warme, zuckerhaltige Getränke, wenn die Person bei Bewusstsein ist, und rufen Sie bei schweren Anzeichen den Notruf 112.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, datePublished: '2026-12-11', dateModified: '2026-12-16', inLanguage: 'de-DE', author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }, mainEntityOfPage: URL_ },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) },
+];
+---
+<Base type="article" title="Heizen ohne Strom im Winter: sicher warm bei Stromausfall" description={desc} crumbs={crumbs} schema={schema} image="/og/notfall-stromausfall.png">
+  <section class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="flame" size={16} /> Stromausfall im Winter</p>
+    <h1>Heizen ohne Strom im Winter: So bleibt es sicher warm</h1>
+    <p class="lead">Fällt bei Frost der Strom aus, bleibt auch die Heizung kalt: Gas-, Öl- und Pelletheizungen, Wärmepumpen und Fernwärmeübergaben brauchen Strom für Pumpe und Steuerung. Am schnellsten hilft es, die vorhandene Wärme in einem einzigen Raum zu halten. Grills, Heizpilze und Stromerzeuger haben in Innenräumen dagegen nichts zu suchen: Sie erzeugen tödliches Kohlenmonoxid.</p>
+    <Callout tone="danger" title="Lebensgefahr: Kohlenmonoxid (CO)">
+      <ul>
+        <li><strong>Niemals</strong> Grill, Heizpilz, Gasbackofen, Stromerzeuger oder Teelichtofen in Wohnräumen, Garagen oder Kellern zum Heizen nutzen.</li>
+        <li>CO ist farblos und geruchlos. Kopfschmerzen, Schwindel und Übelkeit sind erste Warnzeichen.</li>
+        <li>Bei Verdacht: sofort ins Freie, andere Personen mitnehmen, <strong>Notruf 112</strong>. Nicht zurück in die Wohnung.</li>
+        <li>Wer mit Gas, Holz oder Kohle heizt, braucht einen <a href="/ausruestung/co-melder/">CO-Melder</a> im Raum.</li>
+      </ul>
+    </Callout>
+    <div class="prose">
+      <h2 id="grundprinzip">Das Grundprinzip: Wärme halten statt Wärme erzeugen</h2>
+      <p>Eine Wohnung ohne Strom verliert Wärme durch Fenster, Türen, Wände und den Boden. Bevor Sie über Heizgeräte nachdenken, sorgen Sie dafür, dass die vorhandene Körper- und Raumwärme möglichst lange bleibt. Das ist sicher, kostet kaum etwas und wirkt am schnellsten.</p>
+      <ol>
+        <li><strong>Einen Raum wählen.</strong> Ideal ist ein kleiner Raum mit wenigen Außenwänden, zum Beispiel ein Innen-Schlafzimmer. Alle Personen halten sich dort auf. Das spart Wärme, weil Menschen selbst etwa 80 bis 100 Watt abgeben.</li>
+        <li><strong>Türen schließen.</strong> Alle anderen Räume bleiben zu. Legen Sie Decken oder Handtücher vor die Türritzen.</li>
+        <li><strong>Fenster abdichten.</strong> Vorhänge und Rollläden schließen. Eine Decke vor dem Fenster oder Pappe und Folie dahinter reduzieren Zugluft.</li>
+        <li><strong>Boden dämmen.</strong> Teppiche, Isomatten oder Schaumstoff-Matten unter die Schlafplätze legen. Kälte zieht vor allem von unten.</li>
+        <li><strong>Nicht lüften wie im Sommer.</strong> Kurz stoßlüften, wenn Sie kochen oder wenn Sie ein Gerät mit offener Flamme nutzen, danach wieder schließen.</li>
+      </ol>
+
+      <h2 id="kleidung">Kleidung und Schlafen: die effektivsten Maßnahmen</h2>
+      <p>Der größte Hebel liegt direkt am Körper. Mehrere dünne Schichten isolieren besser als ein dicker Pullover. Beginnen Sie mit langer Unterwäsche aus Wolle oder Funktionsfaser, darüber Pullover und eine Jacke. Mütze, Handschuhe und dicke Socken sind Pflicht, weil ein großer Teil der Körperwärme über Kopf und Füße verloren geht.</p>
+      <ul>
+        <li><strong>Winterschlafsack:</strong> Er hält auch im kalten Schlafzimmer die Wärme am Körper. Für den Winter im Haus genügt eine Füllung von rund 300 g/m². Die Temperaturangaben der Hersteller sind Richtwerte, nur EN-13537-Werte sind vergleichbar.</li>
+        <li><strong>Wärmflasche:</strong> Mit heißem (nicht kochendem) Wasser vom Campingkocher gefüllt, wärmt sie das Bett stundenlang. Für Kinder nur mit Bezug und unter Aufsicht.</li>
+        <li><strong>Rettungsdecke:</strong> Als zusätzliche Schicht unter der Decke reflektiert sie Körperwärme. Sie raschelt und fördert Kondenswasser, ersetzt also keinen Schlafsack.</li>
+        <li><strong>Bewegung und Essen:</strong> Warmes Essen und Trinken helfen. Kleine Bewegungen zwischendurch wärmen, ohne dass Sie ins Schwitzen kommen. Feuchte Kleidung sofort wechseln.</li>
+      </ul>
+      <Callout tone="warning" title="Kinder, Ältere und Kranke">
+        <p>Säuglinge, ältere Menschen und chronisch Kranke kühlen schneller aus. Prüfen Sie regelmäßig Hände und Nacken auf Wärme. Bei Zittern, Verwirrtheit oder auffälliger Müdigkeit: wärmen und den Notruf 112 wählen.</p>
+      </Callout>
+
+      <h2 id="vergleich">Vergleich: Wärmequellen und ihr Risiko</h2>
+      <table>
+        <thead><tr><th>Methode</th><th>Wirkung</th><th>Risiko</th><th>Geeignet für</th></tr></thead>
+        <tbody>{quellen.map(([a, b, c, d]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>)}</tbody>
+      </table>
+      <p>Die Tabelle ist eine Orientierung, keine Zulassung. Prüfen Sie immer die Anleitung Ihres Geräts und die Vorgaben Ihrer Wohnung oder Ihres Vermieters.</p>
+
+      <h2 id="gas">Gasheizer mit ODS und CO-Melder: was Sie wissen müssen</h2>
+      <p>Mobile Gasheizer mit katalytischem oder keramischem Brenner werden als Notheizung angeboten. Viele haben eine ODS-Sauerstoffmangelsicherung und eine Kippsicherung. Doch ODS und CO sind zwei verschiedene Risiken: ODS reagiert auf zu wenig Sauerstoff, nicht zuverlässig auf Kohlenmonoxid. Außerdem verbrauchen Gasheizer Sauerstoff und erzeugen Wasserdampf.</p>
+      <ul>
+        <li>Nutzen Sie ein Gerät nur in Räumen, für die es laut Hersteller zugelassen ist.</li>
+        <li>Sorgen Sie für Frischluft, zum Beispiel durch ein leicht gekipptes Fenster, und lassen Sie das Gerät nie über Nacht oder unbeaufsichtigt laufen.</li>
+        <li>Stellen Sie die Gasflasche nach Herstellerangabe auf und prüfen Sie Schlauch und Druckregler.</li>
+        <li>Halten Sie Abstand zu Vorhängen, Möbeln und Betten.</li>
+        <li>Ein <a href="/ausruestung/co-melder/">CO-Melder</a> nach DIN EN 50291 gehört in den Raum, in dem das Gerät läuft, und in den Schlafbereich.</li>
+      </ul>
+      <p>Wer sich unsicher ist, kommt mit Kleidung, Schlafsack, Wärmflasche und einem abgedichteten Raum meist ohne Gasflamme durch eine Nacht.</p>
+      <AffiliateNote />
+      <ProductBox id="ei208d-co-melder" />
+      <ProductBox id="xsense-xc04-r" />
+
+      <h2 id="kamin">Kamin und Kaminofen</h2>
+      <p>Wer einen Kaminofen mit funktionierendem Schornstein besitzt, hat im Winter einen echten Vorteil. Voraussetzung sind regelmäßige Wartung durch den Schornsteinfeger und genug trockenes Holz. Auch hier gilt: Ein CO-Melder gehört in den Raum, und die Luftzufuhr darf nicht blockiert werden. Offene Kamine heizen schlecht und ziehen viel Wärme in den Schornstein.</p>
+
+      <h2 id="strom">Strom für Heizdecke, Router und Heizungspumpe: die Powerstation</h2>
+      <p>Mit einer <a href="/ausruestung/powerstation/">Powerstation</a> können Sie Heizdecke, Router, Handy und Licht betreiben. Die Heizungssteuerung einer Gasheizung braucht oft nur wenig Strom, muss aber fachgerecht angeschlossen werden. Wie lange der Akku reicht, hängt von Kapazität und Leistung der Geräte ab. Als grobe Faustregel: Laufzeit in Stunden = Kapazität in Wh geteilt durch Leistung in W, abzüglich etwa 10 bis 20 Prozent Verluste.</p>
+      <table>
+        <thead><tr><th>Verbraucher</th><th>Leistung</th><th>Laufzeit mit 1.000 Wh</th><th>Hinweis</th></tr></thead>
+        <tbody>{laufzeit.map(([a, b, c, d]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>)}</tbody>
+      </table>
+      <p>Die Werte sind Beispielwerte. Ihr Gerät kann mehr oder weniger verbrauchen, entscheidend ist das Typenschild. Eine genaue Berechnung für Ihren Haushalt liefert der <a href="/rechner/powerstation-rechner/">Powerstation-Rechner</a>. Eine Kaufberatung finden Sie im Ratgeber <a href="/notfall/stromausfall/powerstation-stromausfall-kaufberatung/">Powerstation bei Stromausfall: Welche Größe brauchen Sie wirklich?</a></p>
+      <Callout tone="warning" title="Nicht ins Hausnetz einspeisen">
+        <p>Schließen Sie Powerstation oder Stromerzeuger nie über einen Stecker an die Hausinstallation an. Das gefährdet Menschen im Netz und ist verboten. Verbraucher stecken Sie direkt in die Powerstation, Anschluss an die Heizung nur durch Fachleute.</p>
+      </Callout>
+
+      <h2 id="ausruestung">Ausrüstung für die kalte Nacht</h2>
+      <ProductBox id="gipfelsport-winterschlafsack" />
+      <ProductBox id="snoozy-waermflasche-2l" />
+      <ProductBox id="rettungsdecke-purahelp-10" />
+
+      <h2 id="essen">Warm essen ohne Strom</h2>
+      <p>Warmes Essen und Trinken heben die Stimmung und wärmen von innen. Dafür brauchen Sie einen <a href="/ausruestung/campingkocher/">Campingkocher</a> (Kaufberatung: <a href="/notfall/stromausfall/gaskocher-notfall-kaufberatung/">Gaskocher für den Notfall</a>), den Sie nur im Freien oder bei guter Belüftung nutzen. Ein Notvorrat aus haltbaren Lebensmitteln spart Ihnen den Gang zum Supermarkt. Wie Sie einen Vorrat für Monate aufbauen, steht im Ratgeber <a href="/notvorrat/6-monate-vorrat-konserven/">Notvorrat für 6 Monate mit Konserven</a>. Wie Sie den Kühlschrank in dieser Zeit managen, lesen Sie im Beitrag <a href="/notfall/stromausfall/kuehlschrank-gefriertruhe/">Kühlschrank und Gefriertruhe bei Stromausfall</a>.</p>
+
+      <h2 id="checkliste">Checkliste für den Winter-Blackout</h2>
+      <ul>
+        <li>Winterschlafsack oder zusätzliche Decken pro Person</li>
+        <li>Wärmflasche und Campingkocher (nur im Freien oder gut belüftet)</li>
+        <li>CO-Melder mit Batterie, in jedem Raum mit Verbrennungsgerät</li>
+        <li>Mütze, Handschuhe, Wollsocken, lange Unterwäsche</li>
+        <li>Rettungsdecken für Notfälle und Auto</li>
+        <li>Powerstation oder Powerbank für Router, Handy und Heizdecke</li>
+        <li>Batteriebetriebenes Radio und Taschenlampe</li>
+      </ul>
+      <p>Den Gesamtüberblick zum Thema finden Sie im <a href="/notfall/stromausfall/">Stromausfall-Ratgeber</a>.</p>
+    </div>
+    <Faq items={faq} />
+    <Sources items={[
+      { nombre: 'BBK: Vorsorge und Handeln bei Stromausfall', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Stromausfall/stromausfall_node.html' },
+      { nombre: 'BBK: Ratgeber für Notfallvorsorge und richtiges Handeln in Notsituationen', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Ratgeber/ratgeber_node.html' },
+      { nombre: 'Verbraucherzentrale: Was tun bei Stromausfall?', url: 'https://www.verbraucherzentrale.de/energie/strom-sparen/was-tun-bei-stromausfall-gut-vorbereitet-und-richtig-handeln-116320' },
+    ]} updated={new Date('2026-12-16')} />
+  </section>
+</Base>

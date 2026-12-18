@@ -1,0 +1,74 @@
+---
+import Icon from './Icon.astro';
+import { CATEGORIAS } from '../data/categorias';
+import { SITE, AFFILIATE, OWNER } from '../data/site';
+import { getCollection } from 'astro:content';
+const pbs = (await getCollection('playbooks')).sort((a, b) => a.data.orden - b.data.orden);
+---
+<footer class="site">
+  <div class="container container--wide">
+    <div class="top">
+      <div class="brand">
+        <img src="/brand/logo-horizontal-simple-dark.svg" alt="Zufluchtmodus" width="210" height="40" loading="lazy" />
+        <p>{SITE.tagline} Klare Ratgeber für Deutschland, orientiert an den Empfehlungen des BBK und ohne Panikmache.</p>
+        <p class="sos"><Icon name="phone" size={18} /> Im Notfall: <strong>112</strong> (Feuerwehr/Rettung) oder <strong>110</strong> (Polizei). <a href="/notrufnummern/">Weitere Nummern →</a></p>
+      </div>
+      <div>
+        <h3>Krisen-Playbooks</h3>
+        <ul>{pbs.slice(0, 8).map((p) => <li><a href={`/notfall/${p.id}/`}>{p.data.nombre}</a></li>)}<li><a href="/notfall/">Alle ansehen →</a></li></ul>
+      </div>
+      <div>
+        <h3>Vorsorge</h3>
+        <ul>{CATEGORIAS.slice(0, 8).map((c) => <li><a href={`/vorsorge/${c.id}/`}>{c.nombre}</a></li>)}<li><a href="/vorsorge/">Alles ansehen →</a></li></ul>
+      </div>
+      <div>
+        <h3>Zufluchtmodus</h3>
+        <ul>
+          <li><a href="/notvorrat/">Notvorrat-Liste (BBK)</a></li>
+          <li><a href="/warn-apps/">Warn-Apps &amp; Warntag</a></li>
+          <li><a href="/start/">Einstieg</a></li>
+          <li><a href="/ausruestung/">Ausrüstung</a></li>
+          <li><a href="/rechner/notvorrat-rechner/">Notvorrat-Rechner</a></li>
+          <li><a href="/downloads/notvorrat-checkliste/">Notvorrat-Checkliste (PDF)</a></li>
+          <li><a href="/rechner/">Rechner</a></li>
+          <li><a href="/downloads/">Downloads (PDF)</a></li>
+          <li><a href="/ueber-uns/">Über uns &amp; Methodik</a></li>
+          <li><a href={`mailto:${OWNER.email}`}>{OWNER.email}</a></li>
+          <li><a href="/notrufnummern/">Notrufnummern</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclosure"><Icon name="info" size={16} /> <strong>Werbung:</strong> {AFFILIATE.amazonDisclosure} Links mit * oder der Kennzeichnung „Werbelink“ sind Affiliate-Links: Wenn Sie darüber kaufen, erhalten wir eine kleine Provision, für Sie bleibt der Preis gleich. <a href="/affiliate-hinweis/">Mehr dazu</a>.</p>
+    <p class="disclaimer">Die Informationen auf Zufluchtmodus dienen der allgemeinen Orientierung. Sie ersetzen weder die Hinweise des Bundesamts für Bevölkerungsschutz und Katastrophenhilfe (BBK), der Behörden, des Rettungsdienstes (112) noch ärztlichen Rat. Folgen Sie im Notfall immer den amtlichen Anweisungen.</p>
+    <div class="bottom">
+      <span>© {new Date().getFullYear()} Zufluchtmodus · <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a></span>
+      <nav aria-label="Rechtliches">
+        <a href="/impressum/">Impressum</a>
+        <a href="/datenschutz/">Datenschutz</a>
+        <a href="/cookies/">Cookies</a>
+        <a href="/affiliate-hinweis/">Affiliate-Hinweis</a>
+        <button type="button" class="linkbtn" data-cookie-open>Cookie-Einstellungen</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+<style>
+  footer.site{background:var(--pine-900);color:var(--pine-100);padding:var(--space-16) 0 var(--space-8);margin-top:0;font-size:var(--size-sm)}
+  .top{display:grid;gap:var(--space-10);grid-template-columns:1fr}
+  @media (min-width:800px){.top{grid-template-columns:1.6fr 1fr 1fr 1fr}}
+  .brand img{height:40px;width:auto;margin-bottom:var(--space-4)}
+  .brand p{max-width:38ch;color:var(--pine-200)}
+  .sos{display:flex;gap:.5em;align-items:center;flex-wrap:wrap;color:var(--amber-200)!important}
+  .sos strong{color:#fff}
+  h3{color:#fff;font-size:var(--size-base);font-family:var(--font-body);letter-spacing:var(--tracking-wide);text-transform:uppercase;font-size:var(--size-xs)}
+  ul{list-style:none;padding:0;margin:0;display:grid;gap:.45em}
+  a{color:var(--pine-100);text-decoration:none}
+  a:hover{color:var(--amber-300)}
+  .disclosure,.disclaimer{margin-top:var(--space-10);color:var(--pine-300);font-size:var(--size-xs);max-width:110ch}
+  .disclosure{display:block}
+  .disclaimer{margin-top:var(--space-3)}
+  .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-4);border-top:1px solid rgba(255,255,255,.12);padding-top:var(--space-6);margin-top:var(--space-6);font-size:var(--size-xs);color:var(--pine-300)}
+  .bottom nav{display:flex;gap:var(--space-4);flex-wrap:wrap}
+  .linkbtn{background:none;border:0;padding:0;color:var(--pine-100);font:inherit;cursor:pointer}
+  .linkbtn:hover{color:var(--amber-300)}
+</style>

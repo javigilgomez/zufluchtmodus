@@ -1,0 +1,149 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import Icon from '../../../../components/Icon.astro';
+import Callout from '../../../../components/Callout.astro';
+import Faq from '../../../../components/Faq.astro';
+import Sources from '../../../../components/Sources.astro';
+import ProductBox from '../../../../components/ProductBox.astro';
+import AffiliateNote from '../../../../components/AffiliateNote.astro';
+import { SITE } from '../../../../data/site';
+const URL_ = `${SITE.url}/notfall/hitzewelle/wohnung-kuehlen-ohne-klimaanlage/`;
+const crumbs = [{ name: 'Notfall', href: '/notfall/' }, { name: 'Hitzewelle', href: '/notfall/hitzewelle/' }, { name: 'Wohnung kühlen ohne Klimaanlage', href: '/notfall/hitzewelle/wohnung-kuehlen-ohne-klimaanlage/' }];
+const title = 'Wohnung kühlen ohne Klimaanlage: Was bei Hitze in der Mietwohnung wirklich hilft';
+const desc = 'Wohnung kühlen ohne Klimaanlage: richtig lüften, verschatten, Ventilator, Schlafzimmer, Dachgeschoss und Hitze plus Stromausfall. Dazu Mietrecht (Klimagerät, Markise, Folie) und eine Checkliste nach DWD und BBK.';
+const massnahmen = [
+  ['Außen verschatten (Rollladen, Markise, Außenjalousie)', 'Sehr hoch', 'Mieter: Rollladen nutzen ja; Markise oder Außenjalousie nur mit Zustimmung'],
+  ['Tagsüber Fenster zu, nachts und früh morgens querlüften', 'Hoch', 'Immer erlaubt, kostet nichts'],
+  ['Helle Vorhänge, Thermovorhang innen', 'Mittel', 'Erlaubt; wirkt schwächer als außen'],
+  ['Sonnenschutzfolie (rückstandslos)', 'Mittel', 'Meist erlaubt; Hinweise des Fensterherstellers beachten'],
+  ['Wärmequellen aus (Licht, Standby, Backofen, Trockner)', 'Mittel', 'Spart zusätzlich Strom'],
+  ['Ventilator', 'Gefühlt hoch', 'Kühlt die Luft nicht; bei über 35 °C allein zu wenig'],
+  ['Mobiles Monoblock-Klimagerät', 'Mittel', 'Meist erlaubt; hoher Stromverbrauch, warme Abluft muss nach draußen'],
+  ['Split-Klimaanlage', 'Sehr hoch', 'Bauliche Veränderung: nur mit Zustimmung des Vermieters, in WEG mit Beschluss'],
+];
+const faq = [
+  { q: 'Wie kühle ich meine Wohnung ohne Klimaanlage am schnellsten ab?', a: 'Tagsüber alle Fenster schließen und von außen verschatten, Wärmequellen ausschalten. Sobald die Außentemperatur unter die Innentemperatur fällt, meist spät abends und früh morgens, alle Fenster weit öffnen und quer durchlüften. Ein Ventilator im Fenster, der kühle Luft hinein- oder warme hinausbläst, beschleunigt das. Ein Thermometer innen und außen zeigt den richtigen Zeitpunkt.' },
+  { q: 'Bringt ein Ventilator mit nassem Tuch oder Eis etwas?', a: 'Ein wenig, vor allem bei trockener Luft. Die Verdunstung kühlt die Luft direkt vor dem Gerät um wenige Grad, erhöht aber die Luftfeuchte. In schwülen Nächten bringt ein feuchtes Laken oder ein kühles Fußbad oft mehr. Wichtig: Ein Ventilator kühlt den Körper nur, solange die Luft kühler als die Haut ist. Bei Raumtemperaturen über etwa 35 °C kann er laut Gesundheitsbehörden sogar zusätzlich belasten.' },
+  { q: 'Darf ich als Mieter ein Klimagerät aufstellen?', a: 'Ein mobiles Monoblock-Gerät mit Abluftschlauch dürfen Sie in der Regel ohne Erlaubnis nutzen, solange Sie nichts dauerhaft verändern. Für eine Split-Klimaanlage mit Außengerät, Kernbohrung oder Fassadenmontage brauchen Sie die Zustimmung des Vermieters, in einer Eigentümergemeinschaft zusätzlich einen Beschluss. Auch Markisen und Außenjalousien sind bauliche Veränderungen.' },
+  { q: 'Kann ich bei Hitze in der Wohnung die Miete mindern?', a: 'Eine feste Temperaturgrenze gibt es im Mietrecht nicht. Ob große Hitze ein Mangel ist, entscheiden Gerichte im Einzelfall, etwa wenn die Wohnung wegen baulicher Mängel über Wochen deutlich überhitzt. Dokumentieren Sie Innen- und Außentemperaturen mit Datum und Uhrzeit, zeigen Sie den Mangel dem Vermieter schriftlich an und lassen Sie sich vor einer Minderung beim Mieterverein beraten. Der Wert von 26 °C stammt aus den Regeln für Arbeitsstätten (ASR A3.5), nicht aus dem Mietrecht.' },
+  { q: 'Welche Raumtemperatur ist zum Schlafen noch gesund?', a: 'Die meisten Menschen schlafen bei 16 bis 20 °C am besten. Ab etwa 26 °C im Schlafzimmer wird der Schlaf deutlich schlechter, und der Körper erholt sich nachts nicht mehr. Besonders für ältere Menschen, Säuglinge und chronisch Kranke werden mehrere Tropennächte (Nachttemperatur über 20 °C) zur Belastung. Weichen Sie bei Bedarf in den kühlsten Raum der Wohnung aus.' },
+  { q: 'Was mache ich, wenn bei Hitze der Strom ausfällt?', a: 'Fenster und Verschattung geschlossen halten, Kühlschrank nicht öffnen, viel trinken und Körper mit feuchten Tüchern kühlen. Ein Akku-Ventilator oder ein kleiner Ventilator an der Powerbank oder Powerstation hilft im Schlafzimmer. Wichtig sind Medikamente, die gekühlt werden müssen: Klären Sie vorher mit der Apotheke, wie lange sie bei Raumtemperatur haltbar sind. Bei Anzeichen eines Hitzschlags sofort die 112 rufen.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, datePublished: '2026-12-17', dateModified: '2026-12-17', inLanguage: 'de-DE', author: { '@type': 'Organization', name: SITE.name }, publisher: { '@type': 'Organization', name: SITE.name }, mainEntityOfPage: URL_ },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) },
+];
+---
+<Base type="article" title="Wohnung kühlen ohne Klimaanlage: Tipps für die Mietwohnung" description={desc} crumbs={crumbs} schema={schema} image="/og/notfall-hitzewelle.png">
+  <section class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="sun" size={16} /> Hitze · Mietwohnung · Checkliste</p>
+    <h1>Wohnung kühlen ohne Klimaanlage: Was bei Hitze in der Mietwohnung wirklich hilft</h1>
+    <p class="lead">32 Grad im Schlafzimmer, die dritte Tropennacht in Folge, und eine Klimaanlage gibt es weder im Mietvertrag noch im Budget. So geht es den meisten Menschen in Deutschland, denn nur ein kleiner Teil der Wohnungen ist klimatisiert. Die gute Nachricht: Mit der richtigen Reihenfolge aus Verschatten, Lüften und Kühlen des Körpers lässt sich viel erreichen, auch im Dachgeschoss. Dieser Ratgeber zeigt die Maßnahmen nach Wirkung, erklärt, was Sie als Mieterin oder Mieter dürfen, und was zu tun ist, wenn bei Hitze auch noch der Strom ausfällt.</p>
+    <Callout tone="danger" title="Notfall: Anzeichen für einen Hitzschlag">
+      <ul>
+        <li>Körpertemperatur über 40 °C, heiße und oft trockene Haut, Verwirrtheit, Bewusstseinsstörung, Krampfanfall: <strong>sofort 112</strong>.</li>
+        <li>Bis der Rettungsdienst kommt: in den kühlsten Raum, Kleidung lockern, mit nassen Tüchern kühlen, Luft zufächeln. Bei Bewusstsein kleine Schlucke Wasser.</li>
+        <li>Mehr zu Hitzeerschöpfung und Hitzschlag im Ratgeber <a href="/notfall/hitzewelle/">Hitzewelle</a>.</li>
+      </ul>
+    </Callout>
+    <div class="prose">
+      <h2 id="prinzip">Das Prinzip: Wärme draußen halten, nicht hinterher wegkühlen</h2>
+      <p>Eine Wohnung heizt sich bei einer Hitzewelle auf drei Wegen auf: durch Sonne, die durch die Fenster fällt, durch warme Außenluft, die hineinströmt, und durch Wärmequellen im Inneren, also Geräte, Licht, Kochen und die Menschen selbst. Dazu kommt die gespeicherte Wärme in Wänden und Decken, die nach mehreren heißen Tagen auch nachts kaum noch abgegeben wird. Deshalb wird es ab dem dritten oder vierten Hitzetag oft schlagartig unerträglich.</p>
+      <p>Daraus folgen drei Regeln, die mehr bringen als jedes Gerät: <strong>Erstens</strong> Sonne stoppen, bevor sie auf die Scheibe trifft. <strong>Zweitens</strong> nur lüften, wenn es draußen kühler ist als drinnen. <strong>Drittens</strong> Wärmequellen im Inneren reduzieren. Erst danach lohnt sich der Blick auf Ventilator und Klimagerät. Der Deutsche Wetterdienst (DWD) warnt ab einer gefühlten Temperatur von etwa 32 °C vor starker und ab 38 °C vor extremer Wärmebelastung. Spätestens bei einer Hitzewarnung sollten Sie die Wohnung wie unten beschrieben in den „Hitzemodus“ schalten.</p>
+
+      <h2 id="massnahmen">Alle Maßnahmen im Vergleich</h2>
+      <table>
+        <thead><tr><th>Maßnahme</th><th>Wirkung</th><th>Hinweis für Mieter</th></tr></thead>
+        <tbody>{massnahmen.map(([m, w, h]) => (<tr><td>{m}</td><td>{w}</td><td>{h}</td></tr>))}</tbody>
+      </table>
+
+      <h2 id="verschatten">Verschatten: außen schlägt innen</h2>
+      <p>Ein außenliegender Rollladen oder eine Außenjalousie hält den größten Teil der Sonnenenergie ab, bevor sie das Glas erreicht. Ein Innenvorhang dagegen lässt die Wärme erst in den Raum und staut sie dann zwischen Stoff und Scheibe. Darum gilt: Haben Sie Rollläden, schließen Sie sie auf der Sonnenseite schon morgens, bevor die Sonne auf das Fenster scheint, nicht erst, wenn es warm geworden ist. Ein kleiner Spalt für Licht ist in Ordnung.</p>
+      <p>Ohne Rollladen helfen helle, dichte Vorhänge oder Thermovorhänge mit reflektierender Rückseite, möglichst nah an der Scheibe. Für Süd- und Westfenster ohne Außenschutz ist eine rückstandslos entfernbare Sonnenschutzfolie eine mietwohnungsfreundliche Lösung. Prüfen Sie bei Isolierglas vorher die Hinweise des Fensterherstellers, denn dunkle Folien können die Scheibe stark erwärmen. Dachfenster lassen sich mit passenden Hitzeschutzrollos oder einem Außenrollo des Herstellers am besten abschatten. Klären Sie Außenrollos vorher mit dem Vermieter.</p>
+      <p>Auch der Balkon zählt: Ein Sonnenschirm oder ein Sonnensegel vor der Balkontür, das ohne Bohren befestigt wird, beschattet die Glasfläche. Pflanzen in Kübeln kühlen durch Verdunstung zusätzlich. Bei Sturm müssen Schirm und Segel sofort weg, sonst werden sie zur Gefahr, siehe <a href="/notfall/sturm-unwetter/">Sturm und Unwetter</a>.</p>
+
+      <h2 id="lueften">Richtig lüften bei Hitze</h2>
+      <p>Der häufigste Fehler ist Dauerlüften am Nachmittag. Wenn es draußen 31 Grad hat und drinnen 27, holen Sie mit jedem offenen Fenster Wärme herein. Ein einfaches <a href="#ausruestung">Thermometer</a> drinnen und ein zweites draußen auf der Schattenseite nehmen Ihnen die Entscheidung ab. Die Regel: Fenster auf, sobald es draußen kühler ist als drinnen, und wieder zu, wenn sich das am Morgen umkehrt.</p>
+      <ul>
+        <li><strong>Nachts und in den frühen Morgenstunden</strong> (etwa 22 bis 8 Uhr) alle Fenster weit öffnen, gegenüberliegende Fenster und Innentüren auf für Querlüftung.</li>
+        <li><strong>Kamineffekt nutzen:</strong> In Maisonette- oder Dachwohnungen unten und oben öffnen. Warme Luft steigt nach oben und zieht kühle Luft von unten nach.</li>
+        <li><strong>Ventilator als Lüfter:</strong> Ins offene Fenster gestellt und nach draußen blasend, schiebt er warme Luft hinaus. Auf der kühlen Hausseite nach innen blasend, holt er kühle Luft herein.</li>
+        <li><strong>Einbruchschutz und Insekten:</strong> Im Erdgeschoss nur gekippte oder gesicherte Fenster nachts offen lassen, Fliegengitter zum Klemmen helfen gegen Mücken.</li>
+        <li><strong>Ab etwa 9 Uhr</strong> Fenster schließen und verschatten. Die gespeicherte Nachtkühle hält so oft bis zum Nachmittag.</li>
+      </ul>
+
+      <h2 id="waermequellen">Wärmequellen in der Wohnung abstellen</h2>
+      <p>Jedes elektrische Gerät gibt seine Leistung als Wärme ab. Ein Backofen, ein Wäschetrockner oder ein Gaming-PC heizen einen Raum spürbar auf. Kochen Sie an Hitzetagen kalt oder kurz, mit Deckel, und nutzen Sie lieber Wasserkocher und Mikrowelle als den Backofen. Schalten Sie Standby-Geräte, Ladegeräte und alte Glühlampen ab, trocknen Sie Wäsche nachts oder draußen und lassen Sie die Spülmaschine nachts laufen. Der Kühlschrank arbeitet bei Hitze ohnehin am Limit: Halten Sie die Tür kurz zu und den Lüftungsspalt hinter dem Gerät frei, siehe auch <a href="/notfall/stromausfall/kuehlschrank-gefriertruhe/">Kühlschrank und Gefriertruhe</a>.</p>
+
+      <h2 id="ventilator">Ventilator, Verdunstung und Klimagerät</h2>
+      <p>Ein Ventilator kühlt nicht die Luft, sondern den Körper, weil der Luftzug Schweiß schneller verdunsten lässt. Das fühlt sich bis etwa 32 bis 35 Grad deutlich kühler an und kostet nur 30 bis 70 Watt. Darüber wird es schwierig: Wenn die Luft wärmer als die Haut ist, bläst der Ventilator zusätzlich Wärme auf den Körper. Gesundheitsbehörden raten deshalb, gerade ältere Menschen bei extremer Hitze nicht allein auf einen Ventilator zu verlassen, sondern zusätzlich mit Wasser zu kühlen und kühlere Orte aufzusuchen.</p>
+      <p>Verdunstungskühlung hilft vor allem bei trockener Hitze: ein feuchtes Laken vor dem offenen Fenster, ein nasses Handtuch über einem Wäscheständer vor dem Ventilator oder eine Schale mit Eis. Sogenannte Luftkühler ohne Kompressor arbeiten nach diesem Prinzip und erhöhen die Luftfeuchte. In schwülen Nächten bringen sie wenig.</p>
+      <p>Ein mobiles Monoblock-Klimagerät kühlt tatsächlich, verbraucht aber oft 800 bis 1.000 Watt und braucht einen Abluftschlauch nach draußen. Durch den Fensterspalt strömt dabei wieder warme Luft nach. Mit einer Fensterabdichtung für den Schlauch und dem Gerät nur im Schlafzimmer ist der Kompromiss am besten. Eine Split-Klimaanlage arbeitet deutlich effizienter, ist in der Mietwohnung aber nur mit Zustimmung möglich und muss von einem Fachbetrieb installiert werden.</p>
+
+      <h2 id="koerper">Den Körper kühlen statt der ganzen Wohnung</h2>
+      <p>Wenn die Wohnung nicht mehr kühler wird, kühlen Sie gezielt den Körper. Das ist oft der wirksamste und günstigste Weg:</p>
+      <ul>
+        <li><strong>Trinken:</strong> regelmäßig über den Tag verteilt, auch ohne Durst, Wasser oder ungesüßte Tees. Ältere Menschen spüren Durst schlechter, ein voller Krug in Sichtweite hilft. Wer wegen Herz- oder Nierenerkrankungen weniger trinken soll, klärt die Menge mit der Ärztin oder dem Arzt.</li>
+        <li><strong>Lauwarm duschen</strong>, nicht eiskalt, sonst heizt der Körper gegen. Unterarme und Füße in kühles Wasser, nasse Tücher in den Nacken.</li>
+        <li><strong>Leicht essen:</strong> Obst, Gemüse, Salate, salzige Snacks bei viel Schwitzen. Alkohol und schwere Mahlzeiten belasten den Kreislauf.</li>
+        <li><strong>Kleidung und Bettzeug:</strong> leicht, hell, Baumwolle oder Leinen, nur ein dünnes Laken. Eine Wärmflasche mit kaltem Wasser oder ein Kühlakku in ein Tuch gewickelt kühlt das Bett vor.</li>
+        <li><strong>Medikamente:</strong> Manche Mittel, etwa Entwässerungs- und Blutdruckmedikamente, verändern den Wasserhaushalt. Fragen Sie in der Apotheke, ob Ihre Dosierung bei Hitze angepasst werden sollte, und lagern Sie Medikamente nicht über 25 °C.</li>
+      </ul>
+
+      <h2 id="schlafzimmer">Das Schlafzimmer zur kühlen Insel machen</h2>
+      <p>Weil Erholung nachts entscheidet, wie gut Sie die Hitze durchhalten, lohnt es sich, alle Kräfte auf einen Raum zu konzentrieren. Wählen Sie den kühlsten Raum der Wohnung, meist auf der Nord- oder Ostseite oder im unteren Stockwerk, notfalls auch das Wohnzimmer. Dort bleibt tagsüber alles dicht und dunkel, nachts wird kräftig gelüftet, und wenn vorhanden steht hier das Klimagerät oder der beste Ventilator. Matratze auf dem Boden ist kein Zeichen von Kapitulation: In Bodennähe ist es messbar kühler. Kinder und ältere Angehörige schlafen in diesem Raum.</p>
+
+      <h2 id="dachgeschoss">Sonderfall Dachgeschoss und Altbau</h2>
+      <p>Dachwohnungen sind die heißesten Wohnungen in Deutschland, besonders mit schlecht gedämmten Dächern und großen Dachfenstern. Hier hilft vor allem Außenverschattung der Dachfenster, konsequentes Nachtlüften mit Kamineffekt über Treppenhaus oder Spitzboden und ein Ausweichraum in einem unteren Stockwerk bei Verwandten oder Nachbarn. Im Altbau mit dicken Wänden ist es dagegen lange kühl. Hier ist die Gefahr, die Wände durch Tageslüften aufzuheizen. Langfristig sind eine Dachdämmung oder Außenrollläden die wirksamste Investition. Das ist Sache des Eigentümers, also ein Thema für das nächste Gespräch mit dem Vermieter.</p>
+
+      <h2 id="mietrecht">Mietrecht: Was Sie dürfen und was nicht</h2>
+      <ul>
+        <li><strong>Ohne Erlaubnis</strong> in der Regel möglich: Ventilator, mobiles Monoblock-Klimagerät mit Schlauch durch das Fenster, Innenvorhänge, Klemmrollos, rückstandslos entfernbare Folien, Sonnenschirm auf dem Balkon.</li>
+        <li><strong>Mit Zustimmung des Vermieters:</strong> Markise, Außenjalousie, Außenrollo, Split-Klimaanlage, alles, was gebohrt oder an der Fassade befestigt wird. In Eigentümergemeinschaften braucht es zusätzlich einen Beschluss, und Denkmalschutz kann weitere Grenzen setzen.</li>
+        <li><strong>Miete mindern?</strong> Eine feste Temperaturgrenze für Wohnungen gibt es nicht. Gerichte haben Minderungen im Einzelfall anerkannt, wenn Wohnungen dauerhaft und erheblich überhitzt waren, besonders bei baulichen Mängeln. Messen und notieren Sie Temperaturen, zeigen Sie den Mangel schriftlich an und holen Sie vor einer Minderung Rat beim Mieterverein.</li>
+        <li><strong>Hausrat:</strong> Hitzeschäden an Geräten sind meist nicht versichert, Sturm- und Hagelschäden nach Hitzegewittern dagegen schon. Prüfen Sie Ihre Hausratversicherung und die Elementarschadenversicherung, mehr dazu im Bereich <a href="/vorsorge/dokumente-bargeld/">Dokumente und Versicherungen</a>.</li>
+      </ul>
+
+      <h2 id="stromausfall">Hitze und Stromausfall</h2>
+      <p>Hohe Stromlast durch Klimageräte, Gewitter und Hitzeschäden an Leitungen können im Sommer zu Stromausfällen führen. Dann fallen Ventilator, Klimagerät und Kühlschrank gleichzeitig aus. Planen Sie dafür: ein <strong>Akku-Ventilator</strong> oder ein kleiner USB-Ventilator an der <a href="/ausruestung/powerbank/">Powerbank</a>, Kühlakkus im Gefrierfach, genug <a href="/ausruestung/wasser-lagern/">Trinkwasser</a> und für längere Ausfälle eine <a href="/ausruestung/powerstation/">Powerstation</a>, die einen Ventilator mit 30 bis 70 Watt viele Stunden versorgt. Wie Sie dann vorgehen, steht im Ratgeber <a href="/notfall/stromausfall/">Stromausfall</a>.</p>
+
+      <h2 id="schuetzen">Wen Sie bei Hitze im Blick behalten sollten</h2>
+      <p>Hitze trifft nicht alle gleich. Besonders gefährdet sind ältere und allein lebende Menschen, Säuglinge und Kleinkinder, Schwangere, Menschen mit Herz-, Lungen- oder Nierenerkrankungen und Menschen, die im Freien arbeiten. Schauen Sie bei Hitzewarnung täglich bei älteren Nachbarn vorbei oder rufen Sie an. Viele Städte haben Hitzeaktionspläne, kühle Orte wie Bibliotheken, Kirchen oder klimatisierte öffentliche Räume und Trinkbrunnen. Haustiere brauchen Schatten, Wasser und keine Spaziergänge in der Mittagshitze, siehe <a href="/vorsorge/haustiere/">Haustiere</a>.</p>
+
+      <h2 id="checkliste">Checkliste: Wohnung im Hitzemodus</h2>
+      <ul>
+        <li>WarnWetter-App des DWD oder NINA mit Hitzewarnung aktiviert (siehe <a href="/warn-apps/">Warn-Apps</a>)</li>
+        <li>Je ein Thermometer innen und außen</li>
+        <li>Rollläden auf der Sonnenseite ab dem Morgen geschlossen, Folie oder Thermovorhang wo kein Außenschutz ist</li>
+        <li>Fenster tagsüber zu, nachts und früh querlüften</li>
+        <li>Backofen, Trockner, Standby und unnötiges Licht aus</li>
+        <li>Kühlster Raum als Schlafzimmer, Ventilator bereit</li>
+        <li>Getränke griffbereit, Trinkplan für ältere Angehörige</li>
+        <li>Kühlakkus, nasse Tücher, Sprühflasche</li>
+        <li>Medikamente kühl gelagert, Dosierung bei Hitze mit Apotheke geklärt</li>
+        <li>Akku-Ventilator und geladene Powerbank für den Stromausfall</li>
+        <li>Nachbarn und Angehörige mit Risiko auf der Besuchsliste</li>
+      </ul>
+      <p>Welche Grundausstattung für Hitze und Kälte in jede Wohnung gehört, zeigt die Checkliste <a href="/vorsorge/wohnung-hitze-kaelte/">Wohnung bei Hitze und Kälte</a>, und wie Sie sich auf eine Hitzewelle insgesamt vorbereiten, steht in <a href="/vorsorge/nach-risiko/hitzewelle/">Vorsorge für eine Hitzewelle</a>.</p>
+
+      <h2 id="ausruestung">Sinnvolle Ausrüstung</h2>
+      <p>Diese Geräte haben wir am 17.12.2026 auf amazon.de geprüft (Modell, Angebot, Lieferbarkeit). Technische Angaben stammen von Hersteller oder Produktseite.</p>
+    </div>
+    <div class="grid grid--2">
+      <ProductBox id="temppro-thermo-hygrometer" compact />
+      <ProductBox id="windowshield-sonnenschutzfolie" compact />
+      <ProductBox id="rowenta-vu5670" compact />
+      <ProductBox id="einhell-ge-cf-18-320" compact />
+    </div>
+    <AffiliateNote />
+    <Faq items={faq} />
+    <Sources items={[
+      { nombre: 'DWD: Hitzewarnungen', url: 'https://www.dwd.de/DE/leistungen/hitzewarnung/hitzewarnung.html' },
+      { nombre: 'BBK: Hitze', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Mit-Naturgefahren-umgehen/Hitze-Duerre/hitze-duerre_node.html' },
+      { nombre: 'Hitzeservice: Gesundheitstipps bei Hitze', url: 'https://www.hitzeservice.de/' },
+      { nombre: 'Deutscher Mieterbund (Beratung zu Mietminderung)', url: 'https://www.mieterbund.de/' },
+    ]} updated={new Date('2026-12-17')} />
+  </section>
+</Base>

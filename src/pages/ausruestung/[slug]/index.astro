@@ -1,0 +1,134 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Photo from '../../../components/Photo.astro';
+import Icon from '../../../components/Icon.astro';
+import ProductBox from '../../../components/ProductBox.astro';
+import AffiliateNote from '../../../components/AffiliateNote.astro';
+import Faq from '../../../components/Faq.astro';
+import Sources from '../../../components/Sources.astro';
+import CalcCta from '../../../components/CalcCta.astro';
+import Newsletter from '../../../components/Newsletter.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import { prodById } from '../../../data/products';
+import { catById } from '../../../data/categorias';
+import { SITE, AFFILIATE, amazonAsinUrl } from '../../../data/site';
+import KitFotos from '../../../components/KitFotos.astro';
+export async function getStaticPaths() {
+  return (await getCollection('equipo')).map((e) => ({ params: { slug: e.id }, props: { e } }));
+}
+const { e } = Astro.props;
+const d = e.data;
+const { Content } = await render(e);
+const prods = d.productos.map(prodById);
+const relPbs = (await getCollection('playbooks')).filter((p) => p.data.comparativas.includes(e.id)).sort((a, b) => a.data.orden - b.data.orden);
+const cat = catById(d.categoria);
+const crumbs = [{ name: 'Ausrüstung', href: '/ausruestung/' }, { name: d.title, href: `/ausruestung/${e.id}/` }];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, inLanguage: 'de', dateModified: d.actualizado.toISOString(), mainEntityOfPage: `${SITE.url}/ausruestung/${e.id}/`, author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: `${SITE.url}/icon-512.png` } } },
+  ...(prods.length ? [{ '@context': 'https://schema.org', '@type': 'ItemList', name: d.title, itemListElement: prods.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.nombre, url: `${SITE.url}/ausruestung/${e.id}/#p-${p.id}` })) }] : []),
+  ...(d.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) }] : []),
+];
+const href = (p: ReturnType<typeof prodById>) => (p.asin ? amazonAsinUrl(p.asin) : undefined);
+---
+<Base title={d.title} description={d.description} type="article" crumbs={crumbs} schema={schema}>
+  <section class="phero">
+    <div class="phero__img"><Photo k={d.photo} eager sizes="100vw" /></div>
+    <div class="container phero__inner">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow"><Icon name="star" size={16} /> Ausrüstung · {cat.nombre} · <span class={`badge ${d.nivel === 'basico' ? 'badge--basic' : 'badge--advanced'}`}>{d.nivel === 'basico' ? 'Basis' : d.nivel === 'avanzado' ? 'Fortgeschritten' : 'Basis & Fortgeschritten'}</span></p>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.intro}</p>
+    </div>
+  </section>
+  <div class="container container--narrow section--tight">
+    <p class="xs muted"><strong>Werbung:</strong> Diese Seite enthält Affiliate-Links (mit * gekennzeichnet). {AFFILIATE.amazonDisclosure}</p>
+    {prods.length > 0 && (<>
+    <h2>Auf einen Blick</h2>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th>Produkt</th>
+            <th>Für wen / Kernpunkt</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {prods.map((p) => (
+            <tr>
+              <th scope="row"><a href={`#p-${p.id}`}>{p.nombre}</a>{p.destacado && <span class="tag">{p.destacado}</span>}</th>
+              <td>{p.idealPara}</td>
+              <td class="cmp__buy">{AFFILIATE.enabled && p.asin ? <a class="btn btn--accent btn--sm" href={href(p)} rel={AFFILIATE.rel} target="_blank">Bei Amazon ansehen *<span class="sr-only"> (Werbelink)</span></a> : <span class="xs muted">siehe Herstellerangaben</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="xs muted">* Werbelink. Die Details zu jedem Modell (Herstellerangaben) stehen weiter unten in den Produktkarten.</p>
+    </>)}
+
+    <article class="prose"><Content /></article>
+
+    <h2>Worauf Sie vor dem Kauf achten sollten</h2>
+    <dl class="crit">{d.criterios.map((c) => <div><dt>{c.nombre}</dt><dd>{c.detalle}</dd></div>)}</dl>
+
+    {prods.length > 0 && <h2>Die Modelle im Einzelnen</h2>}
+    {prods.map((p) => <ProductBox id={p.id} />)}
+    <AdSlot slot="inArticle" />
+    <div class="method">
+      <Icon name="microscope" size={22} />
+      <p><strong>So wählen wir die Ausrüstung aus.</strong> Wir wählen Modelle mit guter Reputation, in Deutschland erhältlich und mit veröffentlichten Herstellerangaben. Eigene Labortests haben wir bisher nicht durchgeführt; sobald wir testen, kennzeichnen wir die Messergebnisse ausdrücklich. Affiliate-Provisionen haben keinen Einfluss darauf, welche Modelle wir zeigen und in welcher Reihenfolge. <a href="/affiliate-hinweis/">Mehr zu unserer Methodik</a>.</p>
+    </div>
+    <KitFotos />
+    <Faq items={d.faq} />
+    <Sources items={d.fuentes} updated={d.actualizado} />
+    <AffiliateNote />
+    {relPbs.length > 0 && (
+      <section class="readon">
+        <h2>Weiter lesen</h2>
+        <ul>
+          {relPbs.map((p) => <li><a href={`/notfall/${p.id}/`}><Icon name={p.data.icon} size={18} /> Krisen-Playbook: {p.data.nombre}</a></li>)}
+          <li><a href={`/vorsorge/${cat.id}/`}><Icon name={cat.icon} size={18} /> Vorsorge: {cat.nombre}</a></li>
+          <li><a href="/notvorrat/"><Icon name="list-checks" size={18} /> Notvorrat-Liste (BBK)</a></li>
+        </ul>
+      </section>
+    )}
+    <CalcCta level={d.nivel === 'basico' ? 1 : 2} text="Welche Menge brauchen Sie? Der Notvorrat-Rechner erstellt die komplette Einkaufsliste, inklusive dieser Ausrüstung." />
+    <p><a class="btn btn--ghost" href={`/vorsorge/${cat.id}/`}><Icon name="arrow-left" size={16} /> Zurück zu Vorsorge: {cat.nombre}</a></p>
+  </div>
+  <Newsletter />
+</Base>
+<style>
+  .cmp-wrap{overflow-x:auto;max-width:100%;margin:0 0 var(--space-4);-webkit-overflow-scrolling:touch}
+  .cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--size-sm);background:var(--color-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-sm)}
+  .cmp th,.cmp td{padding:.7em .8em;border-bottom:1px solid var(--color-border);text-align:left;vertical-align:middle;white-space:normal;overflow-wrap:break-word}
+  .cmp thead th{background:var(--color-primary);color:var(--color-on-primary);font-weight:600;font-size:var(--size-xs)}
+  .cmp th:nth-child(1){width:32%}
+  .cmp th:nth-child(3),.cmp .cmp__buy{width:9.5rem;text-align:right}
+  .cmp tbody th a{color:var(--color-heading);font-weight:700;text-decoration:none}
+  .tag{display:block;font-size:10px;font-weight:700;color:var(--amber-700);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+  @media (max-width:640px){
+    .cmp,.cmp thead,.cmp tbody,.cmp th,.cmp td,.cmp tr{display:block;width:auto}
+    .cmp{table-layout:auto;box-shadow:none;background:transparent}
+    .cmp thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+    .cmp tbody{display:grid;gap:var(--space-3)}
+    .cmp tr{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:var(--space-4)}
+    .cmp tbody th,.cmp td{border:0;padding:0 0 .4em}
+    .cmp th:nth-child(1),.cmp th:nth-child(3),.cmp .cmp__buy{width:auto;text-align:left}
+    .cmp .cmp__buy{padding:var(--space-2) 0 0}
+    .cmp .cmp__buy .btn{width:100%;justify-content:center}
+  }
+  .crit{display:grid;gap:var(--space-3)}
+  .crit div{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4) var(--space-5)}
+  .crit dt{font-weight:700;color:var(--color-heading)}
+  .crit dd{margin:.25em 0 0;color:var(--color-text-muted);font-size:var(--size-sm)}
+  .method{display:flex;gap:var(--space-4);background:var(--color-secondary-soft);border-radius:var(--radius-md);padding:var(--space-5);margin:var(--space-8) 0;font-size:var(--size-sm)}
+  .method p{margin:0}
+  h2{margin-top:2em}
+  .readon ul{list-style:none;padding:0;display:grid;gap:var(--space-2)}
+  .readon li a{display:flex;gap:.6em;align-items:center;padding:.7em 1em;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);text-decoration:none;font-weight:600}
+  .readon li a:hover{border-color:var(--color-secondary)}
+  .readon :global(.icon){color:var(--color-secondary)}
+</style>

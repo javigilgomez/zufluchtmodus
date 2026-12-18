@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { allCredits } from '../../data/photos';
+import { OWNER } from '../../data/site';
+const crumbs = [{ name: 'Über uns', href: '/ueber-uns/' }];
+const credits = allCredits();
+---
+<Base title="Über uns: Was ist Zufluchtmodus und wie arbeiten wir?" description="Was Zufluchtmodus ist, wie wir Inhalte erstellen, welche amtlichen Quellen wir nutzen, wie wir uns finanzieren und wie Sie uns erreichen." crumbs={crumbs}>
+  <article class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="tent" size={16} /> Über uns</p>
+    <h1>Vorsorge ohne Panik</h1>
+    <div class="prose">
+      <p class="lead">Zufluchtmodus gibt es, weil die Informationen zur Notfallvorsorge zwar existieren, aber verstreut, oft behördlich-trocken oder für Prepper-Szenen geschrieben sind. Das Hochwasser im Ahrtal 2021, der große Stromausfall in Spanien und Portugal 2025 und die langen Stromausfälle in Berlin haben gezeigt, wie wichtig es ist, die wichtigsten Dinge griffbereit zu haben. Wir sammeln, ordnen und erklären sie verständlich.</p>
+      <h2 id="methodik">So arbeiten wir</h2>
+      <ul>
+        <li><strong>Amtliche Quellen zuerst.</strong> Unsere Ratgeber orientieren sich an den Empfehlungen des Bundesamts für Bevölkerungsschutz und Katastrophenhilfe (BBK), des Deutschen Wetterdienstes (DWD), des THW, des Bundesamts für Sicherheit in der Informationstechnik (BSI), des Robert Koch-Instituts, des Bundesamts für Strahlenschutz, der BLE und der EU-Kommission. Die Quellen stehen am Ende jeder Seite, die wichtigsten verlinken wir direkt im Text (Liste unten).</li>
+        <li><strong>Drei Stufen.</strong> Basis für alle, Fortgeschritten für mehr Autonomie, Prepper für alle, die weiter gehen wollen. Ohne Panikmache und ohne Verschwörungserzählungen.</li>
+        <li><strong>Davor und währenddessen.</strong> „Vorsorge“ ist für das Davor, der „Krisen-Playbooks“ für den Moment, in dem es passiert.</li>
+        <li><strong>Überprüfung.</strong> Jede Seite zeigt das Datum der letzten Überprüfung. Wir prüfen mindestens einmal jährlich und nach größeren Ereignissen (z. B. Warntag, neue BBK-Ratgeber).</li>
+        <li><strong>Wir ersetzen keine Behörden.</strong> Im Notfall gelten immer die Anweisungen der Einsatzkräfte. Rufen Sie die 112 oder 110.</li>
+      </ul>
+      <h2 id="quellen">Welche amtlichen Ratgeber wir verwenden</h2>
+      <p>Für Deutschland gibt es klare, öffentlich zugängliche Empfehlungen. Wir übernehmen ihre Zahlen und verweisen im Text direkt auf die Originalseite, sobald wir eine Empfehlung oder Regel nennen:</p>
+      <ul>
+        <li><a href="https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Ratgeber-Checkliste/ratgeber-checkliste_node.html" rel="noopener" target="_blank">BBK: Ratgeber und Checkliste für die Notfallvorsorge</a> (auch als <a href="https://www.bbk.bund.de/SharedDocs/Downloads/DE/Mediathek/Publikationen/Buergerinformationen/Ratgeber/ratgeber-notfallvorsorge.pdf?__blob=publicationFile" rel="noopener" target="_blank">PDF</a>): Grundlage für Notvorrat, Notgepäck, Dokumentenmappe und Hausapotheke.</li>
+        <li><a href="https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/Bevorraten/bevorraten.html" rel="noopener" target="_blank">BBK: Bevorraten</a>: 10 Tage Vorrat, 2 Liter Flüssigkeit pro Person und Tag.</li>
+        <li><a href="https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Stromausfall/stromausfall_node.html" rel="noopener" target="_blank">BBK: Stromausfall</a> und <a href="https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Mit-Naturgefahren-umgehen/Hochwasser/hochwasser_node.html" rel="noopener" target="_blank">BBK: Hochwasser</a>: Verhaltensregeln für unsere Krisen-Playbooks.</li>
+        <li><a href="https://www.ernaehrungsvorsorge.de/private-vorsorge/notvorrat/vorratskalkulator/" rel="noopener" target="_blank">Ernährungsvorsorge des Bundes (BMEL/BLE): Vorratskalkulator</a> und <a href="https://www.ernaehrungsvorsorge.de/private-vorsorge/notvorrat/vorratstabelle/" rel="noopener" target="_blank">Vorratstabelle</a>: Lebensmittelmengen pro Person.</li>
+        <li><a href="https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html" rel="noopener" target="_blank">Deutscher Wetterdienst: Unwetterwarnungen</a> und <a href="https://warnung.bund.de/" rel="noopener" target="_blank">Warnportal des Bundes</a> für Warnstufen und Warnwege.</li>
+        <li><a href="https://www.umweltbundesamt.de/themen/wasser/trinkwasser" rel="noopener" target="_blank">Umweltbundesamt: Trinkwasser</a>, <a href="https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/verbraucherinnen-und-verbraucher_node.html" rel="noopener" target="_blank">BSI für Verbraucher</a> und <a href="https://www.bfs.de/DE/themen/ion/notfallschutz/notfallschutz_node.html" rel="noopener" target="_blank">Bundesamt für Strahlenschutz: Notfallschutz</a> für die Spezialthemen.</li>
+        <li><a href="https://ec.europa.eu/commission/presscorner/detail/de/ip_25_856" rel="noopener" target="_blank">EU-Kommission: Strategie für eine krisenfeste Union (März 2025)</a>, die allen Haushalten mindestens 72 Stunden Selbstversorgung empfiehlt.</li>
+      </ul>
+      <p>Wo Behörden keine Zahl nennen (etwa bei der Laufzeit einer Powerstation), kennzeichnen wir unsere Angaben als Richtwerte und erklären, wie sie entstehen. Herstellerangaben übernehmen wir nur aus Datenblättern und nennen sie als solche.</p>
+      <h2 id="rechner">So rechnen unsere Rechner</h2>
+      <p><strong><a href="/rechner/notvorrat-rechner/">Notvorrat-Rechner</a>:</strong> Wasser rechnet er mit 2 Litern pro Person und Tag (1,5 Liter trinken, 0,5 Liter kochen, nach BBK) und rundet auf 1,5-Liter-Flaschen und Kästen à 6 auf. Für Haustiere kommen etwa 1 Liter pro Hund und 0,25 Liter pro Katze und Tag dazu. Die Lebensmittel basieren auf Mengen pro Person für 10 Tage aus der BBK-Checkliste und der Vorratstabelle der Ernährungsvorsorge. Sie werden auf Ihre Personenzahl und Ihre Tage umgerechnet, Kinder zählen dabei mit dem Faktor 0,7. Für Säuglinge gibt es eigene Posten. Der Energiebedarf, den der Rechner anzeigt, beruht auf rund 2.200 kcal pro Erwachsenem und 1.540 kcal pro Kind und Tag. Alle Mengen werden auf ganze Packungen aufgerundet. Die Stufen Basis, Fortgeschritten und Prepper fügen jeweils weitere Posten hinzu. Ihre Angaben bleiben in Ihrem Browser.</p>
+      <p><strong><a href="/rechner/powerstation-rechner/">Powerstation-Rechner</a>:</strong> Laufzeit in Stunden = Kapazität in Wh × 0,85 ÷ Verbrauch in Watt. Die 0,85 stehen für die üblichen Verluste im Wechselrichter. Die Verbrauchswerte der Geräte sind Richtwerte. Maßgeblich ist das Typenschild Ihres Geräts oder eine Messung mit einem Energiekostenmessgerät.</p>
+      <h2 id="auswahl">Wie wir Produkte auswählen</h2>
+      <p>Wir empfehlen nur Produkte, die in Deutschland erhältlich sind und veröffentlichte Herstellerangaben haben, und prüfen jeden Amazon-Link einzeln auf das richtige Modell. Eigene Labortests machen wir nicht. Bilder zeigen den Produkttyp und keine Herstellerfotos.</p>
+      <h2 id="finanzierung">So finanzieren wir uns</h2>
+      <p>Alle Inhalte sind kostenlos. Einige Produktlinks sind Affiliate-Links (Amazon): Wenn Sie darüber kaufen, erhalten wir eine kleine Provision, für Sie ändert sich der Preis nicht. Wir nehmen kein Geld dafür, in der Ausrüstungs-Beratung aufzutauchen. Alle Details im <a href="/affiliate-hinweis/">Affiliate-Hinweis</a>.</p>
+      <h2 id="kontakt">Kontakt</h2>
+      <p>Einen Fehler, einen defekten Link oder veraltete Angaben entdeckt? Schreiben Sie an <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>. Wir korrigieren schnell. Den Anbieter finden Sie im <a href="/impressum/">Impressum</a>.</p>
+      <h2 id="bildnachweise">Bildnachweise</h2>
+      <p>Wir verwenden gemeinfreie Fotos oder Fotos mit freier Lizenz. Vielen Dank an die Urheber:</p>
+      <ul class="credits">
+        {credits.map(([k, c]) => <li><a href={c.url} rel="nofollow noopener" target="_blank">{c.alt || k}</a> — {c.autorUrl ? <a href={c.autorUrl} rel="nofollow noopener" target="_blank">{c.autor}</a> : c.autor} · {c.fuente} · {c.licenciaUrl ? <a href={c.licenciaUrl} rel="nofollow noopener" target="_blank">{c.licencia}</a> : c.licencia}</li>)}
+      </ul>
+      <p>Icons: <a href="https://lucide.dev" rel="noopener" target="_blank">Lucide</a> (ISC-Lizenz). Schriften: Bricolage Grotesque, Inter, Special Elite und Bungee (SIL Open Font License).</p>
+    </div>
+  </article>
+</Base>
+<style>.credits{font-size:var(--size-sm)}</style>

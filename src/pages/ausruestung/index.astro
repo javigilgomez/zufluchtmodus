@@ -1,0 +1,131 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Photo from '../../components/Photo.astro';
+import Icon from '../../components/Icon.astro';
+import AffiliateNote from '../../components/AffiliateNote.astro';
+import ProductBox from '../../components/ProductBox.astro';
+import Faq from '../../components/Faq.astro';
+const faq = [
+  { q: 'Was gehört zur Notfallausrüstung für zu Hause?', a: 'Das BBK nennt neben Wasser und Lebensmitteln vor allem: ein Radio mit Batterie oder Kurbel, Taschen- oder Stirnlampen mit Ersatzbatterien, eine Hausapotheke mit Verbandkasten, Hygieneartikel, eine Möglichkeit zum Kochen ohne Strom sowie Dokumente und Bargeld. Sinnvoll sind außerdem eine Powerbank, ein Wasserfilter und ein Rauch- und CO-Melder.' },
+  { q: 'Womit fange ich bei der Notfallausrüstung an?', a: 'Mit Licht, Radio und Strom fürs Handy: eine Stirnlampe pro Person, ein Kurbelradio und eine geladene Powerbank. Danach Wasser- und Lebensmittelvorrat, Erste Hilfe und Kochen ohne Strom. So deckt ein kleines Budget zuerst die häufigste Lage ab, den Stromausfall.' },
+  { q: 'Wie viel kostet eine sinnvolle Grundausstattung für den Katastrophenfall?', a: 'Für die erste Stufe (Stirnlampe, Kurbelradio, Powerbank mit 20.000 mAh, einfache Wasserkanister) reichen 80 bis 130 €. Mit Erste-Hilfe-Set nach DIN 13157, Campingkocher, Wasserfilter und CO-Melder liegt eine solide Wohnungsgrundausstattung bei etwa 200 bis 320 € — ohne teure Powerstation.' },
+  { q: 'Welche Notfallausrüstung ist in einer Mietwohnung verboten oder gefährlich?', a: 'Benzin- und Dieselgeneratoren dürfen niemals in Innenräumen, im Keller oder auf dem Balkon betrieben werden (tödliche Kohlenmonoxid-Gefahr und Brandschutz). Auch offene Grillkohle, Gaskocher ohne Zündsicherung in geschlossenen Räumen und Petroleumöfen ohne ausreichende Lüftung sind riskant.' },
+  { q: 'Lohnen sich fertige Notfall- oder Survival-Rucksäcke aus dem Internet?', a: 'Meistens nicht. Fertige Sets sparen oft an den wichtigsten Teilen (schwache Lampen, einfache Radios ohne guten Empfang, Verbandmaterial nahe am Ablaufdatum) und kosten mehr als der Einzelkauf solider Markenartikel. Selbst zusammenstellen ist günstiger und zuverlässiger.' },
+  { q: 'Wo bewahre ich die Notfallausrüstung auf und wie oft muss ich sie prüfen?', a: 'Gebündelt an einem Ort, den alle im Haushalt kennen und auch im Dunkeln finden, etwa in einer Kiste im Flur oder Abstellraum. Den Notfallrucksack für eine Evakuierung stellen Sie griffbereit an die Wohnungstür. Prüfen Sie Akkus, Batterien und Ablaufdaten zweimal im Jahr bei der Zeitumstellung.' },
+];
+import { catById } from '../../data/categorias';
+const eq = await getCollection('equipo');
+const crumbs = [{ name: 'Ausrüstung', href: '/ausruestung/' }];
+---
+<Base title="Notfallausrüstung für den Katastrophenfall: Was Sie wirklich brauchen" description="Katastrophenschutz für zu Hause: Welche Powerstation, welches Kurbelradio, welche Stirnlampe, Powerbank, welcher Wasserfilter oder Campingkocher sich zu Hause lohnt. Kaufberatung nach Budget und Wohnsituation." crumbs={crumbs} schema={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}>
+  <section class="container section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="star" size={16} /> Ausrüstung</p>
+    <h1>Notfallausrüstung für zu Hause: Kaufberatung für den Katastrophenfall</h1>
+    <p class="lead">Was Sie im Ernstfall wirklich benutzen, ohne Marketing-Nebel erklärt. Beginnen Sie mit den Grundlagen (Licht, Radio, Akku, Wasser) und erweitern Sie, wenn die stehen. <strong>Hinweis:</strong> Diese Seiten enthalten Werbelinks (Affiliate), siehe unten.</p>
+    <div class="grid grid--3 eq">
+      {eq.map((e) => (
+        <a class="card" href={`/ausruestung/${e.id}/`}>
+          <Photo k={e.data.photo} widths={[400, 700]} sizes="(min-width:1000px) 33vw, 100vw" ratio="16/9" />
+          <div class="card__body">
+            <span class={`badge ${e.data.nivel === 'basico' ? 'badge--basic' : 'badge--advanced'}`}>{e.data.nivel === 'basico' ? 'Basis' : e.data.nivel === 'avanzado' ? 'Fortgeschritten' : 'Basis & Fortgeschritten'}</span>
+            <h2 class="h3">{e.data.title}</h2>
+            <p class="small muted">{catById(e.data.categoria).nombre}{e.data.productos.length > 0 ? ` · ${e.data.productos.length} Optionen` : ' · Kaufkriterien'}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="section section--subtle">
+    <div class="container">
+      <h2>Wenn Sie nur drei Dinge kaufen</h2>
+      <p class="muted">Das Minimum, damit ein Stromausfall eine Anekdote bleibt.</p>
+      <div class="grid grid--3">
+        <ProductBox id="petzl-actik-core" compact />
+        <ProductBox id="midland-er300" compact />
+        <ProductBox id="anker-zolo-20000" compact />
+      </div>
+      <AffiliateNote />
+    </div>
+  </section>
+  <section class="container container--narrow section--tight">
+    <div class="prose">
+      <h2>Notfallausrüstung in der richtigen Reihenfolge (3-Stufen-Plan nach Budget)</h2>
+      <p>Die meisten geben am Anfang zu viel Geld für das falsche Teil aus — etwa eine schwere Powerstation, obwohl noch nicht einmal eine funktionierende Taschenlampe oder ein <a href="/vorsorge/wasser/">Wasservorrat</a> im Haus ist. Bauen Sie Ihre Ausrüstung in drei klaren Stufen auf:</p>
+      <h3>Stufe 1: Sofort-Grundschutz (ca. 80 bis 130 €)</h3>
+      <ol>
+        <li><strong>Licht mit freien Händen:</strong> eine <a href="/ausruestung/stirnlampen/">Stirnlampe</a> pro Person und eine <a href="/ausruestung/campinglampe/">LED-Campinglampe</a> für den Tisch — deutlich sicherer als Kerzen (Brandgefahr).</li>
+        <li><strong>Information ohne Internet:</strong> ein <a href="/ausruestung/kurbelradio/">Kurbelradio</a> mit UKW und DAB+, ergänzt um eingerichtete <a href="/warn-apps/">Warn-Apps (NINA, KATWARN, Cell Broadcast)</a>.</li>
+        <li><strong>Strom fürs Smartphone:</strong> eine geladene <a href="/ausruestung/powerbank/">Powerbank (20.000 mAh)</a> hält zwei Handys mehrere Tage betriebsbereit.</li>
+      </ol>
+      <h3>Stufe 2: 10-Tage-Haushaltssicherheit (ca. 150 bis 250 € zusätzlich)</h3>
+      <ol start="4">
+        <li><strong>Trinkwasser sichern:</strong> lebensmittelechte Behälter aus unserem Ratgeber <a href="/ausruestung/wasser-lagern/">Wasser lagern</a> und ein geprüfter <a href="/ausruestung/wasserfilter/">Wasserfilter</a> als Reserve bei Abkochgebot oder Leitungsausfall.</li>
+        <li><strong>Erste Hilfe:</strong> ein vollständiges <a href="/ausruestung/erste-hilfe-set/">Erste-Hilfe-Set nach DIN 13157</a> plus persönliche Dauermedikamente.</li>
+        <li><strong>Warm essen ohne Strom:</strong> ein <a href="/ausruestung/campingkocher/">Campingkocher</a> mit passenden Gaskartuschen (nur im Freien oder bei weit geöffnetem Fenster) — Details zur sicheren Auswahl im Ratgeber <a href="/notfall/stromausfall/gaskocher-notfall-kaufberatung/">Gaskocher für den Notfall</a>.</li>
+        <li><strong>Hygiene &amp; Warnschutz:</strong> eine <a href="/ausruestung/notfalltoilette/">Notfalltoilette</a> für mehrtägige Wasserausfälle sowie ein geprüfter <a href="/ausruestung/co-melder/">CO-Melder nach EN 50291</a>, sobald Gas, Holz oder Petroleum im Spiel sind.</li>
+      </ol>
+      <h3>Stufe 3: Erweiterte Autarkie (ab ca. 300 €)</h3>
+      <ol start="8">
+        <li><strong>Geräte am Netz halten:</strong> eine LiFePO4-<a href="/ausruestung/powerstation/">Powerstation</a> für Router, Kühlbox, Notebook oder medizinische Geräte (CPAP). Welche Größe Sie brauchen, berechnen Sie direkt im <a href="/rechner/powerstation-rechner/">Powerstation-Rechner</a>.</li>
+        <li><strong>Langzeit-Notrationen:</strong> Kompakte <a href="/ausruestung/notnahrung/">Notnahrung (NRG-5, BP-ER)</a> als Ergänzung zum normalen <a href="/vorsorge/lebensmittel/">Lebensmittelvorrat</a> und für den <a href="/vorsorge/notfallrucksack/">Notfallrucksack</a>.</li>
+      </ol>
+
+      <h2>Welche Ausrüstung passt zu Ihrer Wohnsituation?</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Wohnsituation</th>
+            <th>Priorität</th>
+            <th>Wichtige Einschränkungen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mietwohnung (ohne Balkon/Keller)</strong></td>
+            <td>Stirnlampen, LED-Laterne, Kurbelradio, Powerbank, 6–20 L PET-Wasser je Person, Kalt-Notvorrat, Rauch-/CO-Melder</td>
+            <td>Kein Benzinaggregat, kein Grill/Holzofen, Gaskocher nur sehr vorsichtig am offenen Fenster oder lieber Esbit/kalt essen.</td>
+          </tr>
+          <tr>
+            <td><strong>Mietwohnung mit Balkon</strong></td>
+            <td>Wie oben + Campingkocher (Balkonbetrieb), Powerstation (500–1.000 Wh) mit faltbarem Solarpanel, Wasserkanister</td>
+            <td>Gaskartuschen kühl und sonnengeschützt lagern (nicht im heißen Sommer auf dem Südbalkon).</td>
+          </tr>
+          <tr>
+            <td><strong>Einfamilienhaus mit Keller/Garten</strong></td>
+            <td>Größerer Wasservorrat (Glas/Kanister), Powerstation (1.000–2.000 Wh) oder <a href="/notfall/stromausfall/notstromaggregat-zuhause/">Notstromaggregat</a> (nur im Freien), Kamin/Holzreserve, Hochwasserschutz</td>
+            <td>Notstrom-Einspeisung ins Hausnetz nur über Elektriker mit allpoligem Netzumschalter; Kraftstoff-Lagergrenzen beachten.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Fünf typische Fehlkäufe, die Sie sich sparen können</h2>
+      <ul>
+        <li><strong>Billige „300-W-Powerstations“ ohne reine Sinuswelle:</strong> Viele günstige Geräte mit modifizierter Sinuswelle zerstören empfindliche Netzteile, Heizungspumpen oder CPAP-Geräte und nutzen veraltete Lithium-Ionen-Zellen mit kurzer Lebensdauer. Achten Sie auf <strong>LiFePO4</strong> und <strong>reine Sinuswelle</strong>.</li>
+        <li><strong>Überteuerte Komplett-Notfallrucksäcke:</strong> Enthalten oft billige Batterielampen, schlechte Messer und Verbandmaterial mit kurzer Restlaufzeit. Packen Sie lieber nach unserer <a href="/vorsorge/notfallrucksack/">Notfallrucksack-Checkliste</a>.</li>
+        <li><strong>Handkurbel als einzige Stromquelle:</strong> Eine Minute Kurbeln an einem Notfallradio liefert nur wenige Minuten Radiobetrieb und lädt kein modernes Smartphone voll. Ein gutes Radio kombiniert <strong>Akku, USB-C, AA-Batterien und Kurbel</strong>.</li>
+        <li><strong>Kerzen statt LED-Licht:</strong> Bei einem <a href="/notfall/stromausfall/">Stromausfall</a> steigen Wohnungsbrände durch unbeaufsichtigte Kerzen deutlich an — während gleichzeitig die Feuerwehr schlechter erreichbar sein kann. Eine gute LED-Lampe leuchtet tagelang ohne Brandrisiko.</li>
+        <li><strong>Ausrüstung kaufen und nie testen:</strong> Ein Wasserfilter, den Sie erst im Dunkeln auspacken, oder ein Gaskocher mit falscher Kartusche hilft niemandem. Einmal im Jahr kurz aufbauen und testen.</li>
+      </ul>
+
+      <h2>Wartungskalender: Zweimal im Jahr in 15 Minuten prüfen</h2>
+      <p>Verbinden Sie den Technik-Check mit der <strong>Zeitumstellung im März und Oktober</strong>:</p>
+      <ul>
+        <li><strong>Powerbanks und Powerstation:</strong> Ladestand prüfen und auf <strong>60 bis 80 %</strong> nachladen (schont Lithium-Akkus).</li>
+        <li><strong>Stirnlampen und Radio:</strong> Einschalten, Ersatzbatterien auf Auslaufen kontrollieren, bei Bedarf tauschen.</li>
+        <li><strong>Erste-Hilfe-Set &amp; Medikamente:</strong> Ablaufdaten prüfen, fehlende Pflaster oder Desinfektionsmittel ergänzen.</li>
+        <li><strong>Rauch- und CO-Melder:</strong> Prüftaste drücken und Batteriestand testen.</li>
+        <li><strong>Dokumente &amp; Nummern:</strong> Prüfen, ob alle wichtigen <a href="/notrufnummern/">Notrufnummern</a> ausgedruckt in der Kiste liegen.</li>
+      </ul>
+
+      <p>Lebensmittel und Mengen stehen in der <a href="/notvorrat/">Notvorrat-Liste</a>, die komplette Checkliste zum Abhaken unter <a href="/downloads/notvorrat-checkliste/">Notvorrat-Checkliste</a> und alle Krisen-Ratgeber im <a href="/notfall/">Playbook-Überblick</a>.</p>
+    </div>
+    <Faq items={faq} />
+  </section>
+</Base>
+<style>
+  .eq{margin-top:var(--space-8)}
+  .h3{font-size:var(--size-xl);margin:.5em 0 .2em}
+</style>

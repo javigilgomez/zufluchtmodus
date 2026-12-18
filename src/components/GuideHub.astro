@@ -1,0 +1,39 @@
+---
+/** Hub der ausführlichen Ratgeber (Startseite und /notfall/): gibt den langen Einzelratgebern starke interne Links. */
+import Icon from './Icon.astro';
+interface Props { title?: string; eyebrow?: string }
+const { title = 'Ausführliche Ratgeber für konkrete Fragen', eyebrow = 'Ratgeber' } = Astro.props;
+const GUIDES = [
+  { href: '/notfall/stromausfall/heizen-ohne-strom-winter/', icon: 'flame', t: 'Heizen ohne Strom im Winter', d: 'Warum Gas- und Ölheizungen ohne Strom ausfallen, welcher Raum warm bleibt und was in Innenräumen verboten ist.' },
+  { href: '/notfall/stromausfall/kuehlschrank-gefriertruhe/', icon: 'snowflake', t: 'Kühlschrank und Gefriertruhe bei Stromausfall', d: 'Wie viele Stunden die Kälte hält, was Sie noch essen können und was weg muss.' },
+  { href: '/notvorrat/haltbare-lebensmittel-ohne-kuehlung/', icon: 'wheat', t: 'Haltbare Lebensmittel ohne Kühlung', d: 'Liste mit Haltbarkeit, Essen ohne Kochen und 3-Tage-Speiseplan.' },
+  { href: '/notvorrat/haltbarkeit/', icon: 'calendar', t: 'Notvorrat: Wie lange hält was?', d: 'Nudeln, Reis, Konserven und Wasser: Tabelle, MHD und Rotation.' },
+  { href: '/notfall/stromausfall/powerstation-stromausfall-kaufberatung/', icon: 'battery-charging', t: 'Powerstation: welche Größe?', d: 'Wattstunden für Router, Licht, Kühlschrank und CPAP richtig rechnen.' },
+  { href: '/notfall/stromausfall/notstromaggregat-zuhause/', icon: 'zap', t: 'Notstromaggregat für Zuhause', d: 'Welche Leistung, legale Einspeisung, Benzin lagern und CO-Gefahr.' },
+  { href: '/notfall/hitzewelle/wohnung-kuehlen-ohne-klimaanlage/', icon: 'sun', t: 'Wohnung kühlen ohne Klimaanlage', d: 'Verschatten, richtig lüften, Schlafzimmer und Mietrecht bei Hitze.' },
+  { href: '/notfall/stromausfall/gaskocher-notfall-kaufberatung/', icon: 'flame', t: 'Gaskocher für den Notfall', d: 'Kartuschentypen, Gasvorrat für 10 Tage und sichere Nutzung.' },
+  { href: '/notfall/hochwasser/hochwasserschutz-haus/', icon: 'waves', t: 'Hochwasserschutz fürs Haus', d: 'Sandsäcke, Barrieren, Rückstauverschluss und Tauchpumpe im Vergleich.' },
+  { href: '/notfall/kaelte/rohrbruch-eingefrorene-wasserleitung/', icon: 'droplets', t: 'Wasserrohrbruch und eingefrorene Leitung', d: 'Hauptwasserhahn, Strom, Versicherung und richtig auftauen.' },
+  { href: '/vorsorge/sicherheit-zuhause/brandschutz-wohnung/', icon: 'flame', t: 'Wohnungsbrand: Was tun?', d: 'Die ersten Minuten, Rauchmelder, Feuerlöscher und Fluchtplan.' },
+  { href: '/notfall/evakuierung/evakuierungsuebung/', icon: 'door-open', t: 'Evakuierungsplan für zu Hause', d: 'Fluchtwege, Treffpunkt und eine Übung mit der Familie.' },
+  { href: '/ausruestung/campinglampe/', icon: 'lightbulb', t: 'Campinglampe für den Stromausfall', d: 'LED-Laterne statt Kerzen: Lumen, Laufzeit, Akku oder Batterie im Vergleich.' },
+  { href: '/vorsorge/notfallrucksack/auto-notfallausruestung/', icon: 'car', t: 'Auto-Notfallausrüstung', d: 'Was im Winter, im Stau und auf langen Fahrten ins Auto gehört.' },
+];
+---
+<section class="section guidehub" aria-labelledby="guidehub-h">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow"><Icon name="book-open" size={16} /> {eyebrow}</p><h2 id="guidehub-h">{title}</h2></div></div>
+    <ul class="guidehub__list">
+      {GUIDES.map((g) => (
+        <li><a href={g.href}><strong><Icon name={g.icon} size={18} /> {g.t}</strong><span>{g.d}</span></a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .guidehub__list{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .guidehub__list a{display:flex;flex-direction:column;gap:.35em;height:100%;padding:var(--space-4) var(--space-5);border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface);text-decoration:none;color:var(--color-text)}
+  .guidehub__list a:hover{border-color:var(--color-link)}
+  .guidehub__list strong{display:flex;gap:.45em;align-items:center;color:var(--color-link)}
+  .guidehub__list span{font-size:var(--size-sm);color:var(--color-text-muted)}
+</style>

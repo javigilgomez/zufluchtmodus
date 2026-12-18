@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Seite nicht gefunden" noindex>
+  <section class="container container--narrow section" style="text-align:center">
+    <Icon name="compass" size={48} />
+    <h1>Diese Seite hat sich verlaufen</h1>
+    <p class="lead" style="margin-inline:auto">Sie nicht. Versuchen Sie es von hier:</p>
+    <p style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap"><a class="btn btn--playbook" href="/notfall/">Krisen-Playbooks</a><a class="btn btn--primary" href="/notvorrat/">Notvorrat-Liste</a><a class="btn btn--ghost" href="/">Startseite</a></p>
+  </section>
+</Base>

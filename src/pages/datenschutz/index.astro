@@ -1,0 +1,66 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { OWNER, NEWSLETTER, ANALYTICS } from '../../data/site';
+---
+<LegalPage title="Datenschutzerklärung" description="Datenschutzerklärung von Zufluchtmodus (zufluchtmodus.de): Verantwortlicher, Hosting bei Netlify, Google Analytics 4 nur mit Einwilligung, Amazon-Partnerprogramm, Ihre Rechte nach DSGVO." href="/datenschutz/">
+  <h2>1. Verantwortlicher</h2>
+  <p>Verantwortlich im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>
+  <p>{OWNER.nombre}, {OWNER.strasse}, {OWNER.plz} {OWNER.ort}, {OWNER.land}<br />E-Mail: <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a></p>
+  <p>Wir haben keinen Datenschutzbeauftragten benannt, da hierzu keine gesetzliche Verpflichtung besteht.</p>
+
+  <h2>2. Überblick: Welche Daten verarbeiten wir?</h2>
+  <ul>
+    <li><strong>Beim Aufruf der Website:</strong> technische Zugriffsdaten (Server-Logfiles) beim Hosting-Anbieter.</li>
+    <li><strong>Lokal in Ihrem Browser:</strong> Ihre Cookie-Auswahl, das gewählte Farbschema und abgehakte Checklisten. Diese Daten werden nicht an uns oder Dritte übertragen.</li>
+    <li><strong>Nur mit Ihrer Einwilligung:</strong> Reichweitenmessung mit Google Analytics 4.</li>
+    <li><strong>Wenn Sie uns schreiben:</strong> Ihre E-Mail-Adresse und der Inhalt Ihrer Nachricht.</li>
+    <li><strong>Beim Klick auf Affiliate-Links:</strong> Weiterleitung zu Amazon.de (siehe Abschnitt 6).</li>
+  </ul>
+  <p>Eine Registrierung oder ein Nutzerkonto gibt es nicht. Wir setzen keine Werbenetzwerke und keine Social-Media-Plugins ein. Schriftarten und Icons werden von unserem eigenen Server ausgeliefert (kein Abruf bei Google Fonts).</p>
+
+  <h2>3. Hosting und Server-Logfiles (Netlify)</h2>
+  <p>Diese Website wird bei <strong>Netlify, Inc.</strong>, 512 2nd Street, Suite 200, San Francisco, CA 94107, USA, gehostet. Beim Aufruf der Seiten verarbeitet der Hosting-Anbieter technisch erforderliche Daten, insbesondere Ihre IP-Adresse, Datum und Uhrzeit der Anfrage, die angeforderte URL, übertragene Datenmenge, Referrer-URL, Browsertyp und Betriebssystem. Dies ist erforderlich, um die Seiten auszuliefern, die Sicherheit zu gewährleisten und Fehler zu beheben.</p>
+  <p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und stabilen Betrieb). Mit Netlify besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO). Da Netlify seinen Sitz in den USA hat, kann eine Übermittlung in ein Drittland erfolgen; sie wird auf Standardvertragsklauseln der EU-Kommission (Art. 46 DSGVO) bzw., soweit einschlägig, auf den Angemessenheitsbeschluss zum EU-US Data Privacy Framework gestützt. Die Logfiles werden nach kurzer Zeit gelöscht oder anonymisiert, sofern sie nicht zur Aufklärung von Sicherheitsvorfällen benötigt werden.</p>
+
+  <h2>4. Lokale Speicherung im Browser (TDDDG)</h2>
+  <p>Wir speichern im lokalen Speicher Ihres Browsers (localStorage) ausschließlich Informationen, die für die von Ihnen gewünschte Funktion unbedingt erforderlich sind: Ihre Cookie-Auswahl (<code>zm-consent-v1</code>), das gewählte Farbschema (<code>zm-theme</code>) und den Stand Ihrer Checklisten (<code>zm-check-*</code>) sowie Ihre Angaben im Notvorrat-Rechner (<code>zm-rechner-v1</code>). Rechtsgrundlage für den Zugriff ist § 25 Abs. 2 Nr. 2 TDDDG, für die anschließende Verarbeitung Art. 6 Abs. 1 lit. f DSGVO. Details finden Sie in der <a href="/cookies/">Cookie-Übersicht</a>.</p>
+
+  <h2>5. Reichweitenmessung mit Google Analytics 4 (nur mit Einwilligung)</h2>
+  {ANALYTICS.enabled && ANALYTICS.measurementId ? (
+    <p>Wir nutzen Google Analytics 4 (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland; Muttergesellschaft Google LLC, USA), um zu verstehen, welche Inhalte hilfreich sind. <strong>Das Analytics-Skript wird erst geladen und Cookies werden erst gesetzt, wenn Sie im Cookie-Banner ausdrücklich zustimmen.</strong> Bis dahin ist Analytics durch den „Consent Mode“ auf „verweigert“ gestellt und es werden keine Daten an Google übertragen.</p>
+  ) : (
+    <p>Wir planen den Einsatz von Google Analytics 4 (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland; Muttergesellschaft Google LLC, USA), um zu verstehen, welche Inhalte hilfreich sind. <strong>Das Analytics-Skript wird ausschließlich geladen und Cookies werden ausschließlich gesetzt, wenn Sie im Cookie-Banner ausdrücklich zustimmen.</strong> Ohne Ihre Einwilligung werden keine Daten an Google übertragen.</p>
+  )}
+  <p>Verarbeitet werden bei Einwilligung u. a. Seitenaufrufe, Verweildauer, ungefährer Standort (aus der gekürzten IP-Adresse), Geräte- und Browserinformationen sowie eine pseudonyme Kennung (Cookies <code>_ga</code>, <code>_ga_*</code>, Speicherdauer bis zu 2 Jahre). Google-Signale und personalisierte Werbung sind deaktiviert. Die Aufbewahrungsdauer der Ereignisdaten ist auf 14 Monate begrenzt.</p>
+  <p><strong>Rechtsgrundlage:</strong> Ihre Einwilligung, § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO. Die Übermittlung in die USA stützt sich auf Ihre Einwilligung (Art. 49 Abs. 1 lit. a DSGVO) sowie auf Standardvertragsklauseln bzw. das EU-US Data Privacy Framework, soweit Google hierunter zertifiziert ist. <strong>Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen</strong>, indem Sie im Seitenfuß auf „Cookie-Einstellungen“ klicken und Statistik deaktivieren. Mehr: <a href="https://policies.google.com/privacy?hl=de" rel="noopener" target="_blank">Datenschutzerklärung von Google</a>.</p>
+
+  <h2>6. Amazon-Partnerprogramm (Affiliate-Links)</h2>
+  <p>Zufluchtmodus nimmt am Partnerprogramm von Amazon EU S.à r.l., Amazon Europe Core S.à r.l., Amazon Services Europe S.à r.l. und Amazon Media EU S.à r.l., alle 38, avenue John F. Kennedy, L-1855 Luxemburg, teil. Wir verlinken Produkte bzw. Suchergebnisse auf Amazon.de. Diese Links sind als „Werbelink“ oder mit * gekennzeichnet. Sie enthalten eine Partner-Kennung, über die Amazon einen Kauf unserer Website zuordnen kann; für Sie ändert sich der Preis nicht.</p>
+  <p>Auf unserer Seite werden beim bloßen Anzeigen der Links <strong>keine</strong> Daten an Amazon übertragen. Erst wenn Sie einen Link anklicken, verlassen Sie unsere Website; Amazon erhält dann Ihre IP-Adresse und weitere technische Daten und kann Cookies setzen (siehe <a href="https://www.amazon.de/gp/help/customer/display.html?nodeId=201909010" rel="noopener" target="_blank">Datenschutzhinweise von Amazon</a>). Wir erhalten von Amazon lediglich aggregierte Provisionsberichte ohne Rückschluss auf einzelne Personen. Rechtsgrundlage für die Verlinkung ist unser berechtigtes Interesse an der Finanzierung des kostenlosen Angebots (Art. 6 Abs. 1 lit. f DSGVO); die Datenverarbeitung nach dem Klick liegt in der Verantwortung von Amazon.</p>
+
+  <h2>7. Kontaktaufnahme per E-Mail</h2>
+  <p>Wenn Sie uns per E-Mail kontaktieren, verarbeiten wir Ihre Angaben (E-Mail-Adresse, Inhalt der Nachricht), um Ihre Anfrage zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung) bzw. Art. 6 Abs. 1 lit. b DSGVO, wenn die Anfrage auf einen Vertrag zielt. Unsere Adresse leitet E-Mails über den Weiterleitungsdienst <strong>ImprovMX</strong> an unser Postfach weiter (ImprovMX Inc., USA; Auftragsverarbeitung). Wir löschen Ihre Anfrage, sobald sie abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+
+  <h2>8. Newsletter</h2>
+  {NEWSLETTER.enabled ? (
+    <p>Wenn Sie sich für unseren Newsletter anmelden, verarbeiten wir Ihre E-Mail-Adresse, um Ihnen die Checkliste und Erinnerungen zu senden. Die Anmeldung erfolgt im Double-Opt-in-Verfahren (Bestätigungs-E-Mail). Versanddienstleister: {NEWSLETTER.provider}. Rechtsgrundlage: Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können sich jederzeit über den Link in jeder E-Mail abmelden.</p>
+  ) : (
+    <p>Derzeit bieten wir keinen aktiven Newsletter an. Die PDF-Checklisten können Sie ohne Anmeldung direkt herunterladen. Sollten wir einen Newsletter einführen, informieren wir hier über den Anbieter und holen Ihre Einwilligung im Double-Opt-in-Verfahren ein.</p>
+  )}
+
+  <h2>9. Werkzeuge im Browser</h2>
+  <p>Rechner, Tests und Checklisten funktionieren komplett in Ihrem Browser. Ihre Eingaben werden nicht an unseren Server übertragen; abgehakte Punkte werden nur lokal auf Ihrem Gerät gespeichert (siehe Abschnitt 4).</p>
+
+  <h2>10. Speicherdauer</h2>
+  <p>Wir speichern personenbezogene Daten nur so lange, wie es für den jeweiligen Zweck erforderlich ist oder gesetzliche Aufbewahrungsfristen bestehen. Lokale Browserdaten bleiben, bis Sie sie in Ihrem Browser löschen.</p>
+
+  <h2>11. Ihre Rechte</h2>
+  <p>Sie haben gegenüber uns das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3). Wenden Sie sich dazu an <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>.</p>
+  <p>Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, etwa an Ihrem gewöhnlichen Aufenthaltsort in Deutschland (<a href="https://www.bfdi.bund.de/DE/Service/Anschriften/Laender/Laender-node.html" rel="noopener" target="_blank">Liste der Aufsichtsbehörden</a>) oder bei der für uns zuständigen spanischen <a href="https://www.aepd.es" rel="noopener" target="_blank">Agencia Española de Protección de Datos (AEPD)</a>.</p>
+
+  <h2>12. Sicherheit und automatisierte Entscheidungen</h2>
+  <p>Die Website wird ausschließlich verschlüsselt (HTTPS/TLS) ausgeliefert. Eine automatisierte Entscheidungsfindung einschließlich Profiling nach Art. 22 DSGVO findet nicht statt.</p>
+
+  <h2>13. Aktualität</h2>
+  <p>Wir passen diese Erklärung an, wenn sich die Website oder die Rechtslage ändert. Stand: 24. November 2026.</p>
+</LegalPage>

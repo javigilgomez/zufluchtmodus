@@ -1,0 +1,95 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Icon from '../../../components/Icon.astro';
+import Photo from '../../../components/Photo.astro';
+import AffiliateNote from '../../../components/AffiliateNote.astro';
+import Newsletter from '../../../components/Newsletter.astro';
+import { CATEGORIAS } from '../../../data/categorias';
+const entries = (await getCollection('preparate')).filter((e) => e.data.nivel === 'prepper');
+const by = Object.fromEntries(entries.map((e) => [e.data.categoria, e]));
+const crumbs = [{ name: 'Vorsorge', href: '/vorsorge/' }, { name: 'Prepper', href: '/vorsorge/prepper/' }];
+const total = entries.reduce((n, e) => n + e.data.checklist.length, 0);
+---
+<Base title="Prepper-Stufe: Jahresvorrat, Inselstrom, Funk und mehr" description="Die dritte Stufe von Zufluchtmodus: ein Beitrag und eine Prepper-Checkliste je Bereich. Wasser im großen Maßstab, Jahresvorrat, Solar mit LiFePO4, Kurzwellenfunk, Fluchtrucksack und Sicherheit, stets im Rahmen des deutschen Rechts." crumbs={crumbs} image="/og/vorsorge-prepper.png">
+  <section class="phero">
+    <div class="phero__img"><Photo k="mochila" eager sizes="100vw" /></div>
+    <div class="container phero__inner">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow"><Icon name="flame" size={16} /> Prepper-Stufe</p>
+      <h1>Prepper-Stufe: für alle, die es ernst meinen</h1>
+      <p class="lead">Nach der <a href="/vorsorge/">Basis</a> (10 Tage nach BBK) und der Stufe <a href="/vorsorge/">Fortgeschritten</a> (1–2 Wochen) kommt die Stufe, die aus den USA stammt: Jahresvorrat, Inselstrom, Kurzwellenfunk und Evakuierungsplan. Mit Augenmaß, auf dem Boden der Tatsachen und mit Hinweisen, was in Deutschland erlaubt ist.</p>
+    </div>
+  </section>
+  <section class="container section--tight">
+    <p class="small muted prepnote"><strong>Hinweis:</strong> Nichts davon ersetzt Katastrophenschutz, Ärztinnen und Ärzte oder Fachleute. Hier finden Sie keine Waffenanleitungen und keine Anleitungen zu verschreibungspflichtigen Medikamenten. Wo eine Praxis rechtliche Grenzen hat (Brunnen, Funk, Bargeld, Messer, Jodtabletten), sagen wir es.</p>
+    <div class="pp-grid">
+      <div class="pp-card"><Icon name="flame" size={22} /><div><strong>{entries.length} Bereiche</strong><span>Je ein kurzer Beitrag und eine Checkliste.</span></div></div>
+      <div class="pp-card"><Icon name="list-checks" size={22} /><div><strong>{total} Punkte</strong><span>Zum Abhaken, lokal in Ihrem Browser gespeichert.</span></div></div>
+      <div class="pp-card"><Icon name="scale" size={22} /><div><strong>Deutsches Recht</strong><span>Brunnen, Funk, Bargeld, Jod, Messer.</span></div></div>
+    </div>
+    <h2 class="t">Bereich wählen</h2>
+    <div class="pp-list">
+      {CATEGORIAS.filter((c) => by[c.id]).map((c) => (
+        <a class="pp-item" href={`/vorsorge/${c.id}/prepper/`}>
+          <span class="pp-item__i"><Icon name={c.icon} size={22} /></span>
+          <span><strong>{by[c.id].data.title}</strong><small>{by[c.id].data.resumen}</small></span>
+          <Icon name="arrow-right" size={18} class="pp-go" />
+        </a>
+      ))}
+    </div>
+    <div class="pp-prose prose">
+      <h2>Was die Prepper-Stufe von der Basis unterscheidet</h2>
+      <p>Die <a href="/vorsorge/">Basis-Stufe</a> folgt der Empfehlung des Bundesamts für Bevölkerungsschutz und Katastrophenhilfe (BBK): Vorräte und Ausrüstung für 10 Tage. Damit sind Sie für die allermeisten realistischen Lagen in Deutschland gut aufgestellt, vom Stromausfall über ein Unwetter bis zum Trinkwasserausfall. Die Prepper-Stufe geht darüber hinaus. Sie richtet sich an Menschen, die sich auf längere Versorgungsstörungen von mehreren Wochen einstellen wollen, abgelegen wohnen, ein Haus mit Garten oder Keller haben oder schlicht unabhängiger sein möchten.</p>
+      <p>Der Unterschied liegt weniger in der Menge als im Prinzip: Die Basis-Stufe überbrückt, die Prepper-Stufe <strong>produziert</strong>. Statt nur Wasser zu lagern, können Sie es filtern und aufbereiten. Statt nur Batterien vorzuhalten, erzeugen Sie Strom mit Solar. Statt nur zu warten, bis das Handynetz wieder läuft, kommunizieren Sie über Funk.</p>
+
+      <h2>Die fünf Säulen der Prepper-Stufe</h2>
+      <ol>
+        <li><strong>Wasser im großen Maßstab:</strong> Regenwassernutzung, Wasserfilter mit hoher Kapazität und eine klare Reihenfolge, welches Wasser wofür verwendet wird. Die Trinkwasserverordnung (TrinkwV) gilt für die öffentliche Versorgung; für selbst aufbereitetes Wasser sind Sie selbst verantwortlich. Mehr unter <a href="/vorsorge/wasser/prepper/">Wasser (Prepper)</a> und in der Kaufberatung <a href="/ausruestung/wasserfilter/">Wasserfilter</a>.</li>
+        <li><strong>Vorrat für Monate:</strong> Grundnahrungsmittel in Großgebinden, Konserven mit langer Haltbarkeit und ein durchdachtes Rotationssystem. Wie das konkret aussieht, zeigt der Ratgeber <a href="/notvorrat/6-monate-vorrat-konserven/">6 Monate Vorrat mit Konserven</a>.</li>
+        <li><strong>Eigene Energie:</strong> Eine <a href="/ausruestung/powerstation/">Powerstation</a> mit mobilem Solarpanel versorgt Kühlschrank, Licht und Kommunikation auch bei mehrtägigem Ausfall. Fest installierte Notstromlösungen am Hausnetz gehören immer in die Hände einer Elektrofachkraft nach VDE.</li>
+        <li><strong>Kommunikation ohne Netz:</strong> Ein gutes <a href="/ausruestung/kurbelradio/">Notfallradio</a> für amtliche Informationen, dazu für Fortgeschrittene Funkgeräte. PMR446 ist in Deutschland anmelde- und gebührenfrei, für Amateurfunk brauchen Sie eine Prüfung bei der Bundesnetzagentur (BNetzA).</li>
+        <li><strong>Wissen und Gemeinschaft:</strong> Erste-Hilfe-Kurse, Kenntnisse in Lebensmittelkonservierung und Reparatur und ein Netz aus Nachbarn, auf die Sie sich verlassen können. Viele Hilfsorganisationen wie THW, DRK oder Freiwillige Feuerwehr suchen Ehrenamtliche und bilden kostenlos aus.</li>
+      </ol>
+
+      <h2>Deutsches Recht: was erlaubt ist und was nicht</h2>
+      <p>Prepping ist in Deutschland legal, doch einige Themen sind klar geregelt. Brunnen müssen Sie in der Regel bei der unteren Wasserbehörde anzeigen, und Brunnenwasser ist ohne Untersuchung kein Trinkwasser. Größere Mengen Kraftstoff dürfen Sie nicht beliebig lagern; für Garagen und Wohngebäude gelten die Regeln der Garagenverordnung Ihres Bundeslandes und des Brandschutzes. Kaliumjodid-Tabletten sollen Sie nur auf ausdrückliche Aufforderung der Behörden einnehmen. Messer und Werkzeuge sind erlaubt, für bestimmte Messer gelten aber Führverbote nach dem Waffengesetz. Bargeld zu Hause aufzubewahren ist erlaubt; das BBK empfiehlt einen kleinen Vorrat in kleinen Scheinen.</p>
+
+      <h2>So gehen Sie vor</h2>
+      <p>Fangen Sie nicht mit der Prepper-Stufe an. Wer noch keinen 10-Tage-Vorrat, keine Taschenlampe und kein Radio hat, sollte zuerst die <a href="/start/basis-set-an-einem-nachmittag/">Basis an einem Nachmittag</a> erledigen. Danach wählen Sie oben den Bereich, der für Ihre Wohnsituation am wichtigsten ist, und arbeiten die Checkliste Schritt für Schritt ab. Ihre Fortschritte werden lokal im Browser gespeichert, nichts verlässt Ihr Gerät. Den Bedarf für Ihren Haushalt berechnet der <a href="/rechner/notvorrat-rechner/">Notvorrat-Rechner</a>.</p>
+    </div>
+    <div class="pp-aff"><AffiliateNote /></div>
+  </section>
+  <section class="section section--subtle">
+    <div class="container pp-cta">
+      <div>
+        <h2>Die Basis fehlt noch?</h2>
+        <p class="muted">Ein echter Prepper fängt vorne an: Wasser, Essen, Taschenlampe und Radio für 3 bis 10 Tage. In einem Nachmittag erledigt, dann kommen Sie wieder.</p>
+        <div class="pp-row"><a class="btn btn--primary btn--lg" href="/vorsorge/">Zu Basis und Fortgeschritten</a><a class="btn btn--ghost btn--lg" href="/notfall/sonnensturm/">Ratgeber: Sonnensturm</a></div>
+      </div>
+    </div>
+  </section>
+  <Newsletter />
+</Base>
+<style>
+  .prepnote{background:var(--color-prepper-bg);color:var(--color-prepper-text);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);margin:var(--space-2) 0 var(--space-8)}
+  .pp-grid{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-bottom:var(--space-10)}
+  .pp-card{display:flex;gap:var(--space-3);align-items:center;background:var(--color-surface);border:1px solid var(--color-border);border-left:5px solid var(--color-prepper);border-radius:var(--radius-md);padding:var(--space-4)}
+  .pp-card > :global(.icon){color:var(--color-prepper);flex:none}
+  .pp-card strong{display:block}
+  .pp-card span{display:block;color:var(--color-text-muted);font-size:var(--size-sm)}
+  .phero .lead :global(a){color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .t{margin-bottom:var(--space-6)}
+  .pp-list{display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+  .pp-item{display:flex;gap:var(--space-3);align-items:center;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4);text-decoration:none;color:var(--color-text);transition:border-color var(--motion-fast),transform var(--motion-fast)}
+  .pp-item:hover{border-color:var(--color-prepper);transform:translateY(-2px)}
+  .pp-item__i{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--color-prepper-bg);color:var(--color-prepper-text);flex:none}
+  .pp-item strong{display:block;color:var(--color-heading);line-height:1.25}
+  .pp-item small{display:block;color:var(--color-text-muted);font-size:var(--size-sm);margin-top:.25em}
+  .pp-item :global(.pp-go){margin-left:auto;color:var(--color-text-muted);flex:none}
+  .pp-aff{margin-top:var(--space-8)}
+  .pp-prose{max-width:72ch;margin-top:var(--space-10)}
+  .pp-prose h2{margin-top:1.6em}
+  .pp-row{display:flex;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-6)}
+</style>

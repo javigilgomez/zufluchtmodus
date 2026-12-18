@@ -1,0 +1,265 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import Callout from '../../components/Callout.astro';
+import Checklist from '../../components/Checklist.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import AffiliateNote from '../../components/AffiliateNote.astro';
+import Photo from '../../components/Photo.astro';
+import { SITE } from '../../data/site';
+const crumbs = [{ name: 'Notvorrat', href: '/notvorrat/' }];
+const faq = [
+  { q: 'Wie viel Notvorrat braucht man pro Person?', a: 'Das BBK empfiehlt einen Vorrat für 10 Tage. Pro Person sind das nach der Vorratstabelle der BLE etwa 20 Liter Getränke (2 Liter pro Tag, davon 0,5 Liter zum Kochen) und rund 14 Kilogramm Lebensmittel, verteilt auf Getreide, Gemüse, Obst, Milchprodukte, Fisch, Fleisch, Eier und Fette. Für den Einstieg reichen drei Tage: Das ist die Mindestmenge, mit der Sie die meisten Störungen überbrücken.' },
+  { q: 'Wie lange sollte der Notvorrat reichen?', a: 'Das BBK empfiehlt 10 Tage. Wer erst anfängt, beginnt mit 3 Tagen (6 Liter Getränke pro Person), erweitert auf 7 und dann auf 10 Tage. Es geht nicht darum, wochenlang zu überleben, sondern darum, die Zeit zu überbrücken, bis Versorgung und Hilfe wieder funktionieren.' },
+  { q: 'Wie viel Wasser braucht man für den Notvorrat?', a: 'Das BBK rechnet mit 1,5 Litern zum Trinken plus 0,5 Litern zum Kochen pro Person und Tag, also 2 Liter täglich und 20 Liter für 10 Tage. Bei Hitze, Krankheit, Stillzeit und für Kleinkinder brauchen Sie mehr. Wasser zum Waschen und für die Toilette ist darin nicht enthalten.' },
+  { q: 'Welche Lebensmittel eignen sich für den Notvorrat?', a: 'Alles, was lange haltbar ist, ohne Kühlung auskommt und sich ohne oder mit wenig Energie zubereiten lässt: Reis, Nudeln, Haferflocken, Knäckebrot, Konserven (Gemüse, Hülsenfrüchte, Fisch, Fleisch), Trockenobst, Nüsse, H-Milch, Hartkäse, Öl, Honig, Instant-Brühe. Wichtig ist, dass Sie die Lebensmittel mögen und im Alltag verbrauchen, damit nichts abläuft.' },
+  { q: 'Wo lagert man den Notvorrat am besten?', a: 'Kühl (ideal 10 bis 15 °C), trocken und dunkel, zum Beispiel im Keller, in der Speisekammer oder im Flurschrank. Nicht neben Heizungen, nicht in der Nähe von Putzmitteln und Chemikalien. Verteilen Sie den Vorrat auf zwei Orte, falls einer unzugänglich wird, etwa bei Wasser im Keller.' },
+  { q: 'Wie rotiere ich den Notvorrat, damit nichts verdirbt?', a: 'Nach dem Prinzip „first in, first out“: Neue Ware nach hinten, ältere nach vorn und zuerst verbrauchen. Kaufen Sie, was Sie ohnehin essen, und ersetzen Sie jeden verbrauchten Artikel direkt. Notieren Sie das Mindesthaltbarkeitsdatum auf der Vorderseite und kontrollieren Sie den Vorrat zweimal im Jahr, zum Beispiel bei der Zeitumstellung.' },
+  { q: 'Ist ein Mindesthaltbarkeitsdatum ein Verfallsdatum?', a: 'Nein. Das Mindesthaltbarkeitsdatum (MHD) ist eine Garantie des Herstellers, dass Geschmack und Qualität bis dahin erhalten bleiben. Viele Trockenprodukte, Konserven und Getränke sind danach noch lange genießbar, wenn die Verpackung intakt ist. Das „Verbrauchsdatum“ bei leicht verderblichen Produkten wie Hackfleisch ist dagegen verbindlich.' },
+  { q: 'Wie viel kostet ein Notvorrat für 10 Tage?', a: 'Viele Posten kaufen Sie ohnehin. Wer den Vorrat aus normalen Supermarkt-Produkten über mehrere Einkäufe aufbaut, zahlt pro Person typischerweise einen mittleren zweistelligen Betrag zusätzlich, den er durch die Rotation aber schrittweise wieder verbraucht. Teure Spezialnahrung ist nicht nötig.' },
+  { q: 'Brauche ich auch einen Vorrat für Haustiere und Babys?', a: 'Ja. Rechnen Sie bei Haustieren Futter und Wasser für denselben Zeitraum ein (siehe Tabelle). Für Babys sind Milchnahrung, Gläschen, Windeln und abgekochtes oder zum Kochen geeignetes Wasser wichtig. Auf unserer Seite zur Vorsorge mit Kindern finden Sie Mengen.' },
+  { q: 'Reicht ein Notvorrat ohne Kochmöglichkeit?', a: 'Ja, wenn Sie bewusst Lebensmittel wählen, die kalt gegessen werden können: Brot- und Knäckebrot, Konserven, Nüsse, Trockenobst, Müsli. Ein Campingkocher mit Gaskartuschen erweitert die Auswahl erheblich und ist eine sinnvolle Ergänzung, solange Sie ihn nur im Freien oder bei guter Belüftung benutzen.' },
+  { q: 'Wo finde ich die Notvorrat-Liste vom Bundesamt (BBK) als PDF?', a: 'Das BBK stellt Vorsorge-Ratgeber und Checkliste auf seiner Website bereit. Wir haben die BBK-Mengen (10 Tage, 20 Liter Getränke und rund 14 kg Lebensmittel pro Person) in eine <a href="/downloads/notvorrat-checkliste/">Checkliste zum Ausdrucken</a> übersetzt, die Sie als PDF herunterladen können.' },
+  { q: 'Wie lege ich einen Notvorrat an, wenn ich gerade erst anfange?', a: 'Starten Sie mit 3 Tagen: 6 Liter Getränke pro Person und haltbare Lebensmittel, die Sie ohnehin essen. Dann erweitern Sie Woche für Woche auf 7 und 10 Tage. Der <a href="/rechner/notvorrat-rechner/">Notvorrat-Rechner</a> erstellt die Einkaufsliste.' },
+  { q: 'Welche haltbaren Lebensmittel brauche ich für eine Familie?', a: 'Die Mengen pro Person sind dieselben wie für Einzelpersonen, multipliziert mit der Zahl der Haushaltsmitglieder: Getreide und Nudeln, Konserven, Müsli, H-Milch, Nüsse, Trockenobst. Dazu Babynahrung und Tierfutter bei Bedarf. Die <a href="/vorsorge/lebensmittel/">Liste haltbarer Lebensmittel</a> zeigt, was ohne Kühlung auskommt.' },
+];
+const rows = [
+  { n: 'Getränke (Wasser, Saftschorle, Tee)', q: 20, u: 'Liter', ex: 'Mineralwasser, Leitungswasser in Kanistern, Saft' },
+  { n: 'Getreide, Brot, Kartoffeln, Nudeln, Reis', q: 3.3, u: 'kg', ex: 'Reis, Nudeln, Haferflocken, Knäckebrot, Dauerbrot' },
+  { n: 'Gemüse, Hülsenfrüchte', q: 4.0, u: 'kg', ex: 'Konserven, Linsen, Bohnen, Gläser, Tiefkühl (für Tag 1–2)' },
+  { n: 'Obst, Nüsse', q: 2.5, u: 'kg', ex: 'Obstkonserven, Apfelmus, Trockenobst, Nüsse' },
+  { n: 'Milch, Milchprodukte', q: 2.5, u: 'kg', ex: 'H-Milch, Milchpulver, Hartkäse, Kondensmilch' },
+  { n: 'Fisch, Fleisch, Eier', q: 1.2, u: 'kg', ex: 'Thunfisch, Sardinen, Wurstkonserven, Eipulver' },
+  { n: 'Fette, Öle', q: 0.33, u: 'kg', ex: 'Speiseöl, Butterschmalz, Margarine, Erdnussbutter' },
+];
+const fmt = (v: number, u: string) => (u === 'kg' && v < 1 ? `${Math.round(v * 1000)} g` : `${v.toLocaleString('de-DE', { maximumFractionDigits: 2 })} ${u === 'Liter' ? 'L' : 'kg'}`);
+const personen = [1, 2, 3, 4];
+const beispiel = [
+  { item: 'Mineralwasser still oder Leitungswasser in sauberen Behältern', cantidad: '20 Liter', nota: 'In 1,5-L-Flaschen oder 10-L-Kanistern. Nicht in der Sonne lagern.', rec: ['mineralwasser', 'wasserkanister'] },
+  { item: 'Reis und Nudeln', cantidad: '2 kg', nota: 'Trocken gelagert fast unbegrenzt haltbar.', rec: 'nudeln-reis' },
+  { item: 'Haferflocken oder Müsli ohne Frischobst', cantidad: '500 g', rec: 'haferflocken' },
+  { item: 'Knäckebrot, Zwieback, Dauerbrot (Pumpernickel, Vollkornbrot in Dosen)', cantidad: '800 g', rec: 'knaeckebrot' },
+  { item: 'Gemüsekonserven (Erbsen, Möhren, Mais, Tomaten)', cantidad: '6 Dosen', nota: 'Rund 2,4 kg inklusive Flüssigkeit.', rec: 'konserven' },
+  { item: 'Hülsenfrüchte in Dosen oder getrocknet (Linsen, Bohnen, Kichererbsen)', cantidad: '3 Dosen + 400 g', rec: 'huelsenfruechte' },
+  { item: 'Eintöpfe oder Fertiggerichte in Dosen', cantidad: '3 Dosen', nota: 'Auch kalt essbar. Gut für Tage ohne Kochmöglichkeit.', rec: 'dosenessen' },
+  { item: 'Obst im Glas oder in Dosen, Apfelmus, Trockenobst', cantidad: '1,5 kg', rec: 'konserven' },
+  { item: 'Nüsse und Samen', cantidad: '500 g', nota: 'Energie und Fett in kleiner Menge.', rec: 'nuesse' },
+  { item: 'H-Milch oder Milchpulver, Hartkäse', cantidad: '2 Liter + 300 g', rec: 'hartkaese-milch' },
+  { item: 'Fisch- und Fleischkonserven', cantidad: '5 Dosen', nota: 'Thunfisch, Makrele, Sardinen, Wurst im Glas.', rec: 'konserven' },
+  { item: 'Speiseöl, Butterschmalz oder Margarine', cantidad: '330 g', rec: 'speiseoel' },
+  { item: 'Erdnussbutter, Honig, Marmelade', cantidad: '1–2 Gläser', nota: 'Schnelle Energie ohne Kochen.', rec: 'erdnussbutter' },
+  { item: 'Salz, Zucker, Gewürze, Instant-Brühe, Tee, Kaffee, Schokolade', nota: 'Moral ist Teil der Vorsorge.' },
+  { item: 'Dosenöffner, Besteck, Teller, Küchenpapier', nota: 'Der Klassiker: viele Dosen, kein Öffner.', rec: 'dosenoeffner' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Notvorrat-Liste: Was Sie für 10 Tage pro Person brauchen (BBK-Empfehlung)', description: 'Notvorrat-Liste für 10 Tage nach BBK und BLE: Mengen pro Person, Lagerung, Beispiel-Einkauf und Checkliste zum Ausdrucken.', datePublished: '2026-11-24', dateModified: '2026-11-24', inLanguage: 'de-DE', author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }, mainEntityOfPage: `${SITE.url}/notvorrat/` },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title="Notvorrat-Liste vom Bundesamt (BBK) für 10 Tage: Mengen pro Person (PDF)" description="Notvorrat anlegen nach BBK und BLE: 20 Liter Getränke und rund 14 kg Lebensmittel pro Person für 10 Tage. Tabelle für 1 bis 4 Personen, Beispiel-Einkaufsliste, Lagerung und Checkliste zum Ausdrucken." image="/og/notvorrat.png" crumbs={crumbs} schema={schema}>
+  <article class="container container--narrow section--tight">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow"><Icon name="package-check" size={16} /> Notvorrat · Stand 24. November 2026</p>
+    <h1>Notvorrat-Liste: Was Sie für 10 Tage pro Person brauchen</h1>
+    <p class="lead">Das BBK empfiehlt einen Vorrat für <strong>10 Tage</strong>: pro Person etwa <strong>20 Liter Getränke</strong> und <strong>rund 14 kg Lebensmittel</strong>. Hier finden Sie die Mengen für 1 bis 4 Personen, eine konkrete Einkaufsliste, Tipps zur Lagerung und eine Checkliste zum Ausdrucken.</p>
+
+    <div class="quick">
+      <div><strong>10 Tage</strong><span>BBK-Empfehlung. Mindestens 3 Tage sind schon eine große Hilfe.</span></div>
+      <div><strong>20 Liter</strong><span>Getränke pro Person: 2 Liter am Tag, davon 0,5 Liter zum Kochen.</span></div>
+      <div><strong>≈ 14 kg</strong><span>Lebensmittel pro Person, rund 2.200 kcal am Tag.</span></div>
+    </div>
+
+    <nav class="toc" aria-label="Inhalt">
+      <strong>Inhalt</strong>
+      <ol>
+        <li><a href="#warum">Warum 10 Tage?</a></li>
+        <li><a href="#bbk-liste">Notvorrat-Liste vom Bundesamt (BBK) und PDF</a></li>
+        <li><a href="#anlegen">Notvorrat anlegen: Schritt für Schritt</a></li>
+        <li><a href="#mengen">Mengen pro Person und Haushalt</a></li>
+        <li><a href="#einkaufsliste">Beispiel-Einkaufsliste (1 Person, 10 Tage)</a></li>
+        <li><a href="#lagerung">Lagern und rotieren</a></li>
+        <li><a href="#kochen">Kochen ohne Strom</a></li>
+        <li><a href="#besondere">Kinder, Babys, Senioren, Haustiere, Allergien</a></li>
+        <li><a href="#nicht-vergessen">Was sonst noch dazugehört</a></li>
+        <li><a href="#plan">In 4 Wochen zum Vorrat</a></li>
+        <li><a href="#fehler">Häufige Fehler</a></li>
+        <li><a href="#faq">Häufige Fragen</a></li>
+      </ol>
+    </nav>
+
+    <div class="prose">
+      <h2 id="warum">Warum 10 Tage?</h2>
+      <p>Das <a href="https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/Bevorraten/bevorraten.html" rel="noopener" target="_blank">Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (BBK)</a> rät allen Haushalten, einen Vorrat für etwa zehn Tage anzulegen. Der Zeitraum ist bewusst gewählt: Er überbrückt einen mehrtägigen Stromausfall, ein Hochwasser mit unterbrochenen Lieferketten oder eine Lage, in der Sie das Haus nicht verlassen sollten. Wer nicht sofort zehn Tage schafft, fängt mit <strong>drei Tagen</strong> an. Das ist keine Panikmache, sondern Alltagsabsicherung, vergleichbar mit der Hausratversicherung.</p>
+      <p>Wie wichtig das ist, haben zuletzt die Berliner Stromausfälle gezeigt: Im September 2025 waren im Stadtteil Johannisthal rund 50.000 Menschen etwa 60 Stunden ohne Strom, im Januar 2026 traf es im Südwesten Berlins rund 45.000 Haushalte und mehr als 2.000 Gewerbebetriebe für etwa 100 Stunden. Lesen Sie dazu unseren Ratgeber <a href="/notfall/stromausfall/">Stromausfall: Was tun?</a>.</p>
+      <Callout tone="info" title="So gehen Sie vor"><p>Der Vorrat soll <strong>zu Ihrem Alltag passen</strong>. Kaufen Sie, was Sie gerne essen, und verbrauchen Sie es im normalen Rhythmus. Dann wird aus der „Notration“ ein Vorrat, der nie abläuft.</p></Callout>
+
+      <h2 id="bbk-liste">Notvorrat-Liste vom Bundesamt (BBK): Was steht drin?</h2>
+      <p>Die offizielle Notvorrat-Empfehlung kommt vom <a href="https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/Bevorraten/bevorraten.html" rel="noopener" target="_blank">BBK</a>, das ausführliche <a href="https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Ratgeber-Checkliste/ratgeber-checkliste_node.html" rel="noopener" target="_blank">Ratgeber-Material mit Checkliste</a> bereitstellt. Die Eckpunkte der Empfehlung: Vorrat für <strong>10 Tage</strong>, Getränke und Lebensmittel nach der Vorratstabelle, dazu Hygieneartikel, Medikamente, Licht, ein Radio und Dokumente. Auf dieser Seite finden Sie die Mengen in Tabellenform und die <a href="/downloads/notvorrat-checkliste/">Notvorrat-Checkliste als PDF zum Ausdrucken</a>.</p>
+      <ul>
+        <li><strong>Getränke:</strong> 20 Liter pro Person für 10 Tage.</li>
+        <li><strong>Lebensmittel:</strong> rund 14 kg pro Person, verteilt auf Getreide, Gemüse, Obst, Milchprodukte, Fisch, Fleisch, Fette.</li>
+        <li><strong>Außerdem:</strong> Hygieneartikel, Medikamente, Taschenlampe, Batterien, Kurbel- oder Batterieradio, wichtige Dokumente und Bargeld (siehe <a href="#nicht-vergessen">Was sonst noch dazugehört</a>).</li>
+      </ul>
+
+      <h2 id="anlegen">Notvorrat anlegen: Schritt für Schritt</h2>
+      <ol>
+        <li><strong>Bestandsaufnahme:</strong> Was haben Sie schon im Schrank? Das meiste lässt sich einrechnen.</li>
+        <li><strong>Ziel festlegen:</strong> 3 Tage zum Start, 10 Tage nach BBK. Der <a href="/rechner/notvorrat-rechner/">Notvorrat-Rechner</a> macht daraus eine Einkaufsliste für Ihren Haushalt.</li>
+        <li><strong>Wasser zuerst:</strong> Wasser ist wichtiger als Essen, siehe <a href="/vorsorge/wasser/">Wasservorrat anlegen</a>.</li>
+        <li><strong>Haltbares ohne Kühlung kaufen:</strong> die <a href="/vorsorge/lebensmittel/">Liste haltbarer Lebensmittel</a> hilft bei der Auswahl.</li>
+        <li><strong>Lagern und rotieren:</strong> kühl, trocken, dunkel; ältestes zuerst verbrauchen.</li>
+      </ol>
+      <p>Für <strong>Familien</strong> mit Kindern und Haustieren rechnen Sie die Mengen im Rechner pro Kopf und planen Sie Babynahrung und Tierfutter extra ein (<a href="#besondere">Kinder, Babys, Senioren, Haustiere, Allergien</a>).</p>
+
+      <h2 id="mengen">Mengen pro Person und Haushalt</h2>
+      <p>Die Tabelle beruht auf der Vorratsempfehlung der <a href="https://www.ble.de/" rel="noopener" target="_blank">BLE</a>, auf die das BBK verweist. Sie deckt etwa <strong>2.200 kcal pro Person und Tag</strong> ab. Die Mengen sind Richtwerte und gelten für <strong>10 Tage</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Lebensmittelgruppe</th>{personen.map((p) => <th>{p} {p === 1 ? 'Person' : 'Personen'}</th>)}<th>Beispiele</th></tr></thead>
+          <tbody>
+            {rows.map((r) => <tr><td>{r.n}</td>{personen.map((p) => <td>{fmt(Math.round(r.q * p * 100) / 100, r.u)}</td>)}<td>{r.ex}</td></tr>)}
+          </tbody>
+          <tfoot><tr><td><strong>Summe Lebensmittel</strong></td>{personen.map((p) => <td><strong>≈ {(13.83 * p).toLocaleString('de-DE', { maximumFractionDigits: 1 })} kg</strong></td>)}<td>plus Getränke</td></tr></tfoot>
+        </table>
+      </div>
+      <p>Wie viel es für Ihren Haushalt ist, berechnet unser <a href="/rechner/notvorrat-rechner/">Notvorrat-Rechner</a> (mit Kindern, Tieren und Hitzezuschlag).</p>
+      <h3>Die Getränke im Detail</h3>
+      <ul>
+        <li><strong>1,5 Liter pro Person und Tag</strong> zum Trinken, <strong>0,5 Liter</strong> zum Kochen: macht 2 Liter am Tag, 20 Liter für zehn Tage.</li>
+        <li>Bei <strong>Hitze</strong>, Krankheit, Durchfall, körperlicher Arbeit, Stillzeit oder in sehr trockenen Räumen steigt der Bedarf. Planen Sie 30 % Reserve ein.</li>
+        <li>Wasser für Hygiene und Toilette ist <strong>nicht</strong> eingerechnet. Mehr dazu im Ratgeber <a href="/notfall/trinkwasserausfall/">Trinkwasser im Notfall</a>.</li>
+        <li>Leitungswasser in Deutschland ist hochwertig. Sie dürfen es in sauberen, lebensmittelechten Behältern bevorraten, sollten es aber alle <strong>sechs Monate</strong> austauschen. Lesen Sie mehr unter <a href="/ausruestung/wasser-lagern/">Wasser lagern: Kanister und Haltbarkeit</a>.</li>
+      </ul>
+
+      <h2 id="einkaufsliste">Beispiel-Einkaufsliste für eine Person und 10 Tage</h2>
+      <p>Diese Liste setzt die Tabelle in konkrete Produkte um. Sie können sie abhaken (der Stand wird in Ihrem Browser gespeichert) oder als PDF ausdrucken. Multiplizieren Sie für mehrere Personen.</p>
+    </div>
+    <Checklist id="notvorrat-1p" items={beispiel} />
+    <AffiliateNote />
+    <p class="actions">
+      <a class="btn btn--primary" href="/pdf/notvorrat-checkliste.pdf" download><Icon name="download" size={18} /> Checkliste als PDF</a>
+      <a class="btn btn--ghost" href="/downloads/notvorrat-checkliste/"><Icon name="file-down" size={18} /> Vorschau und Infos zur Checkliste</a>
+      <a class="btn btn--ghost" href="/rechner/notvorrat-rechner/"><Icon name="calculator" size={18} /> Rechner öffnen</a>
+    </p>
+
+    <div class="prose">
+      <figure class="hero-fig"><Photo k="alimentos" sizes="(min-width: 800px) 780px, 100vw" ratio="16/9" /></figure>
+
+      <h2 id="lagerung">Lagern und rotieren</h2>
+      <p>Wie lange Nudeln, Reis, Konserven und Wasser halten und wann Sie etwas wegwerfen müssen, steht in der Übersicht <a href="/notvorrat/haltbarkeit/">Notvorrat-Haltbarkeit</a>.</p>
+      <p>Sie wollen weit über zehn Tage hinaus vorsorgen? Im Prepper-Level-Ratgeber <a href="/notvorrat/6-monate-vorrat-konserven/">Vorrat für 6 Monate mit Konserven</a> rechnen wir Kalorien, Vitamine und Kosten für ein halbes Jahr durch.</p>
+      <h3>Der richtige Ort</h3>
+      <ul>
+        <li><strong>Kühl, trocken, dunkel.</strong> Ideal sind 10 bis 15 °C. Pro 10 °C mehr verkürzt sich die Haltbarkeit vieler Produkte deutlich.</li>
+        <li>Kein Platz neben Heizungsrohren, Therme oder Herd. Kein Lager im Bad oder neben Putzmitteln, Farben, Benzin: Kunststoffverpackungen nehmen Gerüche an.</li>
+        <li><strong>Verteilen</strong> Sie den Vorrat auf zwei Orte (zum Beispiel Wohnung und Keller), falls ein Bereich nicht erreichbar ist.</li>
+        <li>Schützen Sie Mehl, Reis und Nudeln in dichten Behältern vor Lebensmittelmotten und Feuchtigkeit.</li>
+        <li>Wasserflaschen und Kanister nicht in die Sonne stellen.</li>
+      </ul>
+      <h3>Das Rotationsprinzip</h3>
+      <ol>
+        <li><strong>First in, first out:</strong> Neues nach hinten, Älteres nach vorn.</li>
+        <li><strong>Datum vorn</strong> sichtbar machen (Filzstift oder Etikett mit Monat und Jahr).</li>
+        <li><strong>Ein Artikel verbraucht, einer nachgekauft.</strong> So bleibt die Menge konstant.</li>
+        <li><strong>Zweimal im Jahr</strong> kontrollieren, zum Beispiel bei der Zeitumstellung im März und Oktober.</li>
+      </ol>
+      <h3>Haltbarkeit im Überblick</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Lebensmittel</th><th>Richtwert (ungeöffnet, kühl und trocken)</th></tr></thead>
+          <tbody>
+            <tr><td>Reis (weiß), Nudeln, Zucker, Salz</td><td>Mehrere Jahre bis nahezu unbegrenzt</td></tr>
+            <tr><td>Haferflocken, Vollkornreis, Mehl</td><td>6 bis 12 Monate (Fettanteil wird ranzig)</td></tr>
+            <tr><td>Konserven (Gemüse, Obst, Fisch, Fleisch)</td><td>Meist 2 bis 5 Jahre, oft darüber hinaus</td></tr>
+            <tr><td>Hülsenfrüchte, getrocknet</td><td>2 bis 3 Jahre</td></tr>
+            <tr><td>H-Milch</td><td>Ca. 6 bis 9 Monate</td></tr>
+            <tr><td>Knäckebrot, Zwieback, Dauerbrot</td><td>6 bis 12 Monate, Dauerbrot in Dosen länger</td></tr>
+            <tr><td>Speiseöl</td><td>12 bis 24 Monate, dunkel lagern</td></tr>
+            <tr><td>Nüsse, Trockenobst</td><td>6 bis 12 Monate</td></tr>
+            <tr><td>Honig</td><td>Praktisch unbegrenzt</td></tr>
+            <tr><td>Mineralwasser</td><td>Laut MHD, meist 12 Monate und länger</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">Richtwerte, keine Garantie. Entscheidend sind das Mindesthaltbarkeitsdatum auf der Packung, intakte Verpackung und Ihre Sinne: Bei Aufblähung, Rost, Geruch oder Schimmel wegwerfen.</p>
+
+      <h2 id="kochen">Kochen ohne Strom</h2>
+      <p>Der Herd fällt bei einem Stromausfall in der Regel aus (auch viele Gasherde brauchen Zündung oder Steuerung). Ihr Vorrat sollte deshalb zu zwei Dritteln <strong>ohne oder mit wenig Kochen</strong> auskommen:</p>
+      <ul>
+        <li><strong>Kalt essbar:</strong> Brot, Knäckebrot, Konserven, Müsli mit H-Milch, Nüsse, Trockenobst, Erdnussbutter.</li>
+        <li><strong>Mit Wärme:</strong> Ein Campingkocher mit Gaskartusche oder ein Spirituskocher reicht für Nudeln, Reis, Tee und Suppe. Rechnen Sie je Person und Tag etwa 40 g Gas. Mehr unter <a href="/ausruestung/campingkocher/">Campingkocher</a>.</li>
+        <li><strong>Sicherheit:</strong> Gaskocher, Grill und Holzkohle <strong>nie in Wohnräumen</strong> benutzen (Kohlenmonoxid, Brand). Nur im Freien oder bei geöffnetem Fenster, mit CO-Warnmelder.</li>
+        <li>Das BBK hat zusätzlich ein <a href="https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Stromausfall/Kochen-ohne-Strom/kochen-ohne-strom_node.html" rel="noopener" target="_blank">Notfallkochbuch „Kochen ohne Strom“</a> veröffentlicht.</li>
+      </ul>
+
+      <h2 id="besondere">Kinder, Babys, Senioren, Haustiere, Allergien</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Wer</th><th>Zusätzlich einplanen</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Babys</strong></td><td>Pulvermilch oder Fertigmilch, Gläschen, Windeln, Feuchttücher, Fläschchen, Sterilisation. Wasser zum Anrühren: nur abgekochtes oder als „für Säuglingsnahrung geeignet“ gekennzeichnetes Wasser. Siehe <a href="/vorsorge/familie/">Familie &amp; Kinder</a>.</td></tr>
+            <tr><td><strong>Kleinkinder und Kinder</strong></td><td>Beliebte, vertraute Lebensmittel (Nudeln, Haferflocken, Apfelmus, Kekse), Trinkflaschen, Spiele ohne Strom.</td></tr>
+            <tr><td><strong>Ältere Menschen</strong></td><td>Weiche, leicht zu öffnende Verpackungen, Trinkhilfe, Medikamente für mindestens 14 Tage, Hilfsmittel. Fragen Sie nach, wie es Nachbarn geht.</td></tr>
+            <tr><td><strong>Allergiker, Diabetiker</strong></td><td>Eigene Produkte bevorraten, bei Insulin: Kühlung planen (Kühltasche, Kühlakkus) und ärztlichen Rat einholen.</td></tr>
+            <tr><td><strong>Hunde und Katzen</strong></td><td>Futter und Wasser für denselben Zeitraum. Faustregel Wasser: 50 bis 60 ml je Kilogramm Körpergewicht und Tag. Siehe <a href="/vorsorge/haustiere/">Haustiere</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="nicht-vergessen">Was sonst noch dazugehört</h2>
+      <p>Ein Notvorrat besteht nicht nur aus Essen. Diese Bausteine gehören zur Grundausstattung (Details jeweils auf der Unterseite):</p>
+      <ul>
+        <li><strong>Licht und Strom:</strong> Taschen- oder Stirnlampen, Batterien, Powerbank. Siehe <a href="/vorsorge/strom-licht/">Strom &amp; Licht</a> und <a href="/ausruestung/powerbank/">Powerbank</a>.</li>
+        <li><strong>Information:</strong> Batterie- oder Kurbelradio, Warn-App. Siehe <a href="/ausruestung/kurbelradio/">Kurbelradio</a> und <a href="/warn-apps/">Warn-Apps &amp; Warntag</a>.</li>
+        <li><strong>Hausapotheke und Hygiene:</strong> Medikamente, Verbandmaterial, Seife, Müllbeutel, Toilettenpapier. Siehe <a href="/vorsorge/gesundheit/">Gesundheit</a> und <a href="/vorsorge/hygiene/">Hygiene</a>.</li>
+        <li><strong>Dokumente und Bargeld:</strong> <a href="/vorsorge/dokumente-bargeld/">Kopien und kleine Scheine</a>, damit Sie ohne Kartenterminal bezahlen können.</li>
+        <li><strong>Fluchtgepäck:</strong> Ein gepackter <a href="/vorsorge/notfallrucksack/">Notfallrucksack</a>, falls Sie das Haus verlassen müssen.</li>
+      </ul>
+
+      <h2 id="plan">In 4 Wochen zum Vorrat</h2>
+      <p>Sie müssen nicht an einem Tag 300 Euro ausgeben. Verteilen Sie den Aufbau auf vier Einkäufe:</p>
+      <ol>
+        <li><strong>Woche 1: Wasser und Licht.</strong> Pro Person 6 Liter Getränke (für drei Tage), Taschenlampe, Batterien, Radio, Powerbank laden.</li>
+        <li><strong>Woche 2: Drei Tage Essen.</strong> Konserven, Nudeln, Reis, Knäckebrot, Müsli, Nüsse. Dosenöffner nicht vergessen.</li>
+        <li><strong>Woche 3: Auf 7 Tage erweitern.</strong> Getränke auf 14 Liter pro Person, Hülsenfrüchte, Öl, Milchprodukte, Hygieneartikel.</li>
+        <li><strong>Woche 4: Auf 10 Tage und Zubehör.</strong> 20 Liter pro Person, Kocher und Gas, Hausapotheke, Bargeld, Papierliste mit Nummern.</li>
+      </ol>
+      <p>Der <a href="/start/basis-set-an-einem-nachmittag/">Basis-Set an einem Nachmittag</a> und das <a href="/start/72-stunden-kit/">72-Stunden-Kit</a> führen Sie Schritt für Schritt.</p>
+
+      <h2 id="fehler">Häufige Fehler</h2>
+      <ul>
+        <li><strong>Ungeliebte Lebensmittel.</strong> Was Sie nie essen, liegt nach drei Jahren abgelaufen im Regal.</li>
+        <li><strong>Vergessene Rotation.</strong> Ohne Datum und Kontrolle verdirbt der Vorrat unbemerkt.</li>
+        <li><strong>Zu wenig Wasser.</strong> Essen halten Sie länger aus als Durst.</li>
+        <li><strong>Keine Kochmöglichkeit und kein Dosenöffner.</strong></li>
+        <li><strong>Salziges und Trockenes ohne Wasser.</strong> Viele Trockennahrungen brauchen zusätzliches Wasser; planen Sie es ein.</li>
+        <li><strong>Zugang im Notfall unmöglich.</strong> Wer den Vorrat im überfluteten Keller lagert, hat im Hochwasser nichts davon. Siehe <a href="/notfall/hochwasser/">Hochwasser</a>.</li>
+        <li><strong>Alles in der Tiefkühltruhe.</strong> Bei Stromausfall taut es auf (ein gut gefüllter Gefrierschrank hält die Kälte etwa 24 bis 48 Stunden).</li>
+      </ul>
+    </div>
+
+    <Faq items={faq} />
+    <Sources items={[
+      { nombre: 'BBK: Notvorrat und Bevorratung', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/Bevorraten/bevorraten.html' },
+      { nombre: 'BBK: Ratgeber „Vorsorgen für Krisen und Katastrophen“ und Kompakt-Checklisten', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Ratgeber-Checkliste/ratgeber-checkliste_node.html' },
+      { nombre: 'BBK: Vorsorge und Handeln bei Stromausfall', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Stromausfall/stromausfall_node.html' },
+      { nombre: 'BBK: Gesundheit und Hygiene', url: 'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Gesundheit-und-Hygiene/gesundheit-und-hygiene_node.html' },
+      { nombre: 'Bundesinformationszentrum Landwirtschaft (BZL) der BLE', url: 'https://www.ble.de/' },
+    ]} updated={new Date('2026-11-24')} />
+  </article>
+</Base>
+<style>
+  .quick{display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:var(--space-6) 0}
+  .quick div{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4) var(--space-5)}
+  .quick strong{display:block;font:800 var(--size-2xl)/1.1 var(--font-heading);color:var(--color-primary-text, var(--color-primary))}
+  .quick span{font-size:var(--size-sm);color:var(--color-text-muted)}
+  .toc{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4) var(--space-5);margin:var(--space-6) 0}
+  .toc ol{margin:.5em 0 0;padding-left:1.25em;columns:2 260px;font-size:var(--size-sm)}
+  .toc li{margin:.15em 0}
+  .actions{display:flex;gap:var(--space-3);flex-wrap:wrap;margin:var(--space-6) 0}
+  .hero-fig{margin:var(--space-8) 0}
+  .hero-fig img{border-radius:var(--radius-lg)}
+  tfoot td{background:var(--color-bg-alt, transparent)}
+</style>

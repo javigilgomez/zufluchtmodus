@@ -1,0 +1,11 @@
+---
+import { AFFILIATE } from '../data/site';
+---
+{AFFILIATE.enabled && (
+  <p class="affline"><strong>Werbung / Affiliate-Links (*):</strong> Die mit „Werbelink“ gekennzeichneten Links führen zu Amazon. Kaufen Sie darüber, erhält Zufluchtmodus eine kleine Provision, für Sie ändert sich am Preis nichts. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. <a href="/affiliate-hinweis/">Mehr dazu</a>.</p>
+)}
+<style>
+  .affline{font-size:var(--size-xs);color:var(--color-text-muted);line-height:1.55;margin:var(--space-8) 0 0;max-width:70ch}
+  .affline a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .affline a:hover{color:var(--color-link)}
+</style>
